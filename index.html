@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PHASE.WORLD — We’re Entering a New Phase</title>
+<meta name="description" content="PHASE.WORLD is a creative production house for event photography, multicam production, artist visuals and cinematic films. Cairo — Middle East. Coming soon.">
+<meta name="theme-color" content="#050505">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PHASE.WORLD — We’re Entering a New Phase">
+<meta property="og:description" content="A new perspective on visual production. Photography / Multicam / Film. Coming soon.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1080'%3E%3Crect width='1080' height='1080' fill='%23050505'/%3E%3Cpath fill='%23fff' d='M490 285h98l345 510H825L540 373 255 795H146z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.3.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5.3.0/700.css">
+<style>
+  :root {
+    --bg: #050505;
+    --fg: #ffffff;
+    --muted: #888888;
+    --faint: #2a2a2a;
+    --accent: #a0111a;
+
+    --pad-x: clamp(20px, 3.4vw, 48px);
+    --pad-y: clamp(18px, 3vh, 36px);
+    --gap-s: clamp(10px, 1.4vh, 16px);
+    --gap-m: clamp(16px, 2.6vh, 30px);
+
+    --font: "Inter Tight", "Neue Montreal", "Helvetica Neue", Helvetica, Inter, Arial, sans-serif;
+    --micro: 11px;
+    --track-micro: 0.22em;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body { overflow-x: hidden; }
+
+  a { color: inherit; text-decoration: none; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  /* ---------- Stage (WebGL + dust) ---------- */
+  .stage, .dust {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+  .stage { z-index: 0; }
+  .dust  { z-index: 1; opacity: 0; transition: opacity 3s ease 1.2s; }
+  .is-ready .dust { opacity: 1; }
+
+  /* ---------- Page frame ---------- */
+  .page {
+    position: relative; z-index: 2;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding:
+      calc(var(--pad-y) + env(safe-area-inset-top))
+      calc(var(--pad-x) + env(safe-area-inset-right))
+      calc(var(--pad-y) + env(safe-area-inset-bottom))
+      calc(var(--pad-x) + env(safe-area-inset-left));
+  }
+
+  .micro {
+    font-size: var(--micro);
+    line-height: 1.4;
+    letter-spacing: var(--track-micro);
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* ---------- Header ---------- */
+  .top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px;
+  }
+  .brand { display: inline-flex; line-height: 0; user-select: none; -webkit-user-select: none; }
+  .brand img { height: clamp(22px, 2.3vw, 30px); width: auto; display: block; }
+
+  .status { display: inline-flex; align-items: center; gap: 12px; color: var(--muted); }
+  .status__dot {
+    position: relative; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px rgba(160, 17, 26, 0.9);
+    animation: blink 2.4s ease-in-out infinite;
+  }
+  .status__dot::after {
+    content: ""; position: absolute; inset: -5px; border-radius: 50%;
+    border: 1px solid var(--accent);
+    opacity: 0;
+    animation: ring 2.4s var(--ease) infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+  @keyframes ring  { 0% { transform: scale(0.4); opacity: 0.8; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+
+  /* ---------- Center composition ---------- */
+  .hero {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+    min-height: 0;
+  }
+  /* The empty slot the WebGL sculpture is composed into */
+  .visual {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: clamp(200px, 34svh, 520px);
+    position: relative;
+  }
+  .visual__fallback { display: none; }
+  .no-gl .visual__fallback {
+    display: block; position: absolute; left: 50%; top: 50%;
+    width: min(46%, 300px); transform: translate(-50%, -50%);
+    filter: drop-shadow(0 0 40px rgba(255,255,255,0.25));
+    opacity: 0.92;
+  }
+
+  .copy { padding-top: var(--gap-s); }
+
+  .headline {
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(2.35rem, min(7.4vw, 9.6svh), 8rem);
+    line-height: 0.88;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+  }
+  .headline .line { display: block; overflow: hidden; padding: 0 0.04em 0.06em; }
+  .headline .line > span {
+    display: block;
+    transform: translate3d(0, 108%, 0);
+    animation: rise 1.7s var(--ease) forwards;
+  }
+  .headline .line:nth-child(1) > span { animation-delay: 0.9s; }
+  .headline .line:nth-child(2) > span { animation-delay: 1.05s; }
+  @keyframes rise { to { transform: translate3d(0, 0, 0); } }
+
+  .sub {
+    margin: var(--gap-m) 0 0;
+    color: var(--muted);
+    font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+    letter-spacing: -0.005em;
+  }
+  .soon {
+    margin: var(--gap-m) 0 0;
+    display: inline-flex; align-items: center; gap: 16px;
+    color: var(--fg);
+    letter-spacing: 0.42em;
+    padding-left: 0.42em; /* optically recentre tracked text */
+  }
+  .soon::before, .soon::after {
+    content: ""; width: clamp(24px, 4vw, 56px); height: 1px; background: var(--faint);
+  }
+  /* red warning-beacon strobe: double flash, then dark (stays under 3 flashes/sec) */
+  .soon.fade--3 {
+    animation: fade 1.6s ease 1.95s forwards, strobe 2.2s step-end 2.6s infinite;
+  }
+  .soon.fade--3::before, .soon.fade--3::after { animation: strobe-line 2.2s step-end 2.6s infinite; }
+  @keyframes strobe {
+    0%, 14%, 30%, 100% { color: #5a1216; text-shadow: none; }
+    2%, 8%   { color: #ff2a2a; text-shadow: 0 0 6px #ff1a1a, 0 0 18px rgba(255, 20, 30, 0.85), 0 0 42px rgba(200, 0, 15, 0.6); }
+    18%, 24% { color: #ff2a2a; text-shadow: 0 0 6px #ff1a1a, 0 0 18px rgba(255, 20, 30, 0.85), 0 0 42px rgba(200, 0, 15, 0.6); }
+  }
+  @keyframes strobe-line {
+    0%, 14%, 30%, 100% { background: #2a0a0c; box-shadow: none; }
+    2%, 8%, 18%, 24%   { background: #ff2a2a; box-shadow: 0 0 10px rgba(255, 20, 30, 0.9); }
+  }
+
+  .fade { opacity: 0; animation: fade 1.6s ease forwards; }
+  .fade--1 { animation-delay: 0.3s; }
+  .fade--2 { animation-delay: 1.6s; }
+  .fade--3 { animation-delay: 1.95s; }
+  .fade--4 { animation-delay: 2.3s; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Footer ---------- */
+  .bottom {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 16px;
+    padding-top: var(--gap-m);
+    color: var(--muted);
+  }
+  .bottom__loc { justify-self: start; white-space: nowrap; }
+  .bottom__services, .bottom__links { white-space: nowrap; }
+  .bottom__services { justify-self: center; color: var(--fg); opacity: 0.82; }
+  .bottom__links { justify-self: end; display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+  .bottom__links a {
+    position: relative; color: var(--fg); padding: 6px 0;
+  }
+  .bottom__links a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px;
+    background: currentColor; transform: scaleX(0); transform-origin: right;
+    transition: transform 0.6s var(--ease);
+  }
+  .bottom__links a:hover::after, .bottom__links a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+  a:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
+  .sep { color: var(--faint); margin: 0 0.5em; }
+
+  /* contact toast: shows + copies the address (works even without a mail app) */
+  .toast {
+    position: fixed; z-index: 5;
+    right: calc(var(--pad-x) + env(safe-area-inset-right));
+    bottom: calc(var(--pad-y) + 34px + env(safe-area-inset-bottom));
+    transform: translateY(8px); opacity: 0; pointer-events: none;
+    border: 1px solid #1c1c1c;
+    padding: 12px 18px; background: #0d0d0d; color: var(--fg);
+    font-size: 13px; letter-spacing: 0.02em; white-space: nowrap;
+    transition: opacity 0.4s ease, transform 0.6s var(--ease);
+  }
+  .toast.is-on { opacity: 1; transform: none; pointer-events: auto; }
+  .toast span { color: var(--muted); margin-left: 10px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 760px) {
+    .bottom {
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "services services" "loc links";
+      row-gap: 14px;
+    }
+    .bottom__services { grid-area: services; justify-self: center; }
+    .bottom__loc { grid-area: loc; }
+    .bottom__links { grid-area: links; gap: 18px; }
+    .status__label-long { display: none; }
+  }
+  @media (max-width: 420px) {
+    :root { --micro: 10px; --track-micro: 0.16em; }
+    .bottom__links { gap: 14px; }
+  }
+  @media (max-height: 560px) and (orientation: landscape) {
+    .visual { min-height: 170px; }
+    .headline { font-size: clamp(2rem, 8.5svh, 4rem); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade, .headline .line > span { animation: none; opacity: 1; transform: none; }
+    .soon.fade--3 { animation: none; opacity: 1; color: #d81b22; text-shadow: 0 0 14px rgba(216, 27, 34, 0.55); }
+    .soon.fade--3::before, .soon.fade--3::after { animation: none; background: #6a0c10; }
+    .status__dot, .status__dot::after { animation: none; }
+    .dust { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <canvas class="stage" id="stage" aria-hidden="true"></canvas>
+  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <header class="top fade fade--1">
+      <div class="brand">
+        <img src="data:image/png;base64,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" width="600" height="138" alt="PHASE.WORLD" draggable="false">
+      </div>
+      <p class="status micro" role="status">
+        <span class="status__dot" aria-hidden="true"></span>
+        <span>In Development</span>
+      </p>
+    </header>
+
+    <main class="hero">
+      <div class="visual" id="visual" aria-hidden="true">
+        <svg class="visual__fallback" viewBox="146 285 787 510"><path fill="#fff" d="M490 285h98l345 510H825L540 373 255 795H146z"/></svg>
+      </div>
+
+      <div class="copy">
+        <h1 class="headline">
+          <span class="sr-only">We’re entering a new phase.</span>
+          <span class="line" aria-hidden="true"><span>We’re entering</span></span>
+          <span class="line" aria-hidden="true"><span>a new phase.</span></span>
+        </h1>
+        <p class="sub fade fade--2">A new perspective on visual production.</p>
+        <p class="soon micro fade fade--3">Coming Soon</p>
+      </div>
+    </main>
+
+    <footer class="bottom micro fade fade--4">
+      <p class="bottom__loc" style="margin:0">Cairo <span class="sep">—</span> Middle East</p>
+      <p class="bottom__services" style="margin:0">Photography<span class="sep">/</span>Multicam<span class="sep">/</span>Film</p>
+      <ul class="bottom__links">
+        <li><a href="https://www.instagram.com/phase.world" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="mailto:contact@phaseworld.co?subject=Hello%20PHASE.WORLD" id="contact" data-email="contact@phaseworld.co">Contact</a></li>
+      </ul>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="vs" type="x-shader/x-vertex">
+attribute vec2 aPos;
+void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }
+</script>
+
+<script id="fs" type="x-shader/x-fragment">
+precision highp float;
+
+uniform vec2  uRes;     /* drawing-buffer size, px            */
+uniform vec2  uCenter;  /* sculpture centre, px (origin bottom-left) */
+uniform float uSize;    /* height of the visual slot, px      */
+uniform float uTheta;   /* loop phase 0..2PI — seamless loop  */
+uniform float uTime;    /* free-running seconds (grain only)  */
+uniform vec2  uMouse;   /* smoothed pointer, -1..1            */
+uniform float uIntro;   /* 0..1 fade from darkness            */
+
+#define PI 3.14159265
+
+float gMorph;   /* 0 = PHASE chevron, 1 = liquid */
+float gTrans;   /* peaks mid-transition          */
+mat3  gRot;
+
+mat3 rotY(float a){ float c=cos(a), s=sin(a); return mat3(c,0.,-s, 0.,1.,0., s,0.,c); }
+mat3 rotX(float a){ float c=cos(a), s=sin(a); return mat3(1.,0.,0., 0.,c,s, 0.,-s,c); }
+mat3 rotZ(float a){ float c=cos(a), s=sin(a); return mat3(c,s,0., -s,c,0., 0.,0.,1.); }
+
+float hash(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
+
+/* ---- exact polygon SDF, unrolled (iq) ---- */
+void edge(vec2 p, vec2 a, vec2 b, inout float d, inout float s){
+  vec2 e = a - b, w = p - b;
+  vec2 q = w - e*clamp(dot(w,e)/dot(e,e), 0., 1.);
+  d = min(d, dot(q,q));
+  bool c1 = p.y >= b.y, c2 = p.y < a.y, c3 = e.x*w.y > e.y*w.x;
+  if ((c1 && c2 && c3) || (!c1 && !c2 && !c3)) s = -s;
+}
+/* right half of the PHASE chevron mark, traced from the logo */
+float sdMark2D(vec2 p){
+  p.x = abs(p.x);
+  vec2 v0 = vec2(0.000,  0.500);
+  vec2 v1 = vec2(0.096,  0.500);
+  vec2 v2 = vec2(0.771, -0.500);
+  vec2 v3 = vec2(0.559, -0.500);
+  vec2 v4 = vec2(0.000,  0.327);
+  float d = dot(p-v0, p-v0), s = 1.0;
+  edge(p, v4, v0, d, s);
+  edge(p, v0, v1, d, s);
+  edge(p, v1, v2, d, s);
+  edge(p, v2, v3, d, s);
+  edge(p, v3, v4, d, s);
+  return s*sqrt(d);
+}
+float sdMark(vec3 p){
+  p /= 1.1;
+  float d2 = sdMark2D(p.xy) + 0.025;
+  vec2 w = vec2(d2, abs(p.z) - 0.11);
+  return (min(max(w.x, w.y), 0.) + length(max(w, 0.)) - 0.025) * 1.1;
+}
+
+float sdLiquid(vec3 p){
+  float t = uTheta;
+  float disp = 0.075*sin(3.1*p.x + t)*sin(2.7*p.y + 2.*t)*sin(3.3*p.z - t)
+             + 0.035*sin(6.0*p.y - 2.*t + 3.*p.x)
+             + 0.020*sin(9.0*p.z + 3.*t + 4.*p.y);
+  return length(p*vec3(0.92, 1.12, 1.0)) - 0.5 + disp;
+}
+
+float smin(float a, float b, float k){
+  float h = clamp(0.5 + 0.5*(b-a)/k, 0., 1.);
+  return mix(b, a, h) - k*h*(1.-h);
+}
+
+float map(vec3 p){
+  vec3 q = gRot * p;
+  float dm = sdMark(q);
+  float dl = sdLiquid(q);
+  /* melt wobble during the phase change */
+  float wob = gTrans * 0.06 * sin(7.*q.y + 3.*uTheta) * sin(5.*q.x - 2.*uTheta);
+  float d = mix(dm, dl, gMorph) + wob;
+
+  /* satellite droplets that are absorbed / released */
+  float k = 0.05 + 0.22*gMorph;
+  for (int i = 0; i < 3; i++){
+    float fi = float(i);
+    float a = uTheta*(fi == 1. ? -1. : 1.) + fi*2.094;
+    vec3 c = vec3(cos(a)*0.82, 0.22*sin(2.*uTheta + fi*1.7), sin(a)*0.55);
+    float r = (0.035 + 0.03*fi) * (0.25 + 0.75*gMorph);
+    d = smin(d, length(p - c) - r, k);
+  }
+  return d;
+}
+
+/* hairline orbital rings — analytic, so they stay razor-thin at any resolution */
+vec2 ringHit(vec3 ro, vec3 rd, vec3 n, float R){
+  float dn = dot(rd, n);
+  if (abs(dn) < 1e-4) return vec2(-1., 1e3);
+  float t = -dot(ro, n) / dn;
+  vec3 h = ro + rd*t;
+  return vec2(t, abs(length(h) - R));
+}
+vec3 calcNormal(vec3 p){
+  const vec2 e = vec2(0.0015, -0.0015);
+  return normalize(e.xyy*map(p+e.xyy) + e.yyx*map(p+e.yyx) + e.yxy*map(p+e.yxy) + e.xxx*map(p+e.xxx));
+}
+
+/* procedural studio: overhead softbox, two light strips, one deep-red kicker */
+vec3 env(vec3 r){
+  float top    = smoothstep(0.55, 1.0, r.y);
+  float strip1 = exp(-pow((r.x - 0.72)*7.0, 2.)) * smoothstep(-0.3, 0.5, r.y);
+  float strip2 = exp(-pow((r.x + 0.78)*12.0, 2.)) * smoothstep(0.0, 0.7, r.y) * 0.55;
+  float back   = exp(-pow((r.z - 0.85)*3.0, 2.)) * 0.25;
+  vec3 c = vec3(1.0) * (top*2.0 + strip1*1.5 + strip2*1.3 + back);
+  c += vec3(0.62, 0.03, 0.05) * exp(-pow((r.x + 0.9)*6.0, 2.)) * smoothstep(0.2, -0.6, r.y) * 0.5;
+  c += vec3(0.015) * (0.5 + 0.5*r.y);
+  c += vec3(0.16) * smoothstep(-0.05, -0.7, r.y);          /* lit floor below */
+  c += vec3(0.45) * exp(-r.y*r.y*60.);                       /* horizon line    */
+  return c;
+}
+
+vec2 sphereHit(vec3 ro, vec3 rd, float r){
+  float b = dot(ro, rd), c = dot(ro, ro) - r*r, h = b*b - c;
+  if (h < 0.) return vec2(-1.);
+  h = sqrt(h);
+  return vec2(-b - h, -b + h);
+}
+
+void main(){
+  vec2 uv = (gl_FragCoord.xy - uCenter) / uSize;
+
+  /* loop timing: hold the mark, melt, hold liquid briefly, re-form */
+  float s = 0.5 - 0.5*cos(uTheta);
+  gMorph = smoothstep(0.42, 0.97, s);
+  gTrans = gMorph*(1. - gMorph)*4.;
+
+  float ry = 0.5*sin(uTheta) + uMouse.x*0.28;
+  float rx = 0.07*sin(2.*uTheta) - uMouse.y*0.16;
+  gRot = rotX(rx) * rotY(ry);
+
+  vec3 ro = vec3(0., 0.02*sin(2.*uTheta), 3.4);
+  vec3 rd = normalize(vec3(uv, -1.55));
+
+  vec3 col = vec3(0.);
+  float hitT = -1.;
+
+  vec2 bs = sphereHit(ro, rd, 1.5);
+  if (bs.y > 0.){
+    float t = max(bs.x, 0.);
+    for (int i = 0; i < 96; i++){
+      float d = map(ro + rd*t);
+      if (d < 0.0012*t){ hitT = t; break; }
+      t += d*0.75;
+      if (t > bs.y) break;
+    }
+  }
+
+  /* volumetric light shaft from above */
+  vec2 o2 = ro.xz - vec2(0., -0.35);
+  vec2 d2 = rd.xz;
+  float tb = -dot(o2, d2) / max(dot(d2, d2), 1e-4);
+  float yb = ro.y + rd.y*tb;
+  float db = length(o2 + d2*tb);
+  float wid = 0.16 + max(1.9 - yb, 0.)*0.26;
+  float beam = exp(-db*db/(wid*wid)) * smoothstep(-1.6, 0.4, yb) * smoothstep(3.2, 1.0, yb);
+  beam *= 0.85 + 0.15*sin(yb*9. - uTheta*3. + db*14.);
+  float beamOcc = (hitT > 0. && hitT < tb) ? 0.25 : 1.0;
+  col += vec3(0.95, 0.96, 1.0) * beam * 0.16 * beamOcc;
+
+  /* atmospheric floor pool */
+  if (rd.y < 0.){
+    float tf = (-1.05 - ro.y) / rd.y;
+    vec3 fp = ro + rd*tf;
+    float pool = exp(-dot(fp.xz - vec2(0., -0.35), fp.xz - vec2(0., -0.35))*1.4);
+    float fade = exp(-tf*0.12);
+    if (hitT < 0. || hitT > tf) col += vec3(0.11) * pool * fade;
+  }
+
+  if (hitT > 0.){
+    vec3 p = ro + rd*hitT;
+    vec3 n = calcNormal(p);
+    vec3 v = -rd;
+    float ndv = max(dot(n, v), 0.);
+    float fres = pow(1. - ndv, 3.);
+    vec3 r = reflect(rd, n);
+    vec3 refl = env(r);
+    float ao = clamp(map(p + n*0.09)/0.09, 0., 1.);
+    vec3 L = normalize(vec3(0.25, 1., 0.35));
+    float spec = pow(max(dot(r, L), 0.), 80.) * 2.2;
+    float rough = mix(0.0, 0.25, 1. - gMorph);           /* mark is satin, liquid is mirror */
+    vec3 base = vec3(0.02) + vec3(0.06)*max(dot(n, L), 0.)*rough;
+    col = base + refl*mix(0.32, 1.0, fres) + spec;
+    col *= 0.55 + 0.45*ao;
+    col += beam * 0.015;
+  }
+
+  /* rings: hairline glow, occluded by the sculpture */
+  vec3 n1 = normalize(rotZ(0.16 + 0.04*sin(uTheta)) * rotX(0.22 + 0.06*cos(uTheta)) * vec3(0., 1., 0.));
+  vec3 n2 = normalize(rotY(uTheta) * vec3(0.78, 0.42, 0.46));
+  vec2 g1 = ringHit(ro, rd, n1, 1.22);
+  vec2 g2 = ringHit(ro, rd, n2, 1.04);
+  float ringGlow = 0.;
+  if (g1.x > 0. && (hitT < 0. || g1.x < hitT)) ringGlow += exp(-g1.y*320.)*0.55 + exp(-g1.y*40.)*0.035;
+  if (g2.x > 0. && (hitT < 0. || g2.x < hitT)) ringGlow += (exp(-g2.y*420.)*0.28 + exp(-g2.y*50.)*0.015) * (0.5 + 0.5*sin(uTheta + 1.));
+  col += vec3(1.) * ringGlow * smoothstep(0.35, 1.0, uIntro);
+
+  /* exposure, tone map, vignette, grain */
+  col *= uIntro;
+  col = 1. - exp(-col*1.35);
+  vec2 sv = gl_FragCoord.xy / uRes - 0.5;
+  col *= 1. - dot(sv, sv)*0.9;
+  col = pow(max(col, 0.), vec3(0.4545));
+  col += (hash(gl_FragCoord.xy + fract(uTime)*97.) - 0.5) * 0.028;
+  vec3 bg = vec3(5./255.);
+  col = bg + max(col, 0.)*(1. - bg);
+  gl_FragColor = vec4(col, 1.);
+}
+</script>
+
+<script>
+(() => {
+  "use strict";
+
+  const LOOP_SECONDS = 18;               // one full phase cycle, seamless
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const root = document.documentElement;
+  const visual = document.getElementById("visual");
+  const canvas = document.getElementById("stage");
+  const dustCanvas = document.getElementById("dust");
+
+  /* ---------------- pointer (very subtle, smoothed) ---------------- */
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    mouse.tx = (e.clientX / innerWidth) * 2 - 1;
+    mouse.ty = (e.clientY / innerHeight) * 2 - 1;
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => { mouse.tx = 0; mouse.ty = 0; });
+
+  /* ---------------- WebGL sculpture ---------------- */
+  const gl = canvas.getContext("webgl", { antialias: false, alpha: false, depth: false, powerPreference: "high-performance" });
+  let prog = null, U = {};
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+
+  try {
+    if (!gl) throw new Error("no webgl");
+    prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, document.getElementById("vs").textContent));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, document.getElementById("fs").textContent));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "aPos");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ["uRes", "uCenter", "uSize", "uTheta", "uTime", "uMouse", "uIntro"].forEach((n) => (U[n] = gl.getUniformLocation(prog, n)));
+  } catch (err) {
+    console.warn("PHASE.WORLD: WebGL unavailable, using static mark.", err);
+    prog = null;
+    root.classList.add("no-gl");
+    canvas.style.display = "none";
+  }
+
+  /* adaptive render scale keeps the raymarcher smooth on every device */
+  const isSmall = matchMedia("(max-width: 760px)").matches;
+  let quality = isSmall ? 0.62 : 0.78;
+  const Q_MIN = 0.38, Q_MAX = 1.0;
+  let bufW = 0, bufH = 0, pxScale = 1;
+  let center = [0, 0], slot = 1;
+
+  function layout() {
+    const dpr = Math.min(devicePixelRatio || 1, 1.75);
+    pxScale = dpr * quality;
+    const w = Math.max(1, Math.round(innerWidth * pxScale));
+    const h = Math.max(1, Math.round(innerHeight * pxScale));
+    if (prog && (w !== bufW || h !== bufH)) {
+      canvas.width = bufW = w;
+      canvas.height = bufH = h;
+      gl.viewport(0, 0, w, h);
+    }
+    const r = visual.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height * 0.52;
+    center = [cx * pxScale, (innerHeight - cy) * pxScale];
+    // compose to the slot, but never let the mark outgrow narrow screens
+    slot = Math.min(r.height * 0.98, innerWidth * 0.72) * pxScale;
+    sizeDust();
+  }
+
+  /* ---------------- dust particles (2D, cheap) ---------------- */
+  const dctx = dustCanvas.getContext("2d");
+  let motes = [];
+  function sizeDust() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    dustCanvas.width = Math.round(innerWidth * dpr);
+    dustCanvas.height = Math.round(innerHeight * dpr);
+    dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const target = Math.round(Math.min(150, (innerWidth * innerHeight) / 9000));
+    while (motes.length < target) motes.push(newMote(true));
+    motes.length = target;
+  }
+  function newMote(anywhere) {
+    const z = Math.random();               // depth: 0 far, 1 near
+    // bias toward the light shaft in the middle
+    const spread = Math.random() < 0.6 ? 0.22 : 0.55;
+    return {
+      x: innerWidth * (0.5 + (Math.random() - 0.5) * 2 * spread),
+      y: anywhere ? Math.random() * innerHeight : innerHeight + 10,
+      z,
+      r: 0.35 + z * 1.15,
+      vy: -(4 + z * 10),                   // px / s
+      vx: (Math.random() - 0.5) * 3,
+      ph: Math.random() * Math.PI * 2,
+      a: 0.15 + Math.random() * 0.55,
+    };
+  }
+  function drawDust(dt, t) {
+    dctx.clearRect(0, 0, innerWidth, innerHeight);
+    const mid = innerWidth / 2;
+    for (const m of motes) {
+      m.y += m.vy * dt;
+      m.x += (m.vx + Math.sin(t * 0.4 + m.ph) * 2) * dt;
+      if (m.y < -10) Object.assign(m, newMote(false));
+      const px = m.x - mouse.x * 14 * m.z;
+      const py = m.y - mouse.y * 8 * m.z;
+      const shaft = Math.exp(-Math.pow((px - mid) / (innerWidth * 0.22), 2));
+      const tw = 0.6 + 0.4 * Math.sin(t * 1.3 + m.ph);
+      dctx.globalAlpha = m.a * tw * (0.25 + 0.75 * shaft) * intro;
+      dctx.beginPath();
+      dctx.arc(px, py, m.r, 0, Math.PI * 2);
+      dctx.fillStyle = "#fff";
+      dctx.fill();
+    }
+    dctx.globalAlpha = 1;
+  }
+
+  /* ---------------- render loop ---------------- */
+  let intro = reduceMotion.matches ? 1 : 0;
+  let start = performance.now(), last = start, raf = 0;
+  let frames = 0, acc = 0;
+
+  function render(now) {
+    const dt = Math.min((now - last) / 1000, 0.1);
+    last = now;
+    const t = (now - start) / 1000;
+    intro = Math.min(1, intro + dt / 2.6);
+    const easedIntro = 1 - Math.pow(1 - intro, 3);
+
+    mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 2.2);
+    mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 2.2);
+
+    if (prog) {
+      gl.uniform2f(U.uRes, bufW, bufH);
+      gl.uniform2f(U.uCenter, center[0], center[1]);
+      gl.uniform1f(U.uSize, slot);
+      gl.uniform1f(U.uTheta, ((t % LOOP_SECONDS) / LOOP_SECONDS) * Math.PI * 2);
+      gl.uniform1f(U.uTime, t);
+      gl.uniform2f(U.uMouse, mouse.x, mouse.y);
+      gl.uniform1f(U.uIntro, easedIntro);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      // adaptive quality: sample ~45 frames, then nudge resolution
+      if (t > 1.5) {
+        acc += dt; frames++;
+        if (frames >= 45) {
+          const ms = (acc / frames) * 1000;
+          if (ms > 21 && quality > Q_MIN) { quality = Math.max(Q_MIN, quality - 0.1); layout(); }
+          else if (ms < 13 && quality < Q_MAX) { quality = Math.min(Q_MAX, quality + 0.05); layout(); }
+          frames = 0; acc = 0;
+        }
+      }
+    }
+    drawDust(dt, t);
+    raf = requestAnimationFrame(render);
+  }
+
+  function renderStill() {
+    // reduced motion: one composed frame — the PHASE mark in its solid state
+    if (!prog) return;
+    gl.uniform2f(U.uRes, bufW, bufH);
+    gl.uniform2f(U.uCenter, center[0], center[1]);
+    gl.uniform1f(U.uSize, slot);
+    gl.uniform1f(U.uTheta, 0.35);
+    gl.uniform1f(U.uTime, 0);
+    gl.uniform2f(U.uMouse, 0, 0);
+    gl.uniform1f(U.uIntro, 1);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    intro = 1;
+    motes.forEach((m) => (m.vy = 0));
+    drawDust(0, 0);
+  }
+
+  function run() {
+    cancelAnimationFrame(raf);
+    if (reduceMotion.matches) { renderStill(); return; }
+    last = performance.now();
+    raf = requestAnimationFrame(render);
+  }
+
+  let resizeTimer = 0;
+  addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { layout(); if (reduceMotion.matches) renderStill(); }, 60);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cancelAnimationFrame(raf);
+    else run();
+  });
+  reduceMotion.addEventListener?.("change", run);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+  /* contact: open mail app AND copy the address, with a small confirmation */
+  const contact = document.getElementById("contact");
+  const toast = document.getElementById("toast");
+  let toastTimer = 0;
+  contact.addEventListener("click", () => {
+    const email = contact.dataset.email;
+    const show = (note) => {
+      toast.innerHTML = "";
+      toast.append(email);
+      const n = document.createElement("span");
+      n.textContent = note;
+      toast.append(n);
+      toast.classList.add("is-on");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("is-on"), 4000);
+    };
+    try {
+      navigator.clipboard.writeText(email).then(() => show("Copied"), () => show(""));
+    } catch (e) { show(""); }
+  });
+
+  layout();
+  root.classList.add("is-ready");
+  run();
+})();
+</script>
+</body>
+</html>
