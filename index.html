@@ -148,8 +148,9 @@
     transform: translate3d(0, 108%, 0);
     animation: rise 1.7s var(--ease) forwards;
   }
-  .headline .line:nth-child(1) > span { animation-delay: 0.9s; }
-  .headline .line:nth-child(2) > span { animation-delay: 1.05s; }
+  /* children: 1 = sr-only text, 2 & 3 = the two visible lines */
+  .headline .line:nth-child(2) > span { animation-delay: 0.9s; }
+  .headline .line:nth-child(3) > span { animation-delay: 1.05s; }
   @keyframes rise { to { transform: translate3d(0, 0, 0); } }
 
   .sub {
