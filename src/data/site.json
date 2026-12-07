@@ -37,8 +37,11 @@
       "a new phase."
     ],
     "heroSub": "A new perspective on visual production.",
-    "statement": "A visual production house for the moments that only happen once.",
-    "intro": "PHASE.WORLD plans, shoots and delivers the full picture of live culture — multicam performances, films, photography and artist visuals — with the crew and production behind it. From a club booth in Cairo to festival stages across the region, we bring one creative direction and one team.",
+    "statement": [
+      "Beyond the frame.",
+      "Built to capture the moment."
+    ],
+    "intro": "PHASE.WORLD is a creative production company shaping the way live experiences are seen, captured and remembered. From large-scale festivals and artist performances to commercial campaigns and brand productions, we bring creative direction, photography, film and multi-camera production together under one vision — delivering every angle, every detail, every moment.",
     "introPoints": [
       "Photography",
       "Multicam",
@@ -49,7 +52,9 @@
       "Crew & Production"
     ],
     "ctaTitle": "Let’s create something.",
-    "ctaText": "Tell us about the event, the artist or the brand. We reply within two working days."
+    "ctaText": "Tell us about the event, the artist or the brand. We reply within two working days.",
+    "introLabel": "Our perspective",
+    "heroServices": "Photography / Multicam / Aftermovie"
   },
   "approach": [
     {

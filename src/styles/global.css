@@ -136,3 +136,21 @@ button { font: inherit; color: inherit; }
   *, *::before, *::after { animation-duration: 0.001s !important; animation-delay: 0s !important; transition-duration: 0.001s !important; transition-delay: 0s !important; }
   [data-reveal], [data-reveal="media"], [data-reveal] > img, [data-reveal] > video, [data-reveal="lines"] .ln > span { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
+
+/* ---------- live dot (same as the Coming Soon status light) ---------- */
+.live-dot {
+  position: relative; display: inline-block; flex: none; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 10px rgba(160, 17, 26, 0.9);
+  animation: liveBlink 2.4s ease-in-out infinite;
+}
+.live-dot::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid var(--accent);
+  opacity: 0; animation: liveRing 2.4s var(--ease) infinite;
+}
+@keyframes liveBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes liveRing { 0% { transform: scale(0.4); opacity: 0.8; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+
+/* ---------- ambient background ---------- */
+.ambient { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 2s ease; }
+.ambient.is-on { opacity: 1; }
+main { position: relative; z-index: 1; }

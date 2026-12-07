@@ -1,0 +1,259 @@
+# PHASE.WORLD admin (Sveltia CMS, Git-based).
+# Every save is a commit to the branch below. While the new site is in
+# development this is `dev`, so nothing here can reach the live domain.
+backend:
+  name: github
+  repo: phaseworld1/phase-world-site
+  branch: dev
+  commit_messages:
+    create: "Admin: add {{collection}} “{{slug}}”"
+    update: "Admin: update {{collection}} “{{slug}}”"
+    delete: "Admin: delete {{collection}} “{{slug}}”"
+    uploadMedia: "Admin: upload “{{path}}”"
+    deleteMedia: "Admin: delete “{{path}}”"
+
+site_url: https://phaseworld.co
+display_url: https://phaseworld.co
+logo_url: /brand/wordmark.png
+media_folder: public/media/uploads
+public_folder: /media/uploads
+slug: { encoding: ascii, clean_accents: true, sanitize_replacement: "-" }
+
+collections:
+  # ======================= PROJECTS =======================
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    format: json
+    extension: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{status}} · {{type}}"
+    sortable_fields: [order, title, year]
+    view_filters:
+      - { label: Drafts, field: status, pattern: draft }
+      - { label: Published, field: status, pattern: published }
+    fields:
+      - { label: Project title, name: title, widget: string }
+      - label: Status
+        name: status
+        widget: select
+        default: draft
+        options: [{ label: "Draft — hidden from the site", value: draft }, { label: "Published", value: published }]
+      - { label: Featured on Home, name: featured, widget: boolean, default: false, required: false }
+      - { label: Order (lower = first), name: order, widget: number, value_type: int, default: 100 }
+      - label: Page layout
+        name: type
+        widget: select
+        options:
+          - { label: "Photography — gallery first", value: photography }
+          - { label: "Multicam — camera angles first", value: multicam }
+          - { label: "Aftermovie — film first", value: aftermovie }
+          - { label: "Commercial — campaign & production first", value: commercial }
+      - label: Category
+        name: category
+        widget: relation
+        collection: settings
+        file: categories
+        value_field: "items.*.id"
+        search_fields: ["items.*.label"]
+        display_fields: ["items.*.label"]
+      - { label: Artist, name: artist, widget: string, required: false }
+      - { label: Client, name: client, widget: string, required: false }
+      - { label: Location, name: location, widget: string, required: false }
+      - { label: Year, name: year, widget: string, required: false }
+      - { label: Date, name: date, widget: string, required: false, hint: "e.g. March 2026" }
+      - { label: One-line summary, name: summary, widget: text, required: false }
+      - { label: Overview, name: overview, widget: text, required: false, hint: "Separate paragraphs with an empty line." }
+      - label: Cover (grid card)
+        name: cover
+        widget: object
+        fields: &media
+          - { label: File, name: src, widget: file, hint: "Image (jpg / webp) or short video (mp4). Long films: upload to Vimeo/YouTube and paste the link in Films." }
+          - { label: Poster (for videos), name: poster, widget: image, required: false }
+          - { label: Alt text, name: alt, widget: string, required: false }
+          - { label: Ratio, name: ratio, widget: string, required: false, hint: "Optional, e.g. 16/9 or 4/5" }
+      - { label: Hero (top of project page), name: hero, widget: object, required: false, fields: *media }
+      - label: Production details
+        name: production
+        widget: object
+        fields:
+          - { label: Production type, name: type, widget: string, required: false }
+          - { label: Scope of work, name: scope, widget: list, required: false }
+          - { label: Equipment used, name: equipment, widget: list, required: false }
+          - { label: Production details, name: details, widget: list, required: false }
+          - label: Crew
+            name: crew
+            widget: list
+            required: false
+            fields: [{ label: Role, name: role, widget: string }, { label: Name, name: name, widget: string }]
+      - { label: Photography gallery, name: gallery, widget: list, required: false, fields: *media }
+      - label: Films (aftermovie, campaign film…)
+        name: films
+        widget: list
+        required: false
+        fields:
+          - { label: Title, name: title, widget: string, required: false }
+          - { label: File, name: src, widget: file }
+          - { label: Poster, name: poster, widget: image, required: false }
+          - { label: Alt text, name: alt, widget: string, required: false }
+      - label: Multicam angles
+        name: angles
+        widget: list
+        required: false
+        fields:
+          - { label: Label (e.g. CAM A), name: label, widget: string }
+          - { label: Video, name: src, widget: file }
+          - { label: Poster, name: poster, widget: image, required: false }
+          - { label: Alt text, name: alt, widget: string, required: false }
+      - { label: Behind the scenes, name: bts, widget: list, required: false, fields: *media }
+      - { label: About the client / artist, name: clientInfo, widget: text, required: false }
+      - label: Official release links
+        name: links
+        widget: list
+        required: false
+        fields: [{ label: Label, name: label, widget: string }, { label: URL, name: url, widget: string }]
+      - { label: Placeholder content, name: placeholder, widget: boolean, default: false, required: false, hint: "Shows a PLACEHOLDER tag. Turn off for real projects." }
+
+  # ======================= PEOPLE & BRANDS =======================
+  - name: people
+    label: Artists, Clients & Team
+    files:
+      - name: artists
+        label: Artists
+        file: src/data/artists.json
+        format: json
+        fields:
+          - label: Artists
+            name: items
+            widget: list
+            fields: &person
+              - { label: ID (short, unique, no spaces), name: id, widget: string }
+              - { label: Name, name: name, widget: string }
+              - { label: Image, name: image, widget: image, required: false }
+              - { label: Logo, name: logo, widget: image, required: false }
+              - { label: Link, name: url, widget: string, required: false }
+              - { label: Order, name: order, widget: number, value_type: int, default: 100 }
+      - name: clients
+        label: Clients & Brands
+        file: src/data/clients.json
+        format: json
+        fields: [{ label: Clients & Brands, name: items, widget: list, fields: *person }]
+      - name: partners
+        label: Production Partners
+        file: src/data/partners.json
+        format: json
+        fields: [{ label: Production Partners, name: items, widget: list, fields: *person }]
+      - name: team
+        label: Team
+        file: src/data/team.json
+        format: json
+        fields:
+          - label: Team members
+            name: items
+            widget: list
+            fields:
+              - { label: ID (short, unique), name: id, widget: string }
+              - { label: Group, name: group, widget: select, options: [Creative Direction, Producers, Photographers, Camera Operators, Editors] }
+              - { label: Role, name: role, widget: string }
+              - { label: Name, name: name, widget: string }
+              - { label: Photo, name: image, widget: image, required: false }
+              - { label: Placeholder, name: placeholder, widget: boolean, default: false, required: false }
+              - { label: Order, name: order, widget: number, value_type: int, default: 100 }
+
+  # ======================= SITE SETTINGS =======================
+  - name: settings
+    label: Site settings
+    files:
+      - name: categories
+        label: Project categories
+        file: src/data/categories.json
+        format: json
+        fields:
+          - label: Categories
+            name: items
+            widget: list
+            fields:
+              - { label: ID (short, unique, used in links), name: id, widget: string }
+              - { label: Label, name: label, widget: string }
+              - { label: Order, name: order, widget: number, value_type: int }
+      - name: capabilities
+        label: Capabilities
+        file: src/data/capabilities.json
+        format: json
+        fields:
+          - label: Capabilities
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: ID (used in links), name: id, widget: string }
+              - { label: Order, name: order, widget: number, value_type: int }
+              - { label: Title, name: title, widget: string }
+              - { label: Short line, name: short, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Image / video, name: media, widget: object, fields: *media }
+              - { label: What we do, name: whatWeDo, widget: list }
+              - { label: What we deliver, name: whatWeDeliver, widget: list }
+              - { label: Our approach, name: approach, widget: text }
+      - name: site
+        label: Texts, navigation & contact
+        file: src/data/site.json
+        format: json
+        fields:
+          - { label: Site name, name: name, widget: string }
+          - { label: SEO description, name: description, widget: text }
+          - label: Navigation
+            name: nav
+            widget: list
+            fields: [{ label: Label, name: label, widget: string }, { label: Path, name: path, widget: string }]
+          - label: Contact
+            name: contact
+            widget: object
+            fields:
+              - { label: Email, name: email, widget: string }
+              - { label: Instagram URL, name: instagram, widget: string }
+              - { label: Instagram handle, name: instagramHandle, widget: string }
+              - { label: Location, name: location, widget: string }
+              - { label: Availability, name: availability, widget: string }
+              - { label: Form endpoint, name: formEndpoint, widget: string }
+          - label: Home
+            name: home
+            widget: object
+            fields:
+              - { label: Hero title lines, name: heroTitle, widget: list }
+              - { label: Hero subtitle, name: heroSub, widget: string }
+              - { label: Hero services line, name: heroServices, widget: string }
+              - { label: Statement lines, name: statement, widget: list }
+              - { label: Intro label, name: introLabel, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Intro points, name: introPoints, widget: list }
+              - { label: Call to action title, name: ctaTitle, widget: string }
+              - { label: Call to action text, name: ctaText, widget: text }
+          - label: Approach (Concept → Delivery)
+            name: approach
+            widget: list
+            fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }]
+          - label: About
+            name: about
+            widget: object
+            fields:
+              - { label: Who we are, name: who, widget: text }
+              - { label: Philosophy, name: philosophy, widget: text }
+              - { label: Vision, name: vision, widget: text }
+              - { label: Vision points, name: visionPoints, widget: list }
+              - { label: Network, name: network, widget: text }
+              - { label: Network roles, name: networkRoles, widget: list }
+          - label: Contact page
+            name: contactPage
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text }
+              - { label: Project types, name: projectTypes, widget: list }
+              - { label: Budget options, name: budgets, widget: list }
+              - { label: Success message, name: success, widget: text }
+              - { label: Error message, name: error, widget: text }

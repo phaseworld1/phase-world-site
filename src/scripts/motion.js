@@ -1,6 +1,7 @@
 // Site-wide motion: loader, reveals, lazy video, header state, mobile menu,
 // active nav, and the 3D hero. Re-runs on every Astro page navigation.
 import { initHero } from './hero-gl.js';
+import { initAmbient } from './ambient.js';
 
 let cleanups = [];
 const onCleanup = (fn) => cleanups.push(fn);
@@ -86,6 +87,8 @@ function hero() {
 }
 
 document.addEventListener('astro:page-load', () => {
+  const amb = document.querySelector('[data-ambient]');
+  if (amb && !amb.dataset.on) { amb.dataset.on = '1'; initAmbient(amb); }
   loader(); reveals(); lazyVideos(); header(); menu(); hero();
 });
 document.addEventListener('astro:before-swap', () => {

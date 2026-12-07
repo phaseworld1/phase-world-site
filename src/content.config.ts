@@ -1,6 +1,9 @@
 import { defineCollection, z, reference } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 
+// Data files are { "items": [...] } so the admin panel can edit them.
+const items = (path: string) => file(path, { parser: (text) => JSON.parse(text).items });
+
 const mediaItem = z.object({
   src: z.string(),
   alt: z.string().default(''),
@@ -47,12 +50,12 @@ const projects = defineCollection({
 });
 
 const categories = defineCollection({
-  loader: file('src/data/categories.json'),
+  loader: items('src/data/categories.json'),
   schema: z.object({ label: z.string(), order: z.number().default(100) }),
 });
 
 const capabilities = defineCollection({
-  loader: file('src/data/capabilities.json'),
+  loader: items('src/data/capabilities.json'),
   schema: z.object({
     order: z.number(),
     title: z.string(),
@@ -74,9 +77,9 @@ const person = z.object({
   url: z.string().default(''),
   order: z.number().default(100),
 });
-const artists = defineCollection({ loader: file('src/data/artists.json'), schema: person });
-const clients = defineCollection({ loader: file('src/data/clients.json'), schema: person });
-const partners = defineCollection({ loader: file('src/data/partners.json'), schema: person });
-const team = defineCollection({ loader: file('src/data/team.json'), schema: person.extend({ group: z.string() }) });
+const artists = defineCollection({ loader: items('src/data/artists.json'), schema: person });
+const clients = defineCollection({ loader: items('src/data/clients.json'), schema: person });
+const partners = defineCollection({ loader: items('src/data/partners.json'), schema: person });
+const team = defineCollection({ loader: items('src/data/team.json'), schema: person.extend({ group: z.string() }) });
 
 export const collections = { projects, categories, capabilities, artists, clients, partners, team };

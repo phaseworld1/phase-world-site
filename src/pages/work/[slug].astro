@@ -14,7 +14,7 @@ const d = project.data;
 const cats = Object.fromEntries((await getCollection('categories')).map((c) => [c.id, c.data.label]));
 const related = all.filter((p) => p.id !== project.id && p.data.category.id === d.category.id).slice(0, 3);
 const relatedList = related.length ? related : all.filter((p) => p.id !== project.id).slice(0, 3);
-const hero = d.hero ?? d.cover;
+const hero = d.hero?.src ? d.hero : d.cover;
 
 // The project type decides which deliverables lead the page.
 const ORDER = {

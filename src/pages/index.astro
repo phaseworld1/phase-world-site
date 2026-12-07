@@ -6,7 +6,6 @@ import Approach from '../components/Approach.astro';
 import Collaborators from '../components/Collaborators.astro';
 import site from '../data/site.json';
 import { href } from '../lib/url.js';
-import { chunk } from '../lib/text.js';
 
 const projects = (await getCollection('projects', (p) => p.data.status === 'published')).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.filter((p) => p.data.featured).slice(0, 4);
@@ -36,9 +35,9 @@ const layout = [
         <p class="hero__sub muted">{site.home.heroSub}</p>
       </div>
       <div class="hero__meta micro">
-        <span class="muted">{site.contact.location.split(',')[0]} — {site.contact.availability}</span>
+        <span class="hero__loc"><i class="live-dot" aria-hidden="true"></i><span class="muted">{site.contact.location.split(',')[0]} — {site.contact.availability}</span></span>
         <span class="hero__scroll" aria-hidden="true">Scroll</span>
-        <span class="muted">Photography / Multicam / Film</span>
+        <span class="muted">{site.home.heroServices}</span>
       </div>
     </div>
   </section>
@@ -46,13 +45,13 @@ const layout = [
   <!-- 02 · Statement -->
   <section class="section wrap statement">
     <p class="display xl" data-reveal="lines">
-      {chunk(site.home.statement, 3).map((l) => <span class="ln"><span>{l}</span></span>)}
+      {site.home.statement.map((l) => <span class="ln"><span>{l}</span></span>)}
     </p>
   </section>
 
   <!-- 03 · Intro -->
   <section class="wrap intro">
-    <p class="micro kicker" data-reveal>The studio</p>
+    <p class="micro kicker" data-reveal>{site.home.introLabel}</p>
     <div class="intro__grid">
       <p class="lead" data-reveal>{site.home.intro}</p>
       <ul class="intro__points micro" data-reveal style="--d:.15s">
@@ -83,7 +82,7 @@ const layout = [
     <ul class="caps__list" data-caps>
       {caps.map((c, i) => (
         <li data-reveal style={`--d:${i * 0.06}s`}>
-          <a href={`${href('/capabilities')}#${c.id}`} class="caps__row" data-preview={c.data.media.poster ?? c.data.media.src}>
+          <a href={`${href('/capabilities')}#${c.id}`} class="caps__row">
             <span class="micro muted">{String(i + 1).padStart(2, '0')}</span>
             <span class="display caps__title">{c.data.title}</span>
             <span class="caps__short muted">{c.data.short}</span>
@@ -92,7 +91,6 @@ const layout = [
         </li>
       ))}
     </ul>
-    <div class="caps__preview" data-caps-preview aria-hidden="true"><img alt="" /></div>
   </section>
 
   <!-- 06 · Artists & clients -->
@@ -117,22 +115,6 @@ const layout = [
   </section>
 </Base>
 
-<script>
-  // Capabilities hover preview (desktop pointers only)
-  document.addEventListener('astro:page-load', () => {
-    const list = document.querySelector('[data-caps]');
-    const prev = document.querySelector('[data-caps-preview]');
-    if (!list || !prev || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const img = prev.querySelector('img');
-    let x = 0, y = 0, cx = 0, cy = 0, raf = 0, on = false;
-    const loop = () => { cx += (x - cx) * 0.14; cy += (y - cy) * 0.14; prev.style.transform = `translate3d(${cx}px, ${cy}px, 0)`; if (on) raf = requestAnimationFrame(loop); };
-    list.addEventListener('pointermove', (e) => { x = e.clientX + 24; y = e.clientY - 120; });
-    list.querySelectorAll('[data-preview]').forEach((a) => {
-      a.addEventListener('pointerenter', () => { img.src = a.dataset.preview; prev.classList.add('is-on'); if (!on) { on = true; cx = x; cy = y; loop(); } });
-    });
-    list.addEventListener('pointerleave', () => { prev.classList.remove('is-on'); on = false; cancelAnimationFrame(raf); });
-  });
-</script>
 
 <style>
   .hero { position: relative; min-height: 100svh; overflow: hidden; }
@@ -159,6 +141,7 @@ const layout = [
   .hero__meta { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: end; padding-top: clamp(24px, 4vh, 48px); opacity: 0; animation: heroFade 1.4s ease 1.5s forwards; }
   .hero__meta > :first-child { justify-self: start; text-align: left; }
   .hero__meta > :last-child { justify-self: end; text-align: right; }
+  .hero__loc { display: inline-flex; align-items: center; gap: 12px; }
   .hero__scroll { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
   .hero__scroll::after { content: ""; width: 1px; height: 36px; background: linear-gradient(var(--fg), transparent); animation: scrollCue 2.4s var(--ease-io) infinite; transform-origin: top; }
   @keyframes scrollCue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
@@ -189,10 +172,6 @@ const layout = [
   .caps__row:hover { padding-left: 16px; }
   .caps__row:hover .caps__arrow { transform: translateX(6px); color: var(--accent-hot); }
   .caps__list:hover .caps__row:not(:hover) { color: var(--dim); }
-  .caps__preview { position: fixed; left: 0; top: 0; width: 260px; aspect-ratio: 4/5; pointer-events: none; z-index: 20; opacity: 0; transition: opacity 0.4s ease; overflow: hidden; }
-  .caps__preview img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); transition: transform 0.8s var(--ease); }
-  .caps__preview:global(.is-on) { opacity: 1; }
-  .caps__preview:global(.is-on) img { transform: none; }
   .appr-title { margin-bottom: clamp(40px, 6vw, 80px); }
 
   @media (max-width: 900px) {
