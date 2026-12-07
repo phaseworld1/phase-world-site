@@ -1,6 +1,6 @@
 {
   "name": "PHASE.WORLD",
-  "description": "PHASE.WORLD is a creative production house for event photography, multicam production, live streaming, films and artist visuals. Cairo — Middle East.",
+  "description": "PHASE.WORLD is a creative production house for event photography, multicam production, live streaming, films and artist visuals. Egypt — Middle East.",
   "nav": [
     {
       "label": "Work",
@@ -31,7 +31,7 @@
     "email": "contact@phaseworld.co",
     "instagram": "https://www.instagram.com/phase.world",
     "instagramHandle": "@phase.world",
-    "location": "Cairo, Egypt",
+    "location": "Egypt",
     "availability": "Middle East",
     "formEndpoint": "https://formsubmit.co/ajax/contact@phaseworld.co"
   },

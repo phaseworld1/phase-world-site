@@ -35,7 +35,7 @@ const layout = [
         <p class="hero__sub muted">{site.home.heroSub}</p>
       </div>
       <div class="hero__meta micro">
-        <span class="hero__loc"><i class="live-dot" aria-hidden="true"></i><span class="muted">{site.contact.location.split(',')[0]} — {site.contact.availability}</span></span>
+        <span class="hero__loc"><i class="live-dot" aria-hidden="true"></i><span class="muted">{site.contact.location} — {site.contact.availability}</span></span>
         <span class="hero__scroll" aria-hidden="true">Scroll</span>
         <span class="muted">{site.home.heroServices}</span>
       </div>
@@ -142,8 +142,20 @@ const layout = [
   .hero__meta > :first-child { justify-self: start; text-align: left; }
   .hero__meta > :last-child { justify-self: end; text-align: right; }
   .hero__loc { display: inline-flex; align-items: center; gap: 12px; }
-  .hero__scroll { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
-  .hero__scroll::after { content: ""; width: 1px; height: 36px; background: linear-gradient(var(--fg), transparent); animation: scrollCue 2.4s var(--ease-io) infinite; transform-origin: top; }
+  .hero__scroll {
+    display: inline-flex; flex-direction: column; align-items: center; gap: 12px;
+    font-size: 13px; letter-spacing: 0.34em; padding-left: 0.34em; color: #fff;
+    animation: neon 3.2s linear infinite;
+  }
+  /* white neon: steady glow with a short flicker off and back on */
+  @keyframes neon {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+      opacity: 1;
+      text-shadow: 0 0 4px #fff, 0 0 10px rgba(255,255,255,.85), 0 0 22px rgba(255,255,255,.55), 0 0 42px rgba(255,255,255,.3);
+    }
+    20%, 24%, 55% { opacity: 0.25; text-shadow: none; }
+  }
+  .hero__scroll::after { content: ""; width: 1px; height: 40px; background: linear-gradient(var(--fg), transparent); box-shadow: 0 0 8px rgba(255,255,255,.6); animation: scrollCue 2.4s var(--ease-io) infinite; transform-origin: top; }
   @keyframes scrollCue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
   .statement { padding-bottom: clamp(40px, 6vw, 80px); }
