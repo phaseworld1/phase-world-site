@@ -27,12 +27,13 @@ const c = site.contact; const p = site.contactPage;
             <label class="fld"><span class="micro">Email *</span><input name="email" type="email" autocomplete="email" required /><em data-err>Please enter a valid email.</em></label>
             <label class="fld"><span class="micro">Project location</span><input name="location" placeholder="City, Country" /></label>
           </div>
-          <div class="row">
-            <label class="fld"><span class="micro">Project type *</span>
-              <select name="project_type" required><option value="">Select…</option>{p.projectTypes.map((t) => <option>{t}</option>)}</select>
-              <em data-err>Please choose a project type.</em></label>
-            <label class="fld"><span class="micro">Estimated budget (optional)</span>
-              <select name="budget">{p.budgets.map((b) => <option>{b}</option>)}</select></label>
+          <div class="fld fld--group" data-group="types">
+            <span class="micro">Project type * <span class="muted">— select all that apply</span></span>
+            <div class="chips">
+              {p.projectTypes.map((t) => <label class="chk"><input type="checkbox" name="type_choice" value={t} /><span>{t}</span></label>)}
+            </div>
+            <input type="hidden" name="project_type" />
+            <em data-err>Please choose at least one project type.</em>
           </div>
           <label class="fld"><span class="micro">Project details *</span><textarea name="details" rows="5" required minlength="20" placeholder="Dates, venue, artists, what you need…"></textarea><em data-err>Tell us a little more (at least 20 characters).</em></label>
           <div class="form__foot">
@@ -68,16 +69,24 @@ const c = site.contact; const p = site.contactPage;
     const label = btn.querySelector('[data-label]');
     const done = document.querySelector('[data-done]');
     const check = (el) => { const ok = el.checkValidity(); el.closest('.fld')?.classList.toggle('is-bad', !ok); return ok; };
-    form.querySelectorAll('input, select, textarea').forEach((el) => el.addEventListener('blur', () => el.closest('.fld.is-touched, .fld') && check(el)));
+    form.querySelectorAll('input:not([type=checkbox]), select, textarea').forEach((el) => el.addEventListener('blur', () => { if (el.value) check(el); }));
+    form.querySelectorAll('input[name="type_choice"]').forEach((c) => c.addEventListener('change', () =>
+      form.querySelector('[data-group="types"]').classList.toggle('is-bad', !form.querySelector('input[name="type_choice"]:checked'))));
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fields = [...form.querySelectorAll('[required]')];
       const bad = fields.filter((el) => !check(el));
-      if (bad.length) { bad[0].focus(); status.textContent = 'Please check the highlighted fields.'; status.className = 'status is-err'; return; }
+      const types = [...form.querySelectorAll('input[name="type_choice"]:checked')].map((c) => c.value);
+      const group = form.querySelector('[data-group="types"]');
+      group.classList.toggle('is-bad', types.length === 0);
+      if (!types.length) bad.push(group);
+      form.project_type.value = types.join(', ');
+      if (bad.length) { bad[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); status.textContent = 'Please check the highlighted fields.'; status.className = 'status is-err'; return; }
       if (form._honey.value) return; // bot
       btn.disabled = true; label.textContent = 'Sending…'; status.textContent = ''; status.className = 'status';
       try {
-        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const body = new FormData(form); body.delete('type_choice');
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body });
         const json = await res.json().catch(() => ({}));
         if (!res.ok || json.success === false || json.success === 'false') throw new Error(json.message || res.statusText);
         form.hidden = true; done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -109,6 +118,14 @@ const c = site.contact; const p = site.contactPage;
   .fld em { display: none; font-style: normal; font-size: 12px; color: var(--accent-hot); }
   .fld.is-bad input, .fld.is-bad select, .fld.is-bad textarea { border-color: var(--accent-hot); }
   .fld.is-bad em { display: block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chk { position: relative; cursor: pointer; }
+  .chk input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chk span { display: inline-block; padding: 11px 15px; border: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); transition: all 0.35s; }
+  .chk:hover span { border-color: var(--dim); color: var(--fg); }
+  .chk input:checked + span { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .chk input:focus-visible + span { outline: 1px solid var(--fg); outline-offset: 3px; }
+  .fld--group.is-bad .chk span { border-color: #5a1216; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .form__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .btn[disabled] { opacity: 0.5; pointer-events: none; }
