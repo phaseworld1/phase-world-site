@@ -57,7 +57,7 @@ function header() {
   onCleanup(() => removeEventListener('scroll', onScroll));
 
   // active link
-  const path = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/\/+$/, '') || '/';
+  const path = document.querySelector('main')?.dataset.page || '/';
   h.querySelectorAll('[data-nav]').forEach((a) => {
     const p = a.dataset.nav;
     const on = p === '/' ? path === '/' : path === p || path.startsWith(p + '/');
@@ -95,3 +95,7 @@ document.addEventListener('astro:before-swap', () => {
 });
 // <html> attributes are replaced on navigation; keep the loader switched off.
 document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('no-loader'));
+
+// Private preview build has no client router (its host serves files under a
+// sub-path); fire the same lifecycle event once the page has loaded.
+if (import.meta.env.PREVIEW) addEventListener('load', () => document.dispatchEvent(new Event('astro:page-load')), { once: true });

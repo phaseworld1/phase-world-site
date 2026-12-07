@@ -4,7 +4,7 @@
 - `main` = the LIVE Coming Soon page at https://phaseworld.co (GitHub Pages, root of `main`). Do not touch it.
 - `dev` = the full website (Astro). Never merge `dev` into `main`, change Pages settings, or touch DNS without Kiro's explicit approval.
 - `netlify.toml` on `dev` cancels every Netlify build from this branch.
-- Review builds: `npm run preview:build` → `dist-preview/` (flat .html links), published privately as a claude.ai artifact. Files whose name starts with `_` must be renamed before publishing (the artifact host reserves `_`).
+- Review builds: `npm run preview:build` → `dist-preview/`, published privately as a claude.ai artifact. The artifact host serves files under a sub-path, so the preview build uses relative paths (scripts/relativize-preview.py), no client router (cross-document view transitions instead), and renames `_` files.
 
 ## Structure
 - `src/data/*.json` — site copy, nav, contact, capabilities, categories, artists, clients, partners, team.

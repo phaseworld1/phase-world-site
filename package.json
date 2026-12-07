@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview:build": "PREVIEW=1 astro build --outDir dist-preview"
+    "preview:build": "PREVIEW=1 astro build --outDir dist-preview && python3 scripts/relativize-preview.py dist-preview"
   },
   "dependencies": {
     "@fontsource/inter-tight": "^5.3.0",
