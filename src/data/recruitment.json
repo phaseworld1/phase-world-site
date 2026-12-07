@@ -1,0 +1,49 @@
+{
+  "title": [
+    "Be part of",
+    "the phase."
+  ],
+  "intro": "We’re always looking for creative minds, skilled professionals and people who see things differently. Tell us about yourself and let’s create something together.",
+  "jobTitles": [
+    "Photographer",
+    "Videographer",
+    "Mobile Coverage",
+    "Editor",
+    "Creative Director",
+    "Producer Manager",
+    "Business Development",
+    "Rental Club"
+  ],
+  "experienceLevels": [
+    "Junior",
+    "Senior",
+    "3+ Years",
+    "5+ Years",
+    "Legend"
+  ],
+  "categories": [
+    "Nightlife & Festivals",
+    "Events",
+    "Corporate",
+    "Commercial",
+    "Products",
+    "Lifestyle",
+    "Hospitality"
+  ],
+  "workPreferences": [
+    "Freelance",
+    "Full-time",
+    "Part-time",
+    "Project-based"
+  ],
+  "availability": [
+    "Available now",
+    "Available soon",
+    "Currently working"
+  ],
+  "cvMaxMB": 5,
+  "consent": "I agree to PHASE.WORLD storing and reviewing the information I submit for recruitment purposes.",
+  "successTitle": "Application received.",
+  "successText": "Thank you for your interest in joining PHASE.WORLD. We’ve received your application and will be in touch if there’s a suitable opportunity.",
+  "errorText": "Your application couldn’t be sent. Please check your connection and try again — or email us if the problem continues."
+}

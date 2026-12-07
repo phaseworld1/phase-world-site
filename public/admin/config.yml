@@ -210,6 +210,10 @@ collections:
             name: nav
             widget: list
             fields: [{ label: Label, name: label, widget: string }, { label: Path, name: path, widget: string }]
+          - label: Footer & menu extra links
+            name: secondaryNav
+            widget: list
+            fields: [{ label: Label, name: label, widget: string }, { label: Path, name: path, widget: string }]
           - label: Contact
             name: contact
             widget: object
@@ -257,3 +261,20 @@ collections:
               - { label: Budget options, name: budgets, widget: list }
               - { label: Success message, name: success, widget: text }
               - { label: Error message, name: error, widget: text }
+      - name: recruitment
+        label: Join the Team (form & texts)
+        file: src/data/recruitment.json
+        format: json
+        fields:
+          - { label: Title lines, name: title, widget: list }
+          - { label: Intro, name: intro, widget: text }
+          - { label: Job titles, name: jobTitles, widget: list, hint: "After changing options, the server copy is updated automatically on the next deploy." }
+          - { label: Experience levels, name: experienceLevels, widget: list }
+          - { label: Categories, name: categories, widget: list }
+          - { label: Work preferences, name: workPreferences, widget: list }
+          - { label: Availability options, name: availability, widget: list }
+          - { label: CV max size (MB), name: cvMaxMB, widget: number, value_type: int }
+          - { label: Consent text, name: consent, widget: text }
+          - { label: Success title, name: successTitle, widget: string }
+          - { label: Success text, name: successText, widget: text }
+          - { label: Error text, name: errorText, widget: text }

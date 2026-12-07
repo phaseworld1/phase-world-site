@@ -1,0 +1,237 @@
+---
+import Base from '../layouts/Base.astro';
+import r from '../data/recruitment.json';
+import svc from '../data/services.json';
+const endpoint = svc.supabaseUrl ? `${svc.supabaseUrl.replace(/\/$/, '')}/functions/v1/submit-application` : '';
+---
+<Base title="Join the Team" description="Join PHASE.WORLD — photographers, videographers, editors, producers and creative minds." footerCta={false}>
+  <section class="wrap join">
+    <p class="micro kicker" data-reveal>Join the team</p>
+    <h1 class="display mega" data-reveal="lines">{r.title.map((l) => <span class="ln"><span>{l}</span></span>)}</h1>
+    <p class="lead muted join__intro" data-reveal style="--d:.2s">{r.intro}</p>
+
+    <form class="app" data-app novalidate
+      data-endpoint={endpoint} data-anon={svc.supabaseAnonKey} data-maxmb={r.cvMaxMB} data-error={r.errorText}>
+
+      <fieldset class="sec" data-reveal>
+        <legend><span class="micro muted">01</span><span class="m">Personal information</span></legend>
+        <div class="grid2">
+          <label class="fld"><span class="micro">First name *</span><input name="first_name" autocomplete="given-name" required maxlength="80" /><em>Please enter your first name.</em></label>
+          <label class="fld"><span class="micro">Last name *</span><input name="last_name" autocomplete="family-name" required maxlength="80" /><em>Please enter your last name.</em></label>
+          <label class="fld"><span class="micro">Phone number *</span><input name="phone" type="tel" autocomplete="tel" required pattern="^\+?[0-9\s\-().]{7,20}$" placeholder="+20 1xx xxx xxxx" /><em>Please enter a valid phone number.</em></label>
+          <label class="fld"><span class="micro">Email address *</span><input name="email" type="email" autocomplete="email" required maxlength="160" /><em>Please enter a valid email.</em></label>
+          <label class="fld"><span class="micro">Current location</span><input name="location" autocomplete="address-level2" maxlength="120" placeholder="City, Country" /></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="sec" data-reveal>
+        <legend><span class="micro muted">02</span><span class="m">Position & experience</span></legend>
+        <div class="grid2">
+          <label class="fld"><span class="micro">Job title *</span>
+            <select name="job_title" required><option value="">Select…</option>{r.jobTitles.map((j) => <option>{j}</option>)}</select>
+            <em>Please choose a position.</em></label>
+          <label class="fld"><span class="micro">Experience level *</span>
+            <select name="experience" required><option value="">Select…</option>{r.experienceLevels.map((j) => <option>{j}</option>)}</select>
+            <em>Please choose your experience level.</em></label>
+        </div>
+        <div class="fld fld--group" data-group="categories">
+          <span class="micro">Categories of experience * <span class="muted">— select all that apply</span></span>
+          <div class="chips">
+            {r.categories.map((c) => (
+              <label class="chk"><input type="checkbox" name="categories" value={c} /><span>{c}</span></label>
+            ))}
+          </div>
+          <em>Please select at least one category.</em>
+        </div>
+      </fieldset>
+
+      <fieldset class="sec" data-reveal>
+        <legend><span class="micro muted">03</span><span class="m">Equipment & portfolio</span></legend>
+        <label class="fld"><span class="micro">Equipment used</span><textarea name="equipment" rows="4" maxlength="2000" placeholder="Cameras, lenses, lighting, editing setup…"></textarea></label>
+        <div class="grid2">
+          <label class="fld"><span class="micro">Portfolio / Instagram link *</span><input name="portfolio_url" type="text" inputmode="url" required maxlength="300" placeholder="https://… or instagram.com/yourname" /><em>Please enter a valid link.</em></label>
+          <div class="fld" data-cv>
+            <span class="micro">CV — PDF only, max {r.cvMaxMB} MB</span>
+            <label class="file">
+              <input type="file" name="cv" accept="application/pdf,.pdf" />
+              <span class="file__btn micro">Choose file</span>
+              <span class="file__name muted" data-cv-name>No file selected</span>
+            </label>
+            <em data-cv-err>Please upload a PDF under {r.cvMaxMB} MB.</em>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="sec" data-reveal>
+        <legend><span class="micro muted">04</span><span class="m">Additional information</span></legend>
+        <div class="grid2">
+          <div class="fld"><span class="micro">Work preference</span>
+            <div class="chips">{r.workPreferences.map((w) => <label class="chk"><input type="radio" name="work_preference" value={w} /><span>{w}</span></label>)}</div></div>
+          <div class="fld"><span class="micro">Availability</span>
+            <div class="chips">{r.availability.map((w) => <label class="chk"><input type="radio" name="availability" value={w} /><span>{w}</span></label>)}</div></div>
+        </div>
+        <label class="fld"><span class="micro">Tell us about yourself</span><textarea name="about" rows="4" maxlength="1500"></textarea></label>
+      </fieldset>
+
+      <input type="text" name="company_website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      {svc.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={svc.turnstileSiteKey} data-theme="dark"></div>}
+
+      <label class="consent fld" data-reveal>
+        <span class="chk chk--box"><input type="checkbox" name="consent" value="yes" required /><span>{r.consent}</span></span>
+        <em>Please confirm to continue.</em>
+      </label>
+
+      <div class="foot">
+        <button class="btn" type="submit" data-submit><span data-label>Submit application</span> <span class="arrow">→</span></button>
+        <div class="prog" data-prog hidden><span data-bar></span></div>
+        <p class="status" role="status" aria-live="polite" data-status></p>
+      </div>
+    </form>
+
+    <div class="done" data-done hidden tabindex="-1">
+      <p class="micro kicker">Thank you</p>
+      <h2 class="display xl">{r.successTitle}</h2>
+      <p class="lead muted">{r.successText}</p>
+    </div>
+  </section>
+  {svc.turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+</Base>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const form = document.querySelector('[data-app]');
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = '1';
+    const $ = (s) => form.querySelector(s);
+    const status = $('[data-status]'), btn = $('[data-submit]'), label = $('[data-label]');
+    const prog = $('[data-prog]'), bar = $('[data-bar]');
+    const cvInput = $('input[name="cv"]'), cvName = $('[data-cv-name]'), cvBox = $('[data-cv]');
+    const maxBytes = Number(form.dataset.maxmb) * 1024 * 1024;
+    let sending = false;
+
+    const normUrl = (v) => {
+      v = v.trim();
+      if (/^@[\w.]+$/.test(v)) return `https://instagram.com/${v.slice(1)}`;
+      if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v;
+      try { const u = new URL(v); return /\./.test(u.hostname) ? u.href : ''; } catch { return ''; }
+    };
+    const cvOk = () => {
+      const f = cvInput.files[0];
+      const ok = !f || ((f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) && f.size <= maxBytes && f.size > 0);
+      cvBox.classList.toggle('is-bad', !ok); return ok;
+    };
+    cvInput.addEventListener('change', () => {
+      const f = cvInput.files[0];
+      cvName.textContent = f ? `${f.name} — ${(f.size / 1024 / 1024).toFixed(1)} MB` : 'No file selected';
+      cvOk();
+    });
+    const check = (el) => {
+      let ok = el.checkValidity();
+      if (el.name === 'portfolio_url') ok = ok && !!normUrl(el.value);
+      el.closest('.fld')?.classList.toggle('is-bad', !ok); return ok;
+    };
+    form.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea').forEach((el) =>
+      el.addEventListener('blur', () => { if (el.value) check(el); }));
+    const catsOk = () => {
+      const ok = form.querySelectorAll('input[name="categories"]:checked').length > 0;
+      form.querySelector('[data-group="categories"]').classList.toggle('is-bad', !ok); return ok;
+    };
+    form.querySelectorAll('input[name="categories"]').forEach((c) => c.addEventListener('change', catsOk));
+
+    const fail = (msg) => { status.textContent = msg; status.className = 'status is-err'; };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (sending) return;
+      const fields = [...form.querySelectorAll('[required]')].filter((el) => el.type !== 'checkbox' || el.name === 'consent');
+      const bad = fields.filter((el) => !check(el));
+      const cats = catsOk(), cv = cvOk();
+      if (bad.length || !cats || !cv) {
+        fail('Please check the highlighted fields.');
+        (bad[0] || form.querySelector('.is-bad'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (form.company_website.value) return; // bot
+      if (!form.dataset.endpoint) { fail('Applications aren’t connected yet — this form will open once the recruitment system is live.'); return; }
+
+      const data = new FormData(form);
+      data.set('portfolio_url', normUrl(form.portfolio_url.value));
+      if (!cvInput.files[0]) data.delete('cv');
+      sending = true; btn.disabled = true; label.textContent = 'Sending…'; status.textContent = ''; status.className = 'status';
+      prog.hidden = false; bar.style.transform = 'scaleX(0)';
+
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', form.dataset.endpoint);
+      xhr.setRequestHeader('apikey', form.dataset.anon);
+      xhr.setRequestHeader('Authorization', `Bearer ${form.dataset.anon}`);
+      xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) bar.style.transform = `scaleX(${ev.loaded / ev.total})`; };
+      const finish = () => { sending = false; btn.disabled = false; label.textContent = 'Submit application'; prog.hidden = true; };
+      xhr.onload = () => {
+        let res = {}; try { res = JSON.parse(xhr.responseText); } catch {}
+        if (xhr.status >= 200 && xhr.status < 300 && res.ok) {
+          form.hidden = true;
+          const done = document.querySelector('[data-done]'); done.hidden = false; done.focus();
+          done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        finish();
+        fail(res.error || form.dataset.error);
+        if (res.field) form.querySelector(`[name="${res.field}"]`)?.closest('.fld')?.classList.add('is-bad');
+        window.turnstile?.reset?.();
+      };
+      xhr.onerror = () => { finish(); fail(form.dataset.error); };
+      xhr.send(data);
+    });
+  });
+</script>
+
+<style>
+  .join { padding-top: clamp(140px, 22vh, 240px); }
+  .join__intro { max-width: 34ch; margin: clamp(28px, 4vw, 56px) 0 clamp(56px, 8vw, 120px) auto; }
+  .app { display: grid; gap: clamp(40px, 6vw, 80px); max-width: 1080px; }
+  .sec { border: 0; margin: 0; padding: 0; display: grid; gap: 28px; min-width: 0; }
+  .sec legend { display: flex; align-items: baseline; gap: 18px; padding: 0 0 18px; border-bottom: 1px solid var(--line); width: 100%; margin-bottom: 6px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .fld { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .fld > .micro { color: var(--muted); }
+  .fld input:not([type=checkbox]):not([type=radio]):not([type=file]), .fld select, .fld textarea {
+    font: inherit; font-size: 16px; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--dim);
+    padding: 10px 0 12px; border-radius: 0; outline: none; transition: border-color 0.4s; width: 100%;
+  }
+  .fld select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='%23888'/%3E%3C/svg%3E") right 4px center no-repeat; padding-right: 20px; }
+  .fld select option { background: #111; }
+  .fld textarea { resize: vertical; }
+  .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--fg); }
+  .fld > em { display: none; font-style: normal; font-size: 12px; color: var(--accent-hot); }
+  .fld.is-bad > em { display: block; }
+  .fld.is-bad input, .fld.is-bad select, .fld.is-bad textarea { border-color: var(--accent-hot) !important; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chk { position: relative; cursor: pointer; }
+  .chk input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chips .chk span { display: inline-block; padding: 11px 15px; border: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); transition: all 0.35s; }
+  .chips .chk:hover span { border-color: var(--dim); color: var(--fg); }
+  .chips .chk input:checked + span { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .chips .chk input:focus-visible + span { outline: 1px solid var(--fg); outline-offset: 3px; }
+  .fld--group.is-bad .chk span { border-color: #5a1216; }
+
+  .file { position: relative; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--dim); padding: 8px 0 12px; cursor: pointer; }
+  .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .file__btn { border: 1px solid var(--fg); padding: 9px 12px; flex: none; }
+  .file__name { font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  [data-cv].is-bad .file { border-color: var(--accent-hot); }
+  [data-cv].is-bad [data-cv-err] { display: block; }
+
+  .consent .chk--box { display: flex; gap: 14px; align-items: flex-start; font-size: 0.95rem; color: var(--muted); max-width: 70ch; }
+  .chk--box input { position: relative; opacity: 1; flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--fg); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .foot { display: grid; gap: 16px; justify-items: start; }
+  .btn[disabled] { opacity: 0.5; pointer-events: none; }
+  .prog { width: min(420px, 100%); height: 1px; background: var(--line); overflow: hidden; }
+  .prog span { display: block; height: 100%; background: var(--fg); transform-origin: left; transform: scaleX(0); transition: transform 0.2s linear; }
+  .status { margin: 0; font-size: 0.92rem; min-height: 1.4em; }
+  .status.is-err { color: var(--accent-hot); }
+  .done { padding: clamp(40px, 6vw, 80px) 0; border-top: 1px solid var(--fg); display: grid; gap: 24px; outline: none; }
+  .done .lead { max-width: 40ch; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+</style>

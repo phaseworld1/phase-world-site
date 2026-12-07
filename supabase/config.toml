@@ -1,0 +1,4 @@
+# The submit endpoint is public by design (anyone can apply); it does its own
+# validation, spam check and rate limiting. Admin data is protected by RLS.
+[functions.submit-application]
+verify_jwt = false

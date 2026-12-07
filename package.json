@@ -3,8 +3,9 @@
   "description": "PHASE.WORLD website",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview:build": "PREVIEW=1 astro build --outDir dist-preview && python3 scripts/relativize-preview.py dist-preview"
+    "build": "node scripts/sync-recruitment.mjs && astro build",
+    "preview:build": "PREVIEW=1 astro build --outDir dist-preview && python3 scripts/relativize-preview.py dist-preview",
+    "sync:recruit": "node scripts/sync-recruitment.mjs"
   },
   "dependencies": {
     "@fontsource/inter-tight": "^5.3.0",

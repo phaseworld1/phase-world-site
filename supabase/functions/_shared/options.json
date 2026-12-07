@@ -1,0 +1,40 @@
+{
+  "jobTitles": [
+    "Photographer",
+    "Videographer",
+    "Mobile Coverage",
+    "Editor",
+    "Creative Director",
+    "Producer Manager",
+    "Business Development",
+    "Rental Club"
+  ],
+  "experienceLevels": [
+    "Junior",
+    "Senior",
+    "3+ Years",
+    "5+ Years",
+    "Legend"
+  ],
+  "categories": [
+    "Nightlife & Festivals",
+    "Events",
+    "Corporate",
+    "Commercial",
+    "Products",
+    "Lifestyle",
+    "Hospitality"
+  ],
+  "workPreferences": [
+    "Freelance",
+    "Full-time",
+    "Part-time",
+    "Project-based"
+  ],
+  "availability": [
+    "Available now",
+    "Available soon",
+    "Currently working"
+  ],
+  "cvMaxMB": 5
+}

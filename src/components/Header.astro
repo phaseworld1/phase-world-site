@@ -23,7 +23,7 @@ import { href } from '../lib/url.js';
     <nav aria-label="Mobile">
       <ul>
         <li><a class="display" href={href('/')} data-nav="/">Home</a></li>
-        {site.nav.map((n) => (<li><a class="display" href={href(n.path)} data-nav={n.path}>{n.label}</a></li>))}
+        {[...site.nav, ...site.secondaryNav].map((n) => (<li><a class="display" href={href(n.path)} data-nav={n.path}>{n.label}</a></li>))}
       </ul>
     </nav>
     <div class="menu__foot micro">
@@ -45,7 +45,7 @@ import { href } from '../lib/url.js';
   :global(.hdr.is-hidden) .hdr__in { transform: translateY(-110%); }
   .hdr__brand { display: inline-flex; line-height: 0; position: relative; z-index: 2; }
   .hdr__brand img { height: clamp(22px, 2.2vw, 28px); width: auto; }
-  .hdr__nav ul { display: flex; gap: clamp(18px, 2.4vw, 40px); list-style: none; margin: 0; padding: 0; }
+  .hdr__nav ul { display: flex; gap: clamp(16px, 2.1vw, 36px); list-style: none; margin: 0; padding: 0; }
   .hdr__nav a { color: var(--muted); transition: color 0.4s ease; display: inline-flex; align-items: center; gap: 8px; }
   .hdr__nav a:hover, .hdr__nav a[aria-current="page"] { color: var(--fg); }
   .hdr__nav a[aria-current="page"]::before {
@@ -71,7 +71,7 @@ import { href } from '../lib/url.js';
   .menu a.display[aria-current="page"] { color: var(--muted); }
   .menu li:nth-child(2) a { transition-delay: 0.04s; } .menu li:nth-child(3) a { transition-delay: 0.08s; }
   .menu li:nth-child(4) a { transition-delay: 0.12s; } .menu li:nth-child(5) a { transition-delay: 0.16s; }
-  .menu li:nth-child(6) a { transition-delay: 0.2s; }
+  .menu li:nth-child(6) a { transition-delay: 0.2s; } .menu li:nth-child(7) a { transition-delay: 0.24s; }
   .menu__foot { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); flex-wrap: wrap; }
   :global(.menu-open) .menu { clip-path: inset(0 0 0 0); pointer-events: auto; }
   :global(.menu-open) .menu a.display { transform: none; }
@@ -79,7 +79,7 @@ import { href } from '../lib/url.js';
   :global(.menu-open) .hdr__toggle .close { display: inline; }
   :global(.menu-open) .hdr__in { background: none; transform: none; }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
     .hdr__nav { display: none; }
     .hdr__toggle { display: block; }
   }

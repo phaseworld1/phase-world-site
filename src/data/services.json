@@ -1,0 +1,6 @@
+{
+  "_note": "Public keys only. Secret keys live in Supabase function secrets, never here.",
+  "supabaseUrl": "",
+  "supabaseAnonKey": "",
+  "turnstileSiteKey": ""
+}

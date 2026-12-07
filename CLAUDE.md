@@ -16,6 +16,11 @@
 - `public/media/ph/` — generated placeholder stills/loops. Replace with real media later.
 - `coming-soon/index.html` — copy of the live Coming Soon page.
 
+## Recruitment (Join the Team)
+- `/join/` form, `/team-admin/` owner dashboard (noindex). Backend: Supabase (see `supabase/README.md`).
+- Options and copy: `src/data/recruitment.json` → synced into `supabase/functions/_shared/options.json` by `npm run sync:recruit` (also runs on build). Redeploy the function after changing options.
+- Public keys in `src/data/services.json`; secrets only as Supabase function secrets. Empty keys = form and dashboard show "not connected".
+
 ## Rules
 - Palette: #050505, white, muted grey, deep red only as a signal (active nav dot, live indicator, errors, approach arrows).
 - Never invent client, artist or partner names. Empty lists render labelled placeholder slots.

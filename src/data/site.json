@@ -21,6 +21,10 @@
     {
       "label": "Contact",
       "path": "/contact"
+    },
+    {
+      "label": "Join the Team",
+      "path": "/join"
     }
   ],
   "contact": {
@@ -116,5 +120,6 @@
     ],
     "success": "Thank you — your message is on its way. We’ll be in touch within two working days.",
     "error": "Something went wrong and your message wasn’t sent. Please try again, or email us directly."
-  }
+  },
+  "secondaryNav": []
 }

@@ -1,0 +1,279 @@
+---
+// Recruitment dashboard — owner only. Access is enforced by Supabase Auth and
+// row-level security in the database, not by this page being hard to find.
+import '@fontsource/inter-tight/400.css';
+import '@fontsource/inter-tight/500.css';
+import '@fontsource/inter-tight/700.css';
+import '../../styles/global.css';
+import svc from '../../data/services.json';
+import r from '../../data/recruitment.json';
+const statuses = ['new', 'reviewing', 'shortlisted', 'contacted', 'rejected'];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Recruitment — PHASE.WORLD</title>
+</head>
+<body>
+  <div class="adm" id="adm"
+    data-url={svc.supabaseUrl} data-key={svc.supabaseAnonKey}
+    data-jobs={JSON.stringify(r.jobTitles)} data-levels={JSON.stringify(r.experienceLevels)} data-cats={JSON.stringify(r.categories)}>
+    <header class="bar">
+      <img src="/brand/wordmark.png" alt="PHASE.WORLD" width="600" height="138" />
+      <span class="micro muted">Recruitment</span>
+      <button class="micro link" type="button" data-signout hidden>Sign out</button>
+    </header>
+
+    <section class="panel" data-view="offline" hidden>
+      <h1 class="display l">Not connected yet.</h1>
+      <p class="body">The recruitment database hasn’t been connected. Add the Supabase URL and public key in <code>src/data/services.json</code> — see <code>supabase/README.md</code>.</p>
+    </section>
+
+    <section class="panel login" data-view="login" hidden>
+      <h1 class="display l">Sign in</h1>
+      <form data-login>
+        <label class="fld"><span class="micro">Email</span><input name="email" type="email" autocomplete="username" required /></label>
+        <label class="fld"><span class="micro">Password</span><input name="password" type="password" autocomplete="current-password" required /></label>
+        <button class="btn" type="submit">Sign in <span class="arrow">→</span></button>
+        <p class="status is-err" data-login-err></p>
+      </form>
+    </section>
+
+    <section class="panel" data-view="denied" hidden>
+      <h1 class="display l">No access.</h1>
+      <p class="body">This account is not a recruitment admin.</p>
+    </section>
+
+    <section data-view="app" hidden>
+      <ul class="stats">
+        <li><span class="micro muted">Total</span><b data-stat="total">0</b></li>
+        <li><span class="micro muted">New</span><b data-stat="new">0</b></li>
+        <li><span class="micro muted">Under review</span><b data-stat="reviewing">0</b></li>
+        <li><span class="micro muted">Shortlisted</span><b data-stat="shortlisted">0</b></li>
+        <li><span class="micro muted">Contacted</span><b data-stat="contacted">0</b></li>
+      </ul>
+
+      <div class="tools">
+        <input type="search" placeholder="Search name or email" data-q />
+        <select data-f="job_title"><option value="">All positions</option>{r.jobTitles.map((j) => <option>{j}</option>)}</select>
+        <select data-f="experience"><option value="">All levels</option>{r.experienceLevels.map((j) => <option>{j}</option>)}</select>
+        <select data-f="category"><option value="">All categories</option>{r.categories.map((j) => <option>{j}</option>)}</select>
+        <select data-f="status"><option value="">All statuses</option>{statuses.map((s) => <option value={s}>{s}</option>)}</select>
+        <button class="micro chipbtn" type="button" data-sort>Newest first</button>
+        <button class="micro chipbtn" type="button" data-csv>Export CSV</button>
+      </div>
+
+      <div class="tablewrap">
+        <table class="tbl">
+          <thead><tr><th>Applicant</th><th>Position</th><th>Experience</th><th>Categories</th><th>Submitted</th><th>Status</th></tr></thead>
+          <tbody data-rows></tbody>
+        </table>
+        <p class="empty muted" data-empty hidden>No applications match.</p>
+      </div>
+    </section>
+
+    <dialog class="drawer" data-drawer aria-label="Application">
+      <div class="drawer__in">
+        <div class="drawer__head">
+          <h2 class="display l" data-d-name></h2>
+          <button class="micro link" type="button" data-close>Close</button>
+        </div>
+        <dl class="dl" data-d-fields></dl>
+        <div class="row">
+          <a class="btn" data-d-portfolio target="_blank" rel="noopener noreferrer">Portfolio <span class="arrow">↗</span></a>
+          <button class="btn" type="button" data-d-cv>Download CV</button>
+        </div>
+        <label class="fld"><span class="micro">Status</span>
+          <select data-d-status>{statuses.map((s) => <option value={s}>{s}</option>)}</select></label>
+        <label class="fld"><span class="micro">Private notes</span><textarea rows="5" data-d-notes></textarea></label>
+        <div class="row">
+          <button class="btn" type="button" data-d-save>Save notes</button>
+          <button class="btn danger" type="button" data-d-delete>Delete application</button>
+        </div>
+        <p class="status" data-d-msg></p>
+      </div>
+    </dialog>
+  </div>
+
+  <script type="module" is:inline>
+    const root = document.getElementById('adm');
+    const views = Object.fromEntries([...root.querySelectorAll('[data-view]')].map((v) => [v.dataset.view, v]));
+    const show = (name) => Object.entries(views).forEach(([k, v]) => (v.hidden = k !== name));
+    const $ = (s, el = root) => el.querySelector(s);
+    if (!root.dataset.url || !root.dataset.key) { show('offline'); throw new Error('Supabase not configured'); }
+
+    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    const sb = createClient(root.dataset.url, root.dataset.key);
+    let apps = [], desc = true, current = null;
+
+    const fmt = (d) => new Date(d).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+    async function boot() {
+      const { data: { session } } = await sb.auth.getSession();
+      $('[data-signout]').hidden = !session;
+      if (!session) return show('login');
+      const { data: ok } = await sb.rpc('is_admin');
+      if (!ok) return show('denied');
+      show('app');
+      await load();
+      const m = location.hash.match(/app=([0-9a-f-]{36})/);
+      if (m) open(m[1]);
+    }
+
+    async function load() {
+      const { data, error } = await sb.from('applications').select('*').order('created_at', { ascending: false });
+      if (error) { alert(error.message); return; }
+      apps = data; render();
+    }
+
+    function filtered() {
+      const q = $('[data-q]').value.trim().toLowerCase();
+      const f = Object.fromEntries([...root.querySelectorAll('[data-f]')].map((s) => [s.dataset.f, s.value]));
+      return apps.filter((a) =>
+        (!q || `${a.first_name} ${a.last_name} ${a.email}`.toLowerCase().includes(q)) &&
+        (!f.job_title || a.job_title === f.job_title) && (!f.experience || a.experience === f.experience) &&
+        (!f.category || a.categories.includes(f.category)) && (!f.status || a.status === f.status)
+      ).sort((x, y) => (desc ? -1 : 1) * (new Date(x.created_at) - new Date(y.created_at)));
+    }
+
+    function render() {
+      const c = (s) => apps.filter((a) => a.status === s).length;
+      $('[data-stat="total"]').textContent = apps.length;
+      ['new', 'reviewing', 'shortlisted', 'contacted'].forEach((s) => ($(`[data-stat="${s}"]`).textContent = c(s)));
+      const rows = filtered(); const tb = $('[data-rows]'); tb.replaceChildren();
+      rows.forEach((a) => {
+        const tr = el('tr', { tabIndex: 0 },
+          el('td', {}, el('b', { textContent: `${a.first_name} ${a.last_name}` }), el('br'), el('span', { className: 'muted', textContent: a.email })),
+          el('td', { textContent: a.job_title }), el('td', { textContent: a.experience }),
+          el('td', { className: 'muted', textContent: a.categories.join(', ') }), el('td', { textContent: fmt(a.created_at) }),
+          el('td', {}, el('span', { className: `pill s-${a.status}`, textContent: a.status })));
+        tr.addEventListener('click', () => open(a.id));
+        tr.addEventListener('keydown', (e) => e.key === 'Enter' && open(a.id));
+        tb.append(tr);
+      });
+      $('[data-empty]').hidden = rows.length > 0;
+    }
+
+    function open(id) {
+      const a = apps.find((x) => x.id === id); if (!a) return;
+      current = a;
+      $('[data-d-name]').textContent = `${a.first_name} ${a.last_name}`;
+      const pairs = [['Email', a.email], ['Phone', a.phone], ['Location', a.location], ['Position', a.job_title], ['Experience', a.experience],
+        ['Categories', a.categories.join(', ')], ['Work preference', a.work_preference], ['Availability', a.availability],
+        ['Equipment', a.equipment], ['About', a.about], ['Submitted', fmt(a.created_at)]];
+      $('[data-d-fields]').replaceChildren(...pairs.filter(([, v]) => v).flatMap(([k, v]) => [el('dt', { className: 'micro muted', textContent: k }), el('dd', { textContent: v })]));
+      const p = $('[data-d-portfolio]'); p.href = /^https?:\/\//.test(a.portfolio_url) ? a.portfolio_url : '#';
+      $('[data-d-cv]').hidden = !a.cv_path;
+      $('[data-d-status]').value = a.status; $('[data-d-notes]').value = a.notes || '';
+      $('[data-d-msg]').textContent = ''; delArmed = false; $('[data-d-delete]').textContent = 'Delete application';
+      history.replaceState(null, '', `#app=${a.id}`);
+      $('[data-drawer]').showModal();
+    }
+
+    async function update(patch, msg) {
+      const { error } = await sb.from('applications').update({ ...patch, updated_at: new Date().toISOString() }).eq('id', current.id);
+      $('[data-d-msg]').textContent = error ? error.message : msg;
+      if (!error) { Object.assign(current, patch); render(); }
+    }
+
+    let delArmed = false;
+    $('[data-d-delete]').addEventListener('click', async (e) => {
+      if (!delArmed) { delArmed = true; e.currentTarget.textContent = 'Click again to delete permanently'; return; }
+      if (current.cv_path) await sb.storage.from('cvs').remove([current.cv_path]);
+      const { error } = await sb.from('applications').delete().eq('id', current.id);
+      if (error) { $('[data-d-msg]').textContent = error.message; return; }
+      apps = apps.filter((a) => a.id !== current.id); $('[data-drawer]').close(); render();
+    });
+    $('[data-d-status]').addEventListener('change', (e) => update({ status: e.target.value }, 'Status updated.'));
+    $('[data-d-save]').addEventListener('click', () => update({ notes: $('[data-d-notes]').value }, 'Notes saved.'));
+    $('[data-d-cv]').addEventListener('click', async () => {
+      const { data, error } = await sb.storage.from('cvs').createSignedUrl(current.cv_path, 60, { download: true });
+      if (error) { $('[data-d-msg]').textContent = error.message; return; }
+      window.open(data.signedUrl, '_blank', 'noopener');
+    });
+    $('[data-close]').addEventListener('click', () => $('[data-drawer]').close());
+    $('[data-drawer]').addEventListener('close', () => history.replaceState(null, '', location.pathname));
+
+    $('[data-q]').addEventListener('input', render);
+    root.querySelectorAll('[data-f]').forEach((s) => s.addEventListener('change', render));
+    $('[data-sort]').addEventListener('click', (e) => { desc = !desc; e.currentTarget.textContent = desc ? 'Newest first' : 'Oldest first'; render(); });
+    $('[data-csv]').addEventListener('click', () => {
+      const cols = ['created_at', 'first_name', 'last_name', 'email', 'phone', 'location', 'job_title', 'experience', 'categories', 'portfolio_url', 'work_preference', 'availability', 'status', 'notes'];
+      // neutralise spreadsheet formulas and quote every cell
+      const cell = (v) => { let s = Array.isArray(v) ? v.join('; ') : (v ?? '') + ''; if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+      const csv = [cols.join(','), ...filtered().map((a) => cols.map((c) => cell(a[c])).join(','))].join('\n');
+      const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+      el('a', { href: url, download: `phase-world-applications-${new Date().toISOString().slice(0, 10)}.csv` }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    $('[data-login]').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const { error } = await sb.auth.signInWithPassword({ email: fd.get('email'), password: fd.get('password') });
+      $('[data-login-err]').textContent = error ? 'Sign-in failed. Check your email and password.' : '';
+      if (!error) boot();
+    });
+    $('[data-signout]').addEventListener('click', async () => { await sb.auth.signOut(); boot(); });
+    boot();
+  </script>
+
+  <style>
+    .adm { padding: 0 var(--pad-x) 80px; max-width: 1500px; margin: 0 auto; }
+    .bar { display: flex; align-items: center; gap: 18px; padding: 24px 0; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+    .bar img { height: 24px; width: auto; }
+    .bar [data-signout] { margin-left: auto; }
+    .link { background: none; border: 0; cursor: pointer; color: var(--muted); padding: 8px 0; }
+    .link:hover { color: var(--fg); }
+    .panel { max-width: 520px; padding: 60px 0; display: grid; gap: 20px; }
+    .panel code { color: var(--fg); font-size: 0.9em; }
+    .login form { display: grid; gap: 22px; }
+    .fld { display: flex; flex-direction: column; gap: 8px; }
+    .fld input, .fld select, .fld textarea, .tools input, .tools select {
+      font: inherit; font-size: 15px; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--dim); padding: 9px 0; border-radius: 0; outline: none;
+    }
+    .fld select option, .tools select option { background: #111; }
+    .stats { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); }
+    .stats li { padding: 18px 20px; display: grid; gap: 6px; }
+    .stats li + li { border-left: 1px solid var(--line); }
+    .stats b { font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 700; letter-spacing: -0.04em; }
+    .tools { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; margin-bottom: 20px; }
+    .tools input { min-width: 220px; flex: 1; }
+    .chipbtn { background: none; border: 1px solid var(--line); padding: 10px 14px; cursor: pointer; }
+    .chipbtn:hover { border-color: var(--fg); }
+    .tablewrap { overflow-x: auto; border-top: 1px solid var(--line); }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 820px; }
+    .tbl th { text-align: left; font-weight: 400; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); }
+    .tbl td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .tbl tbody tr { cursor: pointer; transition: background 0.2s; }
+    .tbl tbody tr:hover, .tbl tbody tr:focus-visible { background: #0d0d0d; }
+    .pill { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; padding: 5px 8px; border: 1px solid var(--dim); white-space: nowrap; }
+    .s-new { border-color: var(--accent-hot); color: #fff; }
+    .s-shortlisted { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .s-rejected { color: var(--dim); }
+    .empty { padding: 40px 0; }
+    .drawer { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(640px, 100vw); border: 0; border-left: 1px solid var(--line); padding: 0; background: var(--bg); color: var(--fg); }
+    .drawer::backdrop { background: #050505cc; }
+    .drawer__in { padding: 28px; display: grid; gap: 24px; }
+    .drawer__head { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+    .dl { display: grid; grid-template-columns: 140px 1fr; gap: 12px 16px; margin: 0; }
+    .dl dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn.danger { border-color: var(--accent-hot); color: var(--accent-hot); }
+    .btn.danger::before { background: var(--accent-hot); }
+    .btn.danger:hover { color: #fff; }
+    .status { margin: 0; min-height: 1.3em; font-size: 0.9rem; color: var(--muted); }
+    .status.is-err { color: var(--accent-hot); }
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats li + li { border-left: 0; }
+      .stats li { border-bottom: 1px solid var(--line); }
+      .dl { grid-template-columns: 1fr; }
+    }
+  </style>
+</body>
+</html>

@@ -43,6 +43,7 @@ button { font: inherit; color: inherit; }
 ::selection { background: var(--fg); color: var(--bg); }
 :focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
 
+[hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad-x); }
 .section { padding-block: var(--section); }

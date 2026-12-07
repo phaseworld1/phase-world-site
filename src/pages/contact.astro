@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
+import { href } from '../lib/url.js';
 const c = site.contact; const p = site.contactPage;
 ---
 <Base title="Contact" description="Start a project with PHASE.WORLD — multicam, films, photography and production." footerCta={false}>
@@ -51,6 +52,7 @@ const c = site.contact; const p = site.contactPage;
         <div><span class="muted">Instagram</span><a class="ulink" href={c.instagram} target="_blank" rel="noopener">{c.instagramHandle}</a></div>
         <div><span class="muted">Location</span><span>{c.location}</span></div>
         <div><span class="muted">Availability</span><span>{c.availability}</span></div>
+        <div><span class="muted">Careers</span><a class="ulink" href={href('/join')}>Join the team →</a></div>
       </aside>
     </div>
   </section>

@@ -6,6 +6,7 @@ import Media from '../components/Media.astro';
 import Approach from '../components/Approach.astro';
 import Collaborators from '../components/Collaborators.astro';
 import site from '../data/site.json';
+import { href } from '../lib/url.js';
 const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
 const groups = [...new Set(team.map((t) => t.data.group))].map((g) => ({ g, people: team.filter((t) => t.data.group === g) }));
 const artists = await getCollection('artists');
@@ -41,7 +42,7 @@ const a = site.about;
   <section class="section wrap" style="padding-top:0">
     <div class="shead">
       <p class="micro kicker" data-reveal>Our team</p>
-      <p class="micro muted" data-reveal>Placeholder profiles · edit in <code>src/data/team.json</code></p>
+      <a class="btn" href={href('/join')} data-reveal>Join the team <span class="arrow">→</span></a>
     </div>
     {groups.map(({ g, people }) => (
       <div class="tgroup">

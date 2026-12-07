@@ -32,7 +32,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="ftr__col">
       <span class="muted">Index</span>
-      {site.nav.map((n) => <a class="ulink" href={href(n.path)}>{n.label}</a>)}
+      {[...site.nav, ...site.secondaryNav].map((n) => <a class="ulink" href={href(n.path)}>{n.label}</a>)}
     </div>
   </div>
   <div class="ftr__base wrap micro muted">
