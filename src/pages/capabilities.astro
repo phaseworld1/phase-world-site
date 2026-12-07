@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Media from '../components/Media.astro';
+import Approach from '../components/Approach.astro';
+const caps = (await getCollection('capabilities')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Capabilities" description="Multicam & live streaming, aftermovies & films, photography, artist visuals, creative direction and crew management.">
+  <PageHero kicker="Capabilities" lines={['What', 'we do.']} intro="One production house for the full picture — from the first idea to the last export." />
+
+  <div class="wrap capx">
+    <nav class="capx__index micro" aria-label="Capabilities" data-capidx>
+      <ol>
+        {caps.map((c, i) => (
+          <li><a href={`#${c.id}`} data-for={c.id}><span class="muted">{String(i + 1).padStart(2, '0')}</span> {c.data.title}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="capx__chapters">
+      {caps.map((c, i) => (
+        <section class="cap" id={c.id} data-cap>
+          <header class="cap__head">
+            <span class="micro muted" data-reveal>{String(i + 1).padStart(2, '0')} / {String(caps.length).padStart(2, '0')}</span>
+            <h2 class="display xl" data-reveal="lines"><span class="ln"><span>{c.data.title}</span></span></h2>
+            <p class="lead cap__intro" data-reveal style="--d:.1s">{c.data.intro}</p>
+          </header>
+          <Media item={c.data.media} ratio="16/9" placeholder={true} />
+          <div class="cap__cols">
+            <div data-reveal>
+              <h3 class="micro kicker">What we do</h3>
+              <ul>{c.data.whatWeDo.map((x) => <li>{x}</li>)}</ul>
+            </div>
+            <div data-reveal style="--d:.08s">
+              <h3 class="micro kicker">What we deliver</h3>
+              <ul>{c.data.whatWeDeliver.map((x) => <li>{x}</li>)}</ul>
+            </div>
+            <div data-reveal style="--d:.16s">
+              <h3 class="micro kicker">Our approach</h3>
+              <p class="body">{c.data.approach}</p>
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <section class="section wrap">
+    <p class="micro kicker" data-reveal>Every production</p>
+    <h2 class="display l" data-reveal="lines" style="margin-bottom:clamp(40px,6vw,80px)"><span class="ln"><span>Concept → Planning →</span></span><span class="ln"><span>Production → Delivery</span></span></h2>
+    <Approach />
+  </section>
+</Base>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const idx = document.querySelector('[data-capidx]');
+    if (!idx) return;
+    const links = Object.fromEntries([...idx.querySelectorAll('[data-for]')].map((a) => [a.dataset.for, a]));
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) { Object.values(links).forEach((a) => a.removeAttribute('aria-current')); links[e.target.id]?.setAttribute('aria-current', 'true'); } });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('[data-cap]').forEach((s) => io.observe(s));
+    document.addEventListener('astro:before-swap', () => io.disconnect(), { once: true });
+  });
+</script>
+
+<style>
+  .capx { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); }
+  .capx__index { position: sticky; top: 120px; align-self: start; }
+  .capx__index ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .capx__index a { display: flex; gap: 12px; padding: 10px 0; color: var(--muted); border-bottom: 1px solid var(--line); transition: color 0.4s, padding 0.6s var(--ease); }
+  .capx__index a:hover { color: var(--fg); }
+  .capx__index a[aria-current] { color: var(--fg); padding-left: 10px; }
+  .capx__index a[aria-current] span { color: var(--accent-hot); }
+  .cap { padding-block: clamp(48px, 7vw, 110px); border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+  .cap:first-child { border-top: 0; padding-top: 0; }
+  .cap__head { display: grid; gap: 22px; margin-bottom: clamp(32px, 4vw, 56px); }
+  .cap__head .xl { font-size: clamp(2.2rem, 5.4vw, 5.6rem); }
+  .cap__intro { color: var(--muted); max-width: 32ch; }
+  .cap__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); margin-top: clamp(32px, 4vw, 56px); }
+  .cap__cols .kicker { margin-bottom: 18px; }
+  .cap__cols ul { list-style: none; margin: 0; padding: 0; }
+  .cap__cols li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.98rem; }
+  @media (max-width: 960px) {
+    .capx { grid-template-columns: 1fr; }
+    .capx__index { position: static; }
+    .cap__cols { grid-template-columns: 1fr; }
+  }
+</style>

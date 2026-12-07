@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Media from '../components/Media.astro';
+import Approach from '../components/Approach.astro';
+import Collaborators from '../components/Collaborators.astro';
+import site from '../data/site.json';
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const groups = [...new Set(team.map((t) => t.data.group))].map((g) => ({ g, people: team.filter((t) => t.data.group === g) }));
+const artists = await getCollection('artists');
+const clients = await getCollection('clients');
+const a = site.about;
+---
+<Base title="About" description="PHASE.WORLD — a creative production company built inside electronic music culture.">
+  <PageHero kicker="About" lines={['Built inside', 'the culture.']} />
+
+  <section class="wrap who">
+    <p class="micro kicker" data-reveal>Who we are</p>
+    <div class="two">
+      <p class="lead" data-reveal>{a.who}</p>
+      <p class="body" data-reveal style="--d:.1s">{a.philosophy}</p>
+    </div>
+  </section>
+
+  <div class="band"><Media item={{ src: '/media/ph/still-02.webp', alt: 'Placeholder crowd image' }} ratio="21/9" placeholder /></div>
+
+  <section class="section wrap">
+    <p class="micro kicker" data-reveal>Our vision</p>
+    <p class="display l vision" data-reveal>{a.vision}</p>
+    <ul class="vpoints">
+      {a.visionPoints.map((v, i) => <li data-reveal style={`--d:${i * 0.08}s`}><span class="micro muted">{String(i + 1).padStart(2, '0')}</span><span class="m">{v}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="section wrap" style="padding-top:0">
+    <p class="micro kicker" data-reveal>Our approach</p>
+    <Approach />
+  </section>
+
+  <section class="section wrap" style="padding-top:0">
+    <div class="shead">
+      <p class="micro kicker" data-reveal>Our team</p>
+      <p class="micro muted" data-reveal>Placeholder profiles · edit in <code>src/data/team.json</code></p>
+    </div>
+    {groups.map(({ g, people }) => (
+      <div class="tgroup">
+        <h3 class="m" data-reveal>{g}</h3>
+        <ul class="tlist">
+          {people.map((p, i) => (
+            <li data-reveal style={`--d:${i * 0.06}s`}>
+              <div class="tphoto">{p.data.image ? <img src={p.data.image} alt={p.data.name} loading="lazy" /> : <span class="micro">Photo</span>}</div>
+              <p class="tname">{p.data.name}{p.data.placeholder && <span class="micro muted"> · placeholder</span>}</p>
+              <p class="micro muted">{p.data.role}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <section class="section wrap" style="padding-top:0">
+    <p class="micro kicker" data-reveal>Our network</p>
+    <div class="two">
+      <p class="lead" data-reveal>{a.network}</p>
+      <ul class="net">{a.networkRoles.map((r, i) => <li data-reveal style={`--d:${i * 0.04}s`}>{r}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section wrap" style="padding-top:0">
+    <p class="micro kicker" data-reveal>Artists & clients</p>
+    <Collaborators items={artists} kind="artists" slots={4} />
+    <div style="height:var(--gap)"></div>
+    <Collaborators items={clients} kind="clients" variant="logos" slots={4} />
+  </section>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 120px); align-items: end; }
+  .who .lead { max-width: 30ch; }
+  .band { margin-top: clamp(72px, 10vw, 150px); padding-inline: var(--pad-x); }
+  .vision { max-width: 22ch; text-transform: none; letter-spacing: -0.04em; line-height: 1.02; }
+  .vpoints { list-style: none; margin: clamp(40px, 6vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .vpoints li { display: grid; gap: 14px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .shead { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .shead code { font-family: inherit; text-transform: none; letter-spacing: 0.04em; }
+  .tgroup { display: grid; grid-template-columns: minmax(160px, 260px) minmax(0, 1fr); gap: var(--gap); padding-block: 28px; border-top: 1px solid var(--line); }
+  .tgroup h3 { margin: 0; }
+  .tlist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--gap); }
+  .tphoto { aspect-ratio: 4/5; background: repeating-linear-gradient(135deg, transparent 0 14px, #0c0c0c 14px 15px); border: 1px solid var(--line); display: grid; place-items: center; color: var(--dim); overflow: hidden; }
+  .tphoto img { width: 100%; height: 100%; object-fit: cover; }
+  .tname { margin: 12px 0 2px; font-size: 0.98rem; }
+  .net { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .net li { border: 1px solid var(--line); padding: 10px 14px; font-size: 0.9rem; color: var(--muted); }
+  @media (max-width: 900px) {
+    .two, .tgroup { grid-template-columns: 1fr; }
+    .vpoints { grid-template-columns: 1fr; }
+  }
+</style>

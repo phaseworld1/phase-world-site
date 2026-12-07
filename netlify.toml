@@ -1,0 +1,3 @@
+# Safety: never let Netlify build or publish anything from this branch.
+[build]
+  ignore = "exit 0"

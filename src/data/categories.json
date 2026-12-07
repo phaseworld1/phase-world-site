@@ -1,0 +1,27 @@
+[
+  {
+    "id": "nightlife-festivals",
+    "label": "Nightlife & Festivals",
+    "order": 1
+  },
+  {
+    "id": "commercial",
+    "label": "Commercial",
+    "order": 2
+  },
+  {
+    "id": "corporate",
+    "label": "Corporate",
+    "order": 3
+  },
+  {
+    "id": "hospitality",
+    "label": "Hospitality",
+    "order": 4
+  },
+  {
+    "id": "lifestyle",
+    "label": "Lifestyle",
+    "order": 5
+  }
+]

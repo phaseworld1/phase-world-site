@@ -1,0 +1,39 @@
+---
+// Lists artists / clients / partners. Empty lists render clearly-labelled
+// placeholder slots so the layout is visible until real names are added.
+interface Props { items: any[]; kind: 'artists' | 'clients' | 'partners'; slots?: number; variant?: 'names' | 'logos' }
+const { items, kind, slots = 8, variant = 'names' } = Astro.props;
+const label = { artists: 'Artist name', clients: 'Client logo', partners: 'Partner name' }[kind];
+const file = `src/data/${kind}.json`;
+---
+{items.length > 0 ? (
+  <ul class:list={['collab', variant]}>
+    {items.map((it, i) => (
+      <li data-reveal style={`--d:${(i % 8) * 0.05}s`}>
+        {variant === 'logos' && it.data.logo
+          ? <img src={it.data.logo} alt={it.data.name} loading="lazy" />
+          : <span>{it.data.name}</span>}
+      </li>
+    ))}
+  </ul>
+) : (
+  <div>
+    <ul class:list={['collab', variant, 'is-empty']} aria-label={`${kind} — to be added`}>
+      {Array.from({ length: slots }).map((_, i) => (
+        <li data-reveal style={`--d:${(i % 8) * 0.04}s`}><span>{label} — placeholder</span></li>
+      ))}
+    </ul>
+    <p class="micro muted collab__note">Placeholder slots · add entries in <code>{file}</code></p>
+  </div>
+)}
+<style>
+  .collab { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .collab li { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: clamp(96px, 11vw, 160px); display: grid; place-items: center; padding: 20px; text-align: center; }
+  .collab.names li span { font-size: clamp(1rem, 1.5vw, 1.4rem); font-weight: 500; letter-spacing: -0.01em; }
+  .collab.logos img { max-height: 48px; width: auto; filter: grayscale(1) brightness(2); opacity: 0.8; }
+  .collab.is-empty li span { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); }
+  .collab.is-empty li { background: repeating-linear-gradient(135deg, transparent 0 14px, #0c0c0c 14px 15px); }
+  .collab__note { margin-top: 14px; }
+  .collab__note code { font-family: inherit; color: var(--muted); letter-spacing: 0.05em; text-transform: none; }
+  @media (max-width: 760px) { .collab { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

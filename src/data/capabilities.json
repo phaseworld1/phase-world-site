@@ -1,0 +1,163 @@
+[
+  {
+    "id": "multicam-live-streaming",
+    "order": 1,
+    "title": "Multicam & Live Streaming",
+    "short": "Multi-camera direction for live performance, recorded or streamed in real time.",
+    "intro": "We capture live performance the way it feels from every corner of the room — coordinated cameras, one direction, a clean program feed and every angle kept.",
+    "media": {
+      "src": "/media/ph/loop-1.mp4",
+      "poster": "/media/ph/loop-1.webp",
+      "alt": "Placeholder multicam footage"
+    },
+    "whatWeDo": [
+      "Multi-camera production",
+      "Live performance recording",
+      "Concert and festival coverage",
+      "Live streaming",
+      "Camera direction and coordination",
+      "Multi-angle video deliverables"
+    ],
+    "whatWeDeliver": [
+      "Directed program edit of the full set",
+      "Isolated recordings of every camera angle",
+      "Live stream to the platforms you choose",
+      "Short vertical cuts for social",
+      "Synced audio from the board or a dedicated mix"
+    ],
+    "approach": "We walk the venue before the show, design camera positions around the stage and the crowd, and brief every operator on the artist's set. During the performance one director calls the shots on talkback, so the edit already has a shape when the lights come up."
+  },
+  {
+    "id": "aftermovies-films",
+    "order": 2,
+    "title": "Aftermovies & Films",
+    "short": "Films that hold the energy of a night long after it ends.",
+    "intro": "From festival recaps to brand films, we build stories out of real moments — paced to the music, graded with intent, made to be watched more than once.",
+    "media": {
+      "src": "/media/ph/loop-2.mp4",
+      "poster": "/media/ph/loop-2.webp",
+      "alt": "Placeholder film footage"
+    },
+    "whatWeDo": [
+      "Event aftermovies",
+      "Festival recap films",
+      "Artist recap videos",
+      "Cinematic brand films",
+      "Promotional films",
+      "Event highlight videos"
+    ],
+    "whatWeDeliver": [
+      "Hero film in 16:9",
+      "Vertical and square cut-downs",
+      "Teaser and trailer edits",
+      "Colour-graded masters and web-ready exports",
+      "Licensed or artist-approved music sync"
+    ],
+    "approach": "Every film starts with a short treatment: the feeling, the structure, the shots we must not miss. On the day we shoot for the edit, and in post we cut to the track, grade for the room's light and refine through clear review rounds."
+  },
+  {
+    "id": "photography",
+    "order": 3,
+    "title": "Photography",
+    "short": "Event, artist and commercial photography with an editorial eye.",
+    "intro": "We photograph people inside the moment — the crowd, the booth, the backstage quiet — and deliver images that work for press, social and print.",
+    "media": {
+      "src": "/media/ph/still-08.webp",
+      "alt": "Placeholder photograph"
+    },
+    "whatWeDo": [
+      "Event photography",
+      "Festival photography",
+      "Artist portraits",
+      "Backstage photography",
+      "Lifestyle photography",
+      "Commercial photography",
+      "Corporate photography"
+    ],
+    "whatWeDeliver": [
+      "Curated, edited selects in a consistent grade",
+      "Same-night or next-morning social selects",
+      "High-resolution files for print and press",
+      "Organised online gallery for your team"
+    ],
+    "approach": "We agree on a shot list and a look before the event, place photographers where the story happens, and edit with one consistent grade so the whole set reads as a body of work."
+  },
+  {
+    "id": "artist-visuals",
+    "order": 4,
+    "title": "Artist Visuals",
+    "short": "Visual identity for artists — on stage, backstage and on tour.",
+    "intro": "We work closely with artists and their teams to build a visual world that travels with them, from press shots to tour diaries.",
+    "media": {
+      "src": "/media/ph/still-11.webp",
+      "alt": "Placeholder artist visual"
+    },
+    "whatWeDo": [
+      "Artist promotional photography",
+      "Press visuals",
+      "Backstage content",
+      "Tour content",
+      "Social media visuals",
+      "Artist-focused visual production"
+    ],
+    "whatWeDeliver": [
+      "Press and promo photo sets",
+      "Tour and backstage content packs",
+      "Short-form video for social",
+      "Visual guidelines for consistent output"
+    ],
+    "approach": "We start from the artist's sound and story, define a visual language together, and keep it consistent across every shoot, city and platform."
+  },
+  {
+    "id": "creative-direction",
+    "order": 5,
+    "title": "Creative Direction",
+    "short": "Concepts and visual storytelling, shaped before the first frame.",
+    "intro": "Good productions are designed. We develop the concept, the look and the plan so that every person on set is making the same film.",
+    "media": {
+      "src": "/media/ph/still-14.webp",
+      "alt": "Placeholder concept image"
+    },
+    "whatWeDo": [
+      "Visual concepts",
+      "Creative development",
+      "Production concepts",
+      "Visual storytelling",
+      "Pre-production planning"
+    ],
+    "whatWeDeliver": [
+      "Creative treatment and moodboards",
+      "Shot lists and storyboards",
+      "Look, lighting and grade references",
+      "Production schedule and call sheets"
+    ],
+    "approach": "We listen first, research the audience and the space, then present one clear direction with references — and carry it through to delivery so the idea survives the production."
+  },
+  {
+    "id": "crew-production",
+    "order": 6,
+    "title": "Crew Management & Production",
+    "short": "Professional crews and on-ground production, organised end to end.",
+    "intro": "We put together and run the team: camera operators, photographers, technicians and coordinators, with the equipment and logistics behind them.",
+    "media": {
+      "src": "/media/ph/loop-3.mp4",
+      "poster": "/media/ph/loop-3.webp",
+      "alt": "Placeholder production footage"
+    },
+    "whatWeDo": [
+      "Professional production crews",
+      "Camera operators",
+      "Production coordination",
+      "Equipment management",
+      "On-ground production management",
+      "Logistics and technical coordination"
+    ],
+    "whatWeDeliver": [
+      "Crew plan with roles and contacts",
+      "Equipment list and technical rider",
+      "Run-of-show and on-site coordination",
+      "One point of contact from planning to wrap"
+    ],
+    "approach": "We plan backwards from the show: crew, kit, power, access and timings are confirmed in advance, and a producer runs the day on the ground so the creative team can focus on the work."
+  }
+]

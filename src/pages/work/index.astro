@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects', (p) => p.data.status === 'published')).sort((a, b) => a.data.order - b.data.order);
+const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+const cats = Object.fromEntries(categories.map((c) => [c.id, c.data.label]));
+const count = (id) => projects.filter((p) => p.data.category.id === id).length;
+---
+<Base title="Work" description="Selected productions by PHASE.WORLD — multicam, films, photography and commercial work.">
+  <PageHero kicker={`Work — ${projects.length} projects`} lines={['Selected', 'productions']} />
+
+  <section class="wrap work">
+    <div class="filters" role="toolbar" aria-label="Filter projects" data-filters>
+      <button class="chip micro" type="button" data-filter="all" aria-pressed="true">All Projects <sup>{projects.length}</sup></button>
+      {categories.map((c) => (
+        <button class="chip micro" type="button" data-filter={c.id} aria-pressed="false">{c.data.label} <sup>{count(c.id)}</sup></button>
+      ))}
+    </div>
+
+    <div class="grid" data-grid>
+      {projects.map((p, i) => (
+        <ProjectCard project={p} categoryLabel={cats[p.data.category.id]} ratio={i % 7 === 0 ? '16/10' : '4/5'} size={i % 7 === 0 ? 'wide' : ''} delay={(i % 3) * 0.08} />
+      ))}
+    </div>
+    <p class="empty micro muted" data-empty hidden>No projects in this category yet.</p>
+  </section>
+</Base>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const bar = document.querySelector('[data-filters]');
+    const grid = document.querySelector('[data-grid]');
+    if (!bar || !grid) return;
+    const cards = [...grid.querySelectorAll('[data-category]')];
+    const empty = document.querySelector('[data-empty]');
+    const apply = (id, push = true) => {
+      bar.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
+      grid.classList.add('is-switching');
+      setTimeout(() => {
+        let shown = 0;
+        cards.forEach((c) => { const on = id === 'all' || c.dataset.category === id; c.hidden = !on; if (on) shown++; });
+        empty.hidden = shown > 0;
+        grid.classList.remove('is-switching');
+      }, 380);
+      if (push) history.replaceState(history.state, '', id === 'all' ? location.pathname : `#${id}`);
+    };
+    bar.addEventListener('click', (e) => { const b = e.target.closest('[data-filter]'); if (b) apply(b.dataset.filter); });
+    const start = location.hash.slice(1);
+    if (start && bar.querySelector(`[data-filter="${start}"]`)) apply(start, false);
+  });
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: clamp(32px, 5vw, 64px); border-bottom: 1px solid var(--line); margin-bottom: clamp(32px, 5vw, 64px); }
+  .chip { background: none; border: 1px solid var(--line); padding: 12px 16px; cursor: pointer; color: var(--muted); transition: color 0.4s, border-color 0.4s, background 0.4s; }
+  .chip sup { font-size: 8px; margin-left: 4px; }
+  .chip:hover { color: var(--fg); border-color: var(--dim); }
+  .chip[aria-pressed="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) var(--gap); transition: opacity 0.38s ease, transform 0.6s var(--ease); }
+  .grid :global(.wide) { grid-column: span 2; }
+  .grid:global(.is-switching) { opacity: 0; transform: translateY(12px) scale(0.995); }
+  .empty { padding: 80px 0; text-align: center; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .grid :global(.wide) { grid-column: auto; }
+    .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--pad-x) * -1); padding-inline: var(--pad-x); scrollbar-width: none; }
+    .chip { flex: none; }
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Collaborators from '../components/Collaborators.astro';
+const sort = (a, b) => a.data.order - b.data.order;
+const artists = (await getCollection('artists')).sort(sort);
+const clients = (await getCollection('clients')).sort(sort);
+const partners = (await getCollection('partners')).sort(sort);
+const groups = [
+  { id: 'artists', title: 'Artists', text: 'Artists we have filmed, photographed and built visuals with.', items: artists, kind: 'artists', variant: 'names', slots: 8 },
+  { id: 'clients', title: 'Clients & Brands', text: 'Venues, festivals, brands and companies we have produced for.', items: clients, kind: 'clients', variant: 'logos', slots: 12 },
+  { id: 'partners', title: 'Production Partners', text: 'Collaborators and technical partners we trust on the ground.', items: partners, kind: 'partners', variant: 'names', slots: 4 },
+];
+---
+<Base title="Artists & Partners" description="Artists, clients, brands and production partners PHASE.WORLD works with.">
+  <PageHero kicker="Artists & Partners" lines={['In good', 'company.']} />
+  {groups.map((g) => (
+    <section class="wrap grp" id={g.id}>
+      <div class="grp__head">
+        <h2 class="display l" data-reveal="lines"><span class="ln"><span>{g.title}</span></span></h2>
+        <p class="body" data-reveal>{g.text}</p>
+      </div>
+      <Collaborators items={g.items} kind={g.kind} variant={g.variant} slots={g.slots} />
+    </section>
+  ))}
+</Base>
+<style>
+  .grp { padding-block: clamp(48px, 7vw, 110px); }
+  .grp__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 48px); }
+  .grp__head .body { max-width: 36ch; }
+</style>

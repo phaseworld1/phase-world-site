@@ -1,0 +1,32 @@
+---
+import site from '../data/site.json';
+---
+<ol class="appr">
+  {site.approach.map((s, i) => (
+    <li class="appr__step" data-reveal style={`--d:${i * 0.1}s`}>
+      <span class="micro muted">{String(i + 1).padStart(2, '0')}</span>
+      <h3 class="display l">{s.title}</h3>
+      <p class="body">{s.text}</p>
+      {i < site.approach.length - 1 && <span class="appr__arrow" aria-hidden="true">→</span>}
+    </li>
+  ))}
+</ol>
+<style>
+  .appr { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .appr__step { position: relative; padding: 28px 28px 8px 0; display: flex; flex-direction: column; gap: 18px; }
+  .appr__step + .appr__step { padding-left: 28px; border-left: 1px solid var(--line); }
+  .appr__step .l { font-size: clamp(1.6rem, 2.6vw, 2.6rem); }
+  .appr__step .body { font-size: 0.95rem; }
+  .appr__arrow { position: absolute; right: -9px; top: 24px; color: var(--accent-hot); font-size: 14px; background: var(--bg); z-index: 1; padding: 0 2px; }
+  @media (max-width: 900px) {
+    .appr { grid-template-columns: 1fr 1fr; }
+    .appr__step:nth-child(3) { border-left: 0; padding-left: 0; }
+    .appr__step:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .appr__step:nth-child(2) .appr__arrow { display: none; }
+  }
+  @media (max-width: 520px) {
+    .appr { grid-template-columns: 1fr; }
+    .appr__step + .appr__step { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+    .appr__arrow { display: none; }
+  }
+</style>

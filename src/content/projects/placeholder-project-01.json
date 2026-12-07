@@ -1,0 +1,115 @@
+{
+  "title": "Placeholder Project 01",
+  "placeholder": true,
+  "status": "published",
+  "featured": true,
+  "order": 1,
+  "type": "multicam",
+  "category": "nightlife-festivals",
+  "client": "Client Name",
+  "artist": "Artist Name",
+  "location": "City, Country",
+  "year": "2026",
+  "date": "Month 2026",
+  "summary": "Placeholder summary for a multicam production project. Replace with a one-line description.",
+  "overview": "This is placeholder text for the project overview. Describe the event or brief, the creative idea, the challenge, and what PHASE.WORLD delivered. Two or three short paragraphs work best.",
+  "cover": {
+    "src": "/media/ph/loop-1.mp4",
+    "poster": "/media/ph/loop-1.webp",
+    "alt": "Placeholder cover video — Project 01"
+  },
+  "hero": {
+    "src": "/media/ph/loop-1.mp4",
+    "poster": "/media/ph/loop-1.webp",
+    "alt": "Placeholder cover video — Project 01"
+  },
+  "production": {
+    "type": "Multicam Production",
+    "scope": [
+      "Scope item placeholder",
+      "Scope item placeholder",
+      "Scope item placeholder"
+    ],
+    "equipment": [
+      "Camera body — placeholder",
+      "Lens set — placeholder",
+      "Audio / streaming kit — placeholder"
+    ],
+    "details": [
+      "Production detail placeholder — e.g. number of cameras, hours on site, turnaround"
+    ],
+    "crew": [
+      {
+        "role": "Director",
+        "name": "Name Surname"
+      },
+      {
+        "role": "Producer",
+        "name": "Name Surname"
+      },
+      {
+        "role": "Camera Operators",
+        "name": "Names"
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "src": "/media/ph/still-05.webp",
+      "alt": "Placeholder photo 1"
+    },
+    {
+      "src": "/media/ph/still-06.webp",
+      "alt": "Placeholder photo 2"
+    },
+    {
+      "src": "/media/ph/still-07.webp",
+      "alt": "Placeholder photo 3"
+    },
+    {
+      "src": "/media/ph/still-08.webp",
+      "alt": "Placeholder photo 4"
+    }
+  ],
+  "films": [
+    {
+      "title": "Aftermovie — placeholder",
+      "src": "/media/ph/loop-1.mp4",
+      "poster": "/media/ph/loop-1.webp"
+    }
+  ],
+  "angles": [
+    {
+      "label": "CAM A",
+      "src": "/media/ph/loop-1.mp4",
+      "poster": "/media/ph/loop-1.webp"
+    },
+    {
+      "label": "CAM B",
+      "src": "/media/ph/loop-3.mp4",
+      "poster": "/media/ph/loop-3.webp"
+    },
+    {
+      "label": "CAM C",
+      "src": "/media/ph/loop-4.mp4",
+      "poster": "/media/ph/loop-4.webp"
+    }
+  ],
+  "bts": [
+    {
+      "src": "/media/ph/still-24.webp",
+      "alt": "Placeholder behind the scenes"
+    },
+    {
+      "src": "/media/ph/still-01.webp",
+      "alt": "Placeholder behind the scenes"
+    }
+  ],
+  "clientInfo": "Placeholder — a short note about the client or artist.",
+  "links": [
+    {
+      "label": "Official release — placeholder",
+      "url": "#"
+    }
+  ]
+}

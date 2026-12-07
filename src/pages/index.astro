@@ -1,0 +1,212 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Approach from '../components/Approach.astro';
+import Collaborators from '../components/Collaborators.astro';
+import site from '../data/site.json';
+import { href } from '../lib/url.js';
+import { chunk } from '../lib/text.js';
+
+const projects = (await getCollection('projects', (p) => p.data.status === 'published')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured).slice(0, 4);
+const cats = Object.fromEntries((await getCollection('categories')).map((c) => [c.id, c.data.label]));
+const caps = (await getCollection('capabilities')).sort((a, b) => a.data.order - b.data.order);
+const artists = await getCollection('artists');
+const clients = await getCollection('clients');
+const layout = [
+  { size: 'f-a', ratio: '4/3' }, { size: 'f-b', ratio: '4/5' },
+  { size: 'f-c', ratio: '4/5' }, { size: 'f-d', ratio: '4/3' },
+];
+---
+<Base>
+  <!-- 01 · Hero: the Coming Soon sculpture -->
+  <section class="hero" data-hero>
+    <canvas class="hero__gl" data-gl aria-hidden="true"></canvas>
+    <canvas class="hero__dust" data-dust aria-hidden="true"></canvas>
+    <div class="hero__in">
+      <div class="hero__slot" data-hero-slot aria-hidden="true">
+        <svg class="hero__fallback" viewBox="146 285 787 510"><path fill="#fff" d="M490 285h98l345 510H825L540 373 255 795H146z"/></svg>
+      </div>
+      <div class="hero__copy">
+        <h1 class="display hero__title">
+          <span class="sr-only">{site.home.heroTitle.join(' ')}</span>
+          {site.home.heroTitle.map((l) => <span class="ln" aria-hidden="true"><span>{l}</span></span>)}
+        </h1>
+        <p class="hero__sub muted">{site.home.heroSub}</p>
+      </div>
+      <div class="hero__meta micro">
+        <span class="muted">{site.contact.location.split(',')[0]} — {site.contact.availability}</span>
+        <span class="hero__scroll" aria-hidden="true">Scroll</span>
+        <span class="muted">Photography / Multicam / Film</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · Statement -->
+  <section class="section wrap statement">
+    <p class="display xl" data-reveal="lines">
+      {chunk(site.home.statement, 3).map((l) => <span class="ln"><span>{l}</span></span>)}
+    </p>
+  </section>
+
+  <!-- 03 · Intro -->
+  <section class="wrap intro">
+    <p class="micro kicker" data-reveal>The studio</p>
+    <div class="intro__grid">
+      <p class="lead" data-reveal>{site.home.intro}</p>
+      <ul class="intro__points micro" data-reveal style="--d:.15s">
+        {site.home.introPoints.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 · Selected projects -->
+  <section class="section wrap">
+    <div class="shead">
+      <div>
+        <p class="micro kicker" data-reveal>Selected work</p>
+        <h2 class="display xl" data-reveal="lines"><span class="ln"><span>Recent</span></span><span class="ln"><span>productions</span></span></h2>
+      </div>
+      <a class="btn" href={href('/work')} data-reveal>All projects <span class="arrow">→</span></a>
+    </div>
+    <div class="featured">
+      {featured.map((p, i) => (
+        <ProjectCard project={p} categoryLabel={cats[p.data.category.id]} ratio={layout[i % 4].ratio} size={layout[i % 4].size} />
+      ))}
+    </div>
+  </section>
+
+  <!-- 05 · Capabilities -->
+  <section class="section wrap caps">
+    <p class="micro kicker" data-reveal>Capabilities</p>
+    <ul class="caps__list" data-caps>
+      {caps.map((c, i) => (
+        <li data-reveal style={`--d:${i * 0.06}s`}>
+          <a href={`${href('/capabilities')}#${c.id}`} class="caps__row" data-preview={c.data.media.poster ?? c.data.media.src}>
+            <span class="micro muted">{String(i + 1).padStart(2, '0')}</span>
+            <span class="display caps__title">{c.data.title}</span>
+            <span class="caps__short muted">{c.data.short}</span>
+            <span class="caps__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="caps__preview" data-caps-preview aria-hidden="true"><img alt="" /></div>
+  </section>
+
+  <!-- 06 · Artists & clients -->
+  <section class="section wrap">
+    <div class="shead">
+      <div>
+        <p class="micro kicker" data-reveal>Artists & clients</p>
+        <h2 class="display l" data-reveal="lines"><span class="ln"><span>Who we work with</span></span></h2>
+      </div>
+      <a class="btn" href={href('/artists-partners')} data-reveal>Artists & Partners <span class="arrow">→</span></a>
+    </div>
+    <Collaborators items={artists} kind="artists" slots={4} />
+    <div style="height:var(--gap)"></div>
+    <Collaborators items={clients} kind="clients" slots={8} variant="logos" />
+  </section>
+
+  <!-- 07 · Approach -->
+  <section class="section wrap">
+    <p class="micro kicker" data-reveal>How we work</p>
+    <h2 class="display l appr-title" data-reveal="lines"><span class="ln"><span>Concept to delivery,</span></span><span class="ln"><span>one team.</span></span></h2>
+    <Approach />
+  </section>
+</Base>
+
+<script>
+  // Capabilities hover preview (desktop pointers only)
+  document.addEventListener('astro:page-load', () => {
+    const list = document.querySelector('[data-caps]');
+    const prev = document.querySelector('[data-caps-preview]');
+    if (!list || !prev || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const img = prev.querySelector('img');
+    let x = 0, y = 0, cx = 0, cy = 0, raf = 0, on = false;
+    const loop = () => { cx += (x - cx) * 0.14; cy += (y - cy) * 0.14; prev.style.transform = `translate3d(${cx}px, ${cy}px, 0)`; if (on) raf = requestAnimationFrame(loop); };
+    list.addEventListener('pointermove', (e) => { x = e.clientX + 24; y = e.clientY - 120; });
+    list.querySelectorAll('[data-preview]').forEach((a) => {
+      a.addEventListener('pointerenter', () => { img.src = a.dataset.preview; prev.classList.add('is-on'); if (!on) { on = true; cx = x; cy = y; loop(); } });
+    });
+    list.addEventListener('pointerleave', () => { prev.classList.remove('is-on'); on = false; cancelAnimationFrame(raf); });
+  });
+</script>
+
+<style>
+  .hero { position: relative; min-height: 100svh; overflow: hidden; }
+  .hero__gl, .hero__dust { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  .hero__dust { opacity: 0; transition: opacity 3s ease 1.2s; }
+  .hero:global(.is-ready) .hero__dust { opacity: 1; }
+  .hero__in {
+    position: relative; z-index: 2; min-height: 100svh;
+    display: grid; grid-template-rows: 1fr auto auto;
+    padding: calc(84px + env(safe-area-inset-top)) var(--pad-x) calc(24px + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  .hero__slot { position: relative; min-height: clamp(220px, 36svh, 560px); }
+  .hero__fallback { display: none; }
+  .hero:global(.no-gl) .hero__fallback { display: block; position: absolute; left: 50%; top: 50%; width: min(46%, 300px); transform: translate(-50%, -50%); filter: drop-shadow(0 0 40px rgba(255,255,255,0.25)); }
+  .hero__title { font-size: clamp(2.35rem, min(7.4vw, 9.6svh), 8rem); }
+  .hero__title .ln { display: block; overflow: hidden; padding: 0 0.04em 0.06em; }
+  .hero__title .ln > span { display: block; transform: translate3d(0, 108%, 0); animation: heroRise 1.7s var(--ease) forwards; }
+  .hero__title .ln:nth-child(2) > span { animation-delay: 0.35s; }
+  .hero__title .ln:nth-child(3) > span { animation-delay: 0.5s; }
+  @keyframes heroRise { to { transform: none; } }
+  .hero__sub { margin: clamp(14px, 2.4vh, 26px) 0 0; font-size: clamp(0.95rem, 1.15vw, 1.1rem); opacity: 0; animation: heroFade 1.4s ease 1.1s forwards; }
+  @keyframes heroFade { to { opacity: 1; } }
+  .hero__meta { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: end; padding-top: clamp(24px, 4vh, 48px); opacity: 0; animation: heroFade 1.4s ease 1.5s forwards; }
+  .hero__meta > :first-child { justify-self: start; text-align: left; }
+  .hero__meta > :last-child { justify-self: end; text-align: right; }
+  .hero__scroll { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
+  .hero__scroll::after { content: ""; width: 1px; height: 36px; background: linear-gradient(var(--fg), transparent); animation: scrollCue 2.4s var(--ease-io) infinite; transform-origin: top; }
+  @keyframes scrollCue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  .statement { padding-bottom: clamp(40px, 6vw, 80px); }
+  .statement .xl { max-width: none; }
+  .intro__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 120px); align-items: end; }
+  .intro .lead { max-width: 30ch; }
+  .intro__points { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; }
+  .intro__points li { padding: 12px 0; border-top: 1px solid var(--line); break-inside: avoid; }
+
+  .shead { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(40px, 6vw, 80px); }
+  .shead .kicker { margin-bottom: 18px; }
+
+  .featured { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px) var(--gap); }
+  .featured :global(.f-a) { grid-column: 1 / span 7; }
+  .featured :global(.f-b) { grid-column: 9 / span 4; margin-top: clamp(60px, 12vw, 200px); }
+  .featured :global(.f-c) { grid-column: 2 / span 4; }
+  .featured :global(.f-d) { grid-column: 7 / span 6; margin-top: clamp(40px, 8vw, 140px); }
+
+  .caps { position: relative; }
+  .caps__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .caps__list li { border-bottom: 1px solid var(--line); }
+  .caps__row { display: grid; grid-template-columns: 48px minmax(0, 1.3fr) minmax(0, 1fr) 24px; align-items: center; gap: 24px; padding: clamp(22px, 3vw, 40px) 0; transition: padding 0.7s var(--ease), color 0.4s; }
+  .caps__title { font-size: clamp(1.7rem, 3.6vw, 3.6rem); letter-spacing: -0.045em; line-height: 0.95; }
+  .caps__short { font-size: 0.95rem; max-width: 40ch; }
+  .caps__arrow { transition: transform 0.6s var(--ease); }
+  .caps__row:hover { padding-left: 16px; }
+  .caps__row:hover .caps__arrow { transform: translateX(6px); color: var(--accent-hot); }
+  .caps__list:hover .caps__row:not(:hover) { color: var(--dim); }
+  .caps__preview { position: fixed; left: 0; top: 0; width: 260px; aspect-ratio: 4/5; pointer-events: none; z-index: 20; opacity: 0; transition: opacity 0.4s ease; overflow: hidden; }
+  .caps__preview img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); transition: transform 0.8s var(--ease); }
+  .caps__preview:global(.is-on) { opacity: 1; }
+  .caps__preview:global(.is-on) img { transform: none; }
+  .appr-title { margin-bottom: clamp(40px, 6vw, 80px); }
+
+  @media (max-width: 900px) {
+    .intro__grid { grid-template-columns: 1fr; }
+    .featured { grid-template-columns: 1fr 1fr; }
+    .featured :global(.f-a), .featured :global(.f-d) { grid-column: 1 / -1; margin-top: 0; }
+    .featured :global(.f-b), .featured :global(.f-c) { grid-column: auto; margin-top: 0; }
+    .caps__row { grid-template-columns: 32px minmax(0, 1fr) 20px; }
+    .caps__short { display: none; }
+  }
+  @media (max-width: 560px) {
+    .featured { grid-template-columns: 1fr; }
+    .hero__meta { grid-template-columns: 1fr 1fr; }
+    .hero__scroll { display: none; }
+    .intro__points { columns: 1; }
+  }
+</style>

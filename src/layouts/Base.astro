@@ -1,0 +1,65 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource/inter-tight/400.css';
+import '@fontsource/inter-tight/500.css';
+import '@fontsource/inter-tight/700.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+
+interface Props { title?: string; description?: string; footerCta?: boolean; }
+const { title, description = site.description, footerCta = true } = Astro.props;
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — Visual Production House`;
+
+// Cinematic page change: fade + slight zoom + blur, both directions.
+const cine = {
+  forwards: {
+    old: { name: 'cineOut', duration: '0.55s', easing: 'cubic-bezier(0.7,0,0.3,1)', fillMode: 'both' },
+    new: { name: 'cineIn', duration: '0.95s', easing: 'cubic-bezier(0.16,1,0.3,1)', delay: '0.05s', fillMode: 'both' },
+  },
+  backwards: {
+    old: { name: 'cineOut', duration: '0.55s', easing: 'cubic-bezier(0.7,0,0.3,1)', fillMode: 'both' },
+    new: { name: 'cineIn', duration: '0.95s', easing: 'cubic-bezier(0.16,1,0.3,1)', delay: '0.05s', fillMode: 'both' },
+  },
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#050505" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1080'%3E%3Crect width='1080' height='1080' fill='%23050505'/%3E%3Cpath fill='%23fff' d='M490 285h98l345 510H825L540 373 255 795H146z'/%3E%3C/svg%3E" />
+  <ClientRouter fallback="swap" />
+  <script is:inline>
+    // First visit of the session shows the loader; page-to-page navigation never does.
+    try { if (sessionStorage.getItem('pw-intro')) document.documentElement.classList.add('no-loader'); } catch (e) {}
+  </script>
+  <style is:global>
+    .no-loader .loader { display: none; }
+  </style>
+</head>
+<body>
+  <div class="loader" data-loader transition:persist="loader" aria-hidden="true">
+    <img src="/brand/wordmark.png" alt="" width="600" height="138" />
+    <span class="bar"></span>
+  </div>
+
+  <Header />
+
+  <main id="main" transition:animation={cine}>
+    <slot />
+    <Footer cta={footerCta} />
+  </main>
+
+  <script>
+    import '../scripts/motion.js';
+  </script>
+</body>
+</html>

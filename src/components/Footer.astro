@@ -1,0 +1,62 @@
+---
+import site from '../data/site.json';
+import { href } from '../lib/url.js';
+import { chunk } from '../lib/text.js';
+interface Props { cta?: boolean }
+const { cta = true } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  {cta && (
+    <a class="ftr__cta wrap" href={href('/contact')}>
+      <p class="micro kicker">Start a project</p>
+      <span class="display mega" data-reveal="lines">
+        {chunk(site.home.ctaTitle, 2).map((l) => <span class="ln"><span>{l}</span></span>)}
+      </span>
+      <span class="ftr__go micro">Get in touch <span aria-hidden="true">→</span></span>
+    </a>
+  )}
+  <div class="ftr__grid wrap micro">
+    <div>
+      <img src="/brand/wordmark.png" alt="PHASE.WORLD" width="600" height="138" class="ftr__logo" loading="lazy" />
+    </div>
+    <div class="ftr__col">
+      <span class="muted">Studio</span>
+      <span>{site.contact.location}</span>
+      <span>Available — {site.contact.availability}</span>
+    </div>
+    <div class="ftr__col">
+      <span class="muted">Contact</span>
+      <a class="ulink" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+      <a class="ulink" href={site.contact.instagram} target="_blank" rel="noopener">Instagram {site.contact.instagramHandle}</a>
+    </div>
+    <div class="ftr__col">
+      <span class="muted">Index</span>
+      {site.nav.map((n) => <a class="ulink" href={href(n.path)}>{n.label}</a>)}
+    </div>
+  </div>
+  <div class="ftr__base wrap micro muted">
+    <span>© {year} {site.name}</span>
+    <span>Photography / Multicam / Film</span>
+  </div>
+</footer>
+
+<style>
+  .ftr { border-top: 1px solid var(--line); margin-top: var(--section); }
+  .ftr__cta { display: block; padding-block: clamp(80px, 12vw, 180px) clamp(60px, 8vw, 120px); }
+  .ftr__cta .display { display: block; }
+  .ftr__go { display: inline-flex; gap: 10px; margin-top: clamp(28px, 4vw, 48px); padding-bottom: 6px; border-bottom: 1px solid var(--fg); transition: gap 0.6s var(--ease); }
+  .ftr__cta:hover .ftr__go { gap: 18px; }
+  .ftr__grid {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px;
+    padding-block: 48px; border-top: 1px solid var(--line);
+  }
+  .ftr__logo { width: 120px; height: auto; }
+  .ftr__col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .ftr__base { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 24px calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  @media (max-width: 860px) {
+    .ftr__grid { grid-template-columns: 1fr 1fr; }
+    .ftr__grid > div:first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 480px) { .ftr__grid { grid-template-columns: 1fr; } }
+</style>

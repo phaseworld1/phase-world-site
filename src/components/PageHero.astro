@@ -1,0 +1,16 @@
+---
+interface Props { kicker: string; lines: string[]; intro?: string }
+const { kicker, lines, intro } = Astro.props;
+---
+<section class="phero wrap">
+  <p class="micro kicker" data-reveal>{kicker}</p>
+  <h1 class="display mega" data-reveal="lines">
+    {lines.map((l) => <span class="ln"><span>{l}</span></span>)}
+  </h1>
+  {intro && <p class="lead phero__intro" data-reveal style="--d:.25s">{intro}</p>}
+  <slot />
+</section>
+<style>
+  .phero { padding-top: clamp(140px, 22vh, 240px); padding-bottom: clamp(48px, 7vw, 100px); }
+  .phero__intro { margin: clamp(28px, 4vw, 56px) 0 0 auto; color: var(--muted); max-width: 34ch; }
+</style>

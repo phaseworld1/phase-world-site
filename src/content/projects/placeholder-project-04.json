@@ -1,0 +1,95 @@
+{
+  "title": "Placeholder Project 04",
+  "placeholder": true,
+  "status": "published",
+  "featured": true,
+  "order": 4,
+  "type": "commercial",
+  "category": "commercial",
+  "client": "Client Name",
+  "artist": "Artist Name",
+  "location": "City, Country",
+  "year": "2026",
+  "date": "Month 2026",
+  "summary": "Placeholder summary for a commercial campaign project. Replace with a one-line description.",
+  "overview": "This is placeholder text for the project overview. Describe the event or brief, the creative idea, the challenge, and what PHASE.WORLD delivered. Two or three short paragraphs work best.",
+  "cover": {
+    "src": "/media/ph/loop-4.mp4",
+    "poster": "/media/ph/loop-4.webp",
+    "alt": "Placeholder cover video — Project 04"
+  },
+  "hero": {
+    "src": "/media/ph/loop-4.mp4",
+    "poster": "/media/ph/loop-4.webp",
+    "alt": "Placeholder cover video — Project 04"
+  },
+  "production": {
+    "type": "Commercial Campaign",
+    "scope": [
+      "Scope item placeholder",
+      "Scope item placeholder",
+      "Scope item placeholder"
+    ],
+    "equipment": [
+      "Camera body — placeholder",
+      "Lens set — placeholder",
+      "Audio / streaming kit — placeholder"
+    ],
+    "details": [
+      "Production detail placeholder — e.g. number of cameras, hours on site, turnaround"
+    ],
+    "crew": [
+      {
+        "role": "Director",
+        "name": "Name Surname"
+      },
+      {
+        "role": "Producer",
+        "name": "Name Surname"
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "src": "/media/ph/still-14.webp",
+      "alt": "Placeholder photo 1"
+    },
+    {
+      "src": "/media/ph/still-15.webp",
+      "alt": "Placeholder photo 2"
+    },
+    {
+      "src": "/media/ph/still-16.webp",
+      "alt": "Placeholder photo 3"
+    },
+    {
+      "src": "/media/ph/still-17.webp",
+      "alt": "Placeholder photo 4"
+    }
+  ],
+  "films": [
+    {
+      "title": "Campaign film — placeholder",
+      "src": "/media/ph/loop-4.mp4",
+      "poster": "/media/ph/loop-4.webp"
+    }
+  ],
+  "angles": [],
+  "bts": [
+    {
+      "src": "/media/ph/still-09.webp",
+      "alt": "Placeholder behind the scenes"
+    },
+    {
+      "src": "/media/ph/still-10.webp",
+      "alt": "Placeholder behind the scenes"
+    }
+  ],
+  "clientInfo": "Placeholder — a short note about the client or artist.",
+  "links": [
+    {
+      "label": "Official release — placeholder",
+      "url": "#"
+    }
+  ]
+}

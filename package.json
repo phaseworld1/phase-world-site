@@ -1,0 +1,15 @@
+{
+  "name": "phase-world-site",
+  "description": "PHASE.WORLD website",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview:build": "PREVIEW=1 astro build --outDir dist-preview"
+  },
+  "dependencies": {
+    "@fontsource/inter-tight": "^5.3.0",
+    "astro": "^5.18.2"
+  },
+  "private": true,
+  "type": "module"
+}

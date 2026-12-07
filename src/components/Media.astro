@@ -1,0 +1,28 @@
+---
+// Image or video, with lazy loading, reveal and an optional placeholder tag.
+interface Props {
+  item: { src: string; alt?: string; poster?: string; ratio?: string };
+  ratio?: string;
+  reveal?: boolean;
+  eager?: boolean;
+  placeholder?: boolean;
+  class?: string;
+  delay?: number;
+  controls?: boolean;
+  sizes?: string;
+}
+const { item, ratio, reveal = true, eager = false, placeholder = false, class: cls = '', delay = 0, controls = false } = Astro.props;
+const isVideo = /\.(mp4|webm|mov)$/i.test(item.src);
+const r = ratio ?? item.ratio;
+const style = [r ? `aspect-ratio:${r}` : '', delay ? `--d:${delay}s` : ''].filter(Boolean).join(';');
+---
+<div class:list={['media', cls]} style={style} data-reveal={reveal ? 'media' : undefined}>
+  {placeholder && <span class="ph-tag">Placeholder</span>}
+  {isVideo ? (
+    controls
+      ? <video src={item.src} poster={item.poster} controls playsinline preload="none" aria-label={item.alt}></video>
+      : <video data-src={item.src} poster={item.poster} muted loop playsinline preload="none" data-autoplay aria-label={item.alt}></video>
+  ) : (
+    <img src={item.src} alt={item.alt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  )}
+</div>

@@ -1,9 +1,23 @@
-# Notes for editing this site
+# PHASE.WORLD — notes for editing (branch `dev`)
 
-- The live site is `index.html` only, served by GitHub Pages from `main` (root) at https://phaseworld.co. Every push to `main` goes live. No build step. Keep the `CNAME` and `.nojekyll` files.
-- The wordmark is embedded as a base64 PNG in the header `<img>`; source files are in `brand/`.
-- The 3D visual is a raw WebGL fragment shader (`<script id="fs">`), no libraries. The loop is 18s (`LOOP_SECONDS`) and all motion uses integer multiples of `uTheta` so it loops seamlessly.
-- Palette lives in CSS variables in `:root`. Red accent is used only for the status dot, the COMING SOON strobe and a faint reflection — keep it sparse.
-- The COMING SOON strobe must stay under 3 flashes per second (photosensitivity).
-- Links: Instagram https://www.instagram.com/phase.world · Contact mailto:contact@phaseworld.co
-- Test any change at desktop and 390px mobile widths; there must be no horizontal overflow and the footer must not overlap the headline.
+## Branches & deployment — read first
+- `main` = the LIVE Coming Soon page at https://phaseworld.co (GitHub Pages, root of `main`). Do not touch it.
+- `dev` = the full website (Astro). Never merge `dev` into `main`, change Pages settings, or touch DNS without Kiro's explicit approval.
+- `netlify.toml` on `dev` cancels every Netlify build from this branch.
+- Review builds: `npm run preview:build` → `dist-preview/` (flat .html links), published privately as a claude.ai artifact. Files whose name starts with `_` must be renamed before publishing (the artifact host reserves `_`).
+
+## Structure
+- `src/data/*.json` — site copy, nav, contact, capabilities, categories, artists, clients, partners, team.
+- `src/content/projects/*.json` — one file per project. `type` (photography | multicam | aftermovie | commercial) decides the project page layout; `placeholder: true` shows a Placeholder tag.
+- `src/content.config.ts` — schemas for every collection (ready for a Git-based CMS such as Sveltia/Decap).
+- `src/scripts/hero-gl.js` — the Coming Soon WebGL sculpture, reused as the Home hero. 18s loop; all motion uses integer multiples of `uTheta`.
+- `src/scripts/motion.js` — loader, reveals, lazy video, header, menu, hero lifecycle (runs on every Astro page load).
+- `src/lib/url.js` — `href()` for every internal link (pretty URLs on the domain, .html in preview).
+- `public/media/ph/` — generated placeholder stills/loops. Replace with real media later.
+- `coming-soon/index.html` — copy of the live Coming Soon page.
+
+## Rules
+- Palette: #050505, white, muted grey, deep red only as a signal (active nav dot, live indicator, errors, approach arrows).
+- Never invent client, artist or partner names. Empty lists render labelled placeholder slots.
+- Contact form posts to `site.json → contact.formEndpoint` (FormSubmit, needs one-time activation from the inbox).
+- Test desktop and 390px: no horizontal overflow; respect prefers-reduced-motion.

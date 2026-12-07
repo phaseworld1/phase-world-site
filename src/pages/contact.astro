@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const c = site.contact; const p = site.contactPage;
+---
+<Base title="Contact" description="Start a project with PHASE.WORLD — multicam, films, photography and production." footerCta={false}>
+  <section class="wrap ct">
+    <p class="micro kicker" data-reveal>Contact</p>
+    <h1 class="display mega" data-reveal="lines">
+      <span class="ln"><span>Let’s create</span></span><span class="ln"><span>something.</span></span>
+    </h1>
+
+    <div class="ct__grid">
+      <div>
+        <p class="lead muted ct__intro" data-reveal>{p.intro}</p>
+        <form class="form" data-form data-error={p.error} action={c.formEndpoint} method="POST" novalidate data-reveal style="--d:.1s">
+          <input type="hidden" name="_subject" value="New project inquiry — PHASE.WORLD" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+          <div class="row">
+            <label class="fld"><span class="micro">Name *</span><input name="name" autocomplete="name" required /><em data-err>Please enter your name.</em></label>
+            <label class="fld"><span class="micro">Company / Artist</span><input name="company" autocomplete="organization" /></label>
+          </div>
+          <div class="row">
+            <label class="fld"><span class="micro">Email *</span><input name="email" type="email" autocomplete="email" required /><em data-err>Please enter a valid email.</em></label>
+            <label class="fld"><span class="micro">Project location</span><input name="location" placeholder="City, Country" /></label>
+          </div>
+          <div class="row">
+            <label class="fld"><span class="micro">Project type *</span>
+              <select name="project_type" required><option value="">Select…</option>{p.projectTypes.map((t) => <option>{t}</option>)}</select>
+              <em data-err>Please choose a project type.</em></label>
+            <label class="fld"><span class="micro">Estimated budget (optional)</span>
+              <select name="budget">{p.budgets.map((b) => <option>{b}</option>)}</select></label>
+          </div>
+          <label class="fld"><span class="micro">Project details *</span><textarea name="details" rows="5" required minlength="20" placeholder="Dates, venue, artists, what you need…"></textarea><em data-err>Tell us a little more (at least 20 characters).</em></label>
+          <div class="form__foot">
+            <button class="btn" type="submit" data-submit><span data-label>Send inquiry</span> <span class="arrow">→</span></button>
+            <p class="micro muted">* Required</p>
+          </div>
+          <p class="status" role="status" aria-live="polite" data-status></p>
+        </form>
+        <div class="done" data-done hidden>
+          <p class="display l">Message received.</p>
+          <p class="body">{p.success}</p>
+        </div>
+      </div>
+
+      <aside class="ct__info micro" data-reveal style="--d:.2s">
+        <div><span class="muted">Email</span><a class="ulink" href={`mailto:${c.email}`}>{c.email}</a></div>
+        <div><span class="muted">Instagram</span><a class="ulink" href={c.instagram} target="_blank" rel="noopener">{c.instagramHandle}</a></div>
+        <div><span class="muted">Location</span><span>{c.location}</span></div>
+        <div><span class="muted">Availability</span><span>{c.availability}</span></div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const form = document.querySelector('[data-form]');
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = '1';
+    const status = form.querySelector('[data-status]');
+    const btn = form.querySelector('[data-submit]');
+    const label = btn.querySelector('[data-label]');
+    const done = document.querySelector('[data-done]');
+    const check = (el) => { const ok = el.checkValidity(); el.closest('.fld')?.classList.toggle('is-bad', !ok); return ok; };
+    form.querySelectorAll('input, select, textarea').forEach((el) => el.addEventListener('blur', () => el.closest('.fld.is-touched, .fld') && check(el)));
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fields = [...form.querySelectorAll('[required]')];
+      const bad = fields.filter((el) => !check(el));
+      if (bad.length) { bad[0].focus(); status.textContent = 'Please check the highlighted fields.'; status.className = 'status is-err'; return; }
+      if (form._honey.value) return; // bot
+      btn.disabled = true; label.textContent = 'Sending…'; status.textContent = ''; status.className = 'status';
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.success === false || json.success === 'false') throw new Error(json.message || res.statusText);
+        form.hidden = true; done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        status.textContent = form.dataset.error;
+        status.className = 'status is-err';
+      } finally { btn.disabled = false; label.textContent = 'Send inquiry'; }
+    });
+  });
+</script>
+
+<style>
+  .ct { padding-top: clamp(140px, 22vh, 240px); }
+  .ct__grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr); gap: clamp(40px, 7vw, 140px); margin-top: clamp(48px, 7vw, 100px); }
+  .ct__intro { max-width: 34ch; margin: 0 0 clamp(32px, 4vw, 56px); }
+  .form { display: grid; gap: 28px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .fld { display: flex; flex-direction: column; gap: 10px; }
+  .fld .micro { color: var(--muted); }
+  .fld input, .fld select, .fld textarea {
+    font: inherit; font-size: 16px; color: var(--fg); background: transparent;
+    border: 0; border-bottom: 1px solid var(--dim); padding: 10px 0 12px; border-radius: 0; outline: none;
+    transition: border-color 0.4s;
+  }
+  .fld select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='%23888'/%3E%3C/svg%3E") right 4px center no-repeat; padding-right: 20px; }
+  .fld select option { background: #111; }
+  .fld textarea { resize: vertical; min-height: 120px; }
+  .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--fg); }
+  .fld em { display: none; font-style: normal; font-size: 12px; color: var(--accent-hot); }
+  .fld.is-bad input, .fld.is-bad select, .fld.is-bad textarea { border-color: var(--accent-hot); }
+  .fld.is-bad em { display: block; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .form__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .btn[disabled] { opacity: 0.5; pointer-events: none; }
+  .status { margin: 0; font-size: 0.92rem; min-height: 1.4em; }
+  .status.is-err { color: var(--accent-hot); }
+  .done { padding: 40px 0; border-top: 1px solid var(--fg); }
+  .done .body { margin-top: 16px; }
+  .ct__info { display: grid; gap: 28px; align-content: start; }
+  .ct__info div { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); align-items: flex-start; }
+  @media (max-width: 860px) { .ct__grid, .row { grid-template-columns: 1fr; } }
+</style>

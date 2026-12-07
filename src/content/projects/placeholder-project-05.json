@@ -1,0 +1,103 @@
+{
+  "title": "Placeholder Project 05",
+  "placeholder": true,
+  "status": "published",
+  "featured": false,
+  "order": 5,
+  "type": "photography",
+  "category": "corporate",
+  "client": "Client Name",
+  "artist": "Artist Name",
+  "location": "City, Country",
+  "year": "2026",
+  "date": "Month 2026",
+  "summary": "Placeholder summary for a event photography project. Replace with a one-line description.",
+  "overview": "This is placeholder text for the project overview. Describe the event or brief, the creative idea, the challenge, and what PHASE.WORLD delivered. Two or three short paragraphs work best.",
+  "cover": {
+    "src": "/media/ph/still-16.webp",
+    "alt": "Placeholder cover — Project 05"
+  },
+  "hero": {
+    "src": "/media/ph/still-16.webp",
+    "alt": "Placeholder cover — Project 05"
+  },
+  "production": {
+    "type": "Event Photography",
+    "scope": [
+      "Scope item placeholder",
+      "Scope item placeholder",
+      "Scope item placeholder"
+    ],
+    "equipment": [
+      "Camera body — placeholder",
+      "Lens set — placeholder",
+      "Audio / streaming kit — placeholder"
+    ],
+    "details": [
+      "Production detail placeholder — e.g. number of cameras, hours on site, turnaround"
+    ],
+    "crew": [
+      {
+        "role": "Director",
+        "name": "Name Surname"
+      },
+      {
+        "role": "Producer",
+        "name": "Name Surname"
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "src": "/media/ph/still-17.webp",
+      "alt": "Placeholder photo 1"
+    },
+    {
+      "src": "/media/ph/still-18.webp",
+      "alt": "Placeholder photo 2"
+    },
+    {
+      "src": "/media/ph/still-19.webp",
+      "alt": "Placeholder photo 3"
+    },
+    {
+      "src": "/media/ph/still-20.webp",
+      "alt": "Placeholder photo 4"
+    },
+    {
+      "src": "/media/ph/still-21.webp",
+      "alt": "Placeholder photo 5"
+    },
+    {
+      "src": "/media/ph/still-22.webp",
+      "alt": "Placeholder photo 6"
+    },
+    {
+      "src": "/media/ph/still-23.webp",
+      "alt": "Placeholder photo 7"
+    },
+    {
+      "src": "/media/ph/still-24.webp",
+      "alt": "Placeholder photo 8"
+    }
+  ],
+  "films": [],
+  "angles": [],
+  "bts": [
+    {
+      "src": "/media/ph/still-12.webp",
+      "alt": "Placeholder behind the scenes"
+    },
+    {
+      "src": "/media/ph/still-13.webp",
+      "alt": "Placeholder behind the scenes"
+    }
+  ],
+  "clientInfo": "Placeholder — a short note about the client or artist.",
+  "links": [
+    {
+      "label": "Official release — placeholder",
+      "url": "#"
+    }
+  ]
+}

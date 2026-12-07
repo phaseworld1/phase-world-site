@@ -1,0 +1,115 @@
+{
+  "name": "PHASE.WORLD",
+  "description": "PHASE.WORLD is a creative production house for event photography, multicam production, live streaming, films and artist visuals. Cairo — Middle East.",
+  "nav": [
+    {
+      "label": "Work",
+      "path": "/work"
+    },
+    {
+      "label": "Capabilities",
+      "path": "/capabilities"
+    },
+    {
+      "label": "Artists & Partners",
+      "path": "/artists-partners"
+    },
+    {
+      "label": "About",
+      "path": "/about"
+    },
+    {
+      "label": "Contact",
+      "path": "/contact"
+    }
+  ],
+  "contact": {
+    "email": "contact@phaseworld.co",
+    "instagram": "https://www.instagram.com/phase.world",
+    "instagramHandle": "@phase.world",
+    "location": "Cairo, Egypt",
+    "availability": "Middle East",
+    "formEndpoint": "https://formsubmit.co/ajax/contact@phaseworld.co"
+  },
+  "home": {
+    "heroTitle": [
+      "We’re entering",
+      "a new phase."
+    ],
+    "heroSub": "A new perspective on visual production.",
+    "statement": "A visual production house for the moments that only happen once.",
+    "intro": "PHASE.WORLD plans, shoots and delivers the full picture of live culture — multicam performances, films, photography and artist visuals — with the crew and production behind it. From a club booth in Cairo to festival stages across the region, we bring one creative direction and one team.",
+    "introPoints": [
+      "Photography",
+      "Multicam",
+      "Live Streaming",
+      "Films",
+      "Artist Visuals",
+      "Creative Direction",
+      "Crew & Production"
+    ],
+    "ctaTitle": "Let’s create something.",
+    "ctaText": "Tell us about the event, the artist or the brand. We reply within two working days."
+  },
+  "approach": [
+    {
+      "title": "Concept",
+      "text": "We define the idea, the look and what success means for this production."
+    },
+    {
+      "title": "Planning",
+      "text": "Crew, equipment, camera positions, timings and logistics — confirmed before the day."
+    },
+    {
+      "title": "Production",
+      "text": "One director, one team on the ground, executing the plan and catching what wasn’t planned."
+    },
+    {
+      "title": "Delivery",
+      "text": "Edited, graded and exported for every platform, on schedule, with clear review rounds."
+    }
+  ],
+  "about": {
+    "who": "PHASE.WORLD is a creative production company built inside electronic music culture. We started behind the camera in clubs and festivals, and grew into a full production house: concept, crew, cameras, edit and delivery under one roof.",
+    "philosophy": "We believe the best visuals come from being part of the room, not observing it. That closeness — paired with the discipline of a professional production — is what we bring to every artist, brand and venue we work with.",
+    "vision": "Our perspective is cinematic and restrained: real light, real people, nothing staged that doesn’t need to be. We design every production so the work feels as strong in five years as it does the morning after.",
+    "visionPoints": [
+      "Cinematic, never generic",
+      "Built around the music and the people",
+      "Planned like a production, shot like it’s live"
+    ],
+    "network": "Beyond our core team, we work with a trusted network of camera operators, photographers, editors, colourists, sound engineers and technical partners — scaled to the size of each production.",
+    "networkRoles": [
+      "Camera operators",
+      "Photographers",
+      "Editors & colourists",
+      "Sound engineers",
+      "Lighting & technical crew",
+      "Streaming engineers",
+      "Production coordinators",
+      "Drone operators"
+    ]
+  },
+  "contactPage": {
+    "title": "Let’s create something.",
+    "intro": "Share a few details about your project and we’ll get back to you with ideas, availability and next steps.",
+    "projectTypes": [
+      "Multicam & Live Streaming",
+      "Aftermovie / Film",
+      "Photography",
+      "Artist Visuals",
+      "Creative Direction",
+      "Crew & Production",
+      "Other"
+    ],
+    "budgets": [
+      "Prefer not to say",
+      "Under $2,000",
+      "$2,000 – $5,000",
+      "$5,000 – $15,000",
+      "$15,000+"
+    ],
+    "success": "Thank you — your message is on its way. We’ll be in touch within two working days.",
+    "error": "Something went wrong and your message wasn’t sent. Please try again, or email us directly."
+  }
+}

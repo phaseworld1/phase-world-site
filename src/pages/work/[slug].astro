@@ -1,0 +1,290 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Media from '../../components/Media.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { href } from '../../lib/url.js';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects', (p) => p.data.status === 'published')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((p, i) => ({ params: { slug: p.id }, props: { project: p, all, next: all[(i + 1) % all.length] } }));
+}
+const { project, all, next } = Astro.props;
+const d = project.data;
+const cats = Object.fromEntries((await getCollection('categories')).map((c) => [c.id, c.data.label]));
+const related = all.filter((p) => p.id !== project.id && p.data.category.id === d.category.id).slice(0, 3);
+const relatedList = related.length ? related : all.filter((p) => p.id !== project.id).slice(0, 3);
+const hero = d.hero ?? d.cover;
+
+// The project type decides which deliverables lead the page.
+const ORDER = {
+  photography: ['overview', 'gallery', 'production', 'bts', 'info'],
+  multicam: ['overview', 'angles', 'film', 'production', 'gallery', 'bts', 'info'],
+  aftermovie: ['film', 'overview', 'gallery', 'production', 'bts', 'info'],
+  commercial: ['overview', 'film', 'gallery', 'production', 'bts', 'info'],
+};
+const sections = ORDER[d.type].filter((s) => ({
+  overview: !!d.overview, gallery: d.gallery.length > 0, film: d.films.length > 0, angles: d.angles.length > 0,
+  production: !!(d.production.scope.length || d.production.equipment.length || d.production.crew.length),
+  bts: d.bts.length > 0, info: !!(d.clientInfo || d.links.length),
+}[s]));
+const galleryLarge = d.type === 'photography';
+const meta = [
+  ['Artist', d.artist], ['Client', d.client], ['Location', d.location], ['Date', d.date || d.year],
+  ['Category', cats[d.category.id]], ['Production', d.production.type],
+].filter(([, v]) => v);
+---
+<Base title={d.title} description={d.summary}>
+  <article class="proj" data-type={d.type}>
+    <header class="proj__hero">
+      <Media item={hero} placeholder={d.placeholder} eager class="proj__heroMedia" reveal={false} />
+      <div class="proj__heroShade"></div>
+      <div class="wrap proj__heroCopy">
+        <a href={href('/work')} class="micro muted ulink back">← All work</a>
+        <p class="micro kicker">{cats[d.category.id]} — {d.production.type}</p>
+        <h1 class="display mega" data-reveal="lines"><span class="ln"><span>{d.title}</span></span></h1>
+      </div>
+    </header>
+
+    <section class="wrap proj__meta">
+      <dl>
+        {meta.map(([k, v], i) => (<div data-reveal style={`--d:${i * 0.05}s`}><dt class="micro muted">{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+    </section>
+
+    {sections.map((s) => (
+      <>
+        {s === 'overview' && (
+          <section class="wrap blk overview">
+            <p class="micro kicker" data-reveal>Overview</p>
+            <div class="overview__grid">
+              <p class="lead" data-reveal>{d.summary}</p>
+              <div data-reveal style="--d:.1s">{d.overview.split('\n\n').map((para) => <p class="body">{para}</p>)}</div>
+            </div>
+          </section>
+        )}
+
+        {s === 'film' && (
+          <section class:list={['blk', d.type === 'aftermovie' ? 'film--lead' : 'wrap']}>
+            {d.type !== 'aftermovie' && <p class="micro kicker" data-reveal>{d.type === 'commercial' ? 'Campaign film' : 'Film'}</p>}
+            {d.films.map((f) => (
+              <figure class="film">
+                <Media item={f} ratio="16/9" controls placeholder={d.placeholder} />
+                {f.title && <figcaption class="micro muted">{f.title}</figcaption>}
+              </figure>
+            ))}
+          </section>
+        )}
+
+        {s === 'angles' && (
+          <section class="wrap blk mc" data-multicam>
+            <div class="mc__head">
+              <p class="micro kicker" data-reveal>Multicam — {d.angles.length} angles</p>
+              <p class="micro muted" data-reveal>Select an angle</p>
+            </div>
+            <div class="mc__stage media" data-reveal="media">
+              {d.placeholder && <span class="ph-tag">Placeholder</span>}
+              <video data-mc-main src={d.angles[0].src} poster={d.angles[0].poster} muted loop playsinline autoplay preload="metadata"></video>
+              <span class="mc__live micro"><i></i><span data-mc-label>{d.angles[0].label}</span></span>
+            </div>
+            <div class="mc__angles" role="tablist">
+              {d.angles.map((a, i) => (
+                <button type="button" class="mc__angle" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-src={a.src} data-poster={a.poster} data-label={a.label}>
+                  <span class="media"><video data-src={a.src} poster={a.poster} muted loop playsinline preload="none" data-autoplay></video></span>
+                  <span class="micro">{a.label}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {s === 'gallery' && (
+          <section class="wrap blk">
+            <p class="micro kicker" data-reveal>{galleryLarge ? 'Photography' : 'Stills'}</p>
+            <div class:list={['gal', galleryLarge ? 'gal--lg' : 'gal--sm']} data-gallery>
+              {d.gallery.map((g, i) => (
+                <button type="button" class="gal__item" data-full={g.src} aria-label={`Open image ${i + 1}`}>
+                  <Media item={g} placeholder={d.placeholder && i === 0} delay={(i % 3) * 0.06} />
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {s === 'production' && (
+          <section class:list={['wrap blk prod', d.type === 'commercial' && 'prod--lead']}>
+            <p class="micro kicker" data-reveal>Production</p>
+            <div class="prod__grid">
+              {d.production.scope.length > 0 && <div data-reveal><h3 class="micro muted">Scope of work</h3><ul>{d.production.scope.map((x) => <li>{x}</li>)}</ul></div>}
+              {d.production.type && <div data-reveal style="--d:.05s"><h3 class="micro muted">Production type</h3><ul><li>{d.production.type}</li></ul></div>}
+              {d.production.equipment.length > 0 && <div data-reveal style="--d:.1s"><h3 class="micro muted">Equipment</h3><ul>{d.production.equipment.map((x) => <li>{x}</li>)}</ul></div>}
+              {d.production.crew.length > 0 && <div data-reveal style="--d:.15s"><h3 class="micro muted">Crew</h3><ul>{d.production.crew.map((c) => <li><span class="muted">{c.role}</span> {c.name}</li>)}</ul></div>}
+            </div>
+            {d.production.details.length > 0 && <div class="prod__details" data-reveal>{d.production.details.map((x) => <p class="body">{x}</p>)}</div>}
+          </section>
+        )}
+
+        {s === 'bts' && (
+          <section class="wrap blk">
+            <p class="micro kicker" data-reveal>Behind the scenes</p>
+            <div class="bts">{d.bts.map((b, i) => <Media item={b} ratio="4/3" delay={i * 0.08} placeholder={d.placeholder && i === 0} />)}</div>
+          </section>
+        )}
+
+        {s === 'info' && (
+          <section class="wrap blk info">
+            <div data-reveal>
+              <p class="micro kicker">About the client / artist</p>
+              <p class="body">{d.clientInfo}</p>
+            </div>
+            {d.links.length > 0 && (
+              <div data-reveal style="--d:.1s">
+                <p class="micro kicker">Official release</p>
+                <ul class="links">{d.links.map((l) => <li><a class="ulink" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></li>)}</ul>
+              </div>
+            )}
+          </section>
+        )}
+      </>
+    ))}
+
+    <section class="wrap blk">
+      <p class="micro kicker" data-reveal>Related projects</p>
+      <div class="rel">{relatedList.map((p, i) => <ProjectCard project={p} categoryLabel={cats[p.data.category.id]} delay={i * 0.08} />)}</div>
+    </section>
+
+    <a class="nextp" href={href(`/work/${next.id}`)}>
+      <Media item={next.data.cover} reveal={false} class="nextp__media" />
+      <span class="wrap nextp__copy">
+        <span class="micro muted">Next project</span>
+        <span class="display xl">{next.data.title}</span>
+      </span>
+    </a>
+  </article>
+
+  <dialog class="lb" data-lightbox aria-label="Image viewer">
+    <img alt="" />
+    <button type="button" class="lb__close micro" data-lb-close>Close</button>
+    <button type="button" class="lb__nav lb__prev" data-lb-prev aria-label="Previous">←</button>
+    <button type="button" class="lb__nav lb__next" data-lb-next aria-label="Next">→</button>
+  </dialog>
+</Base>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    // Multicam: switch the program feed between angles, keeping time in sync.
+    const mc = document.querySelector('[data-multicam]');
+    if (mc) {
+      const main = mc.querySelector('[data-mc-main]');
+      const label = mc.querySelector('[data-mc-label]');
+      mc.querySelectorAll('.mc__angle').forEach((b) => b.addEventListener('click', () => {
+        const t = main.currentTime;
+        main.poster = b.dataset.poster || ''; main.src = b.dataset.src;
+        main.addEventListener('loadedmetadata', () => { try { main.currentTime = t % (main.duration || 1); } catch (e) {} main.play().catch(() => {}); }, { once: true });
+        label.textContent = b.dataset.label;
+        mc.querySelectorAll('.mc__angle').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      }));
+    }
+    // Gallery lightbox
+    const gal = document.querySelector('[data-gallery]');
+    const lb = document.querySelector('[data-lightbox]');
+    if (gal && lb) {
+      const items = [...gal.querySelectorAll('[data-full]')];
+      const img = lb.querySelector('img');
+      let idx = 0;
+      const show = (i) => { idx = (i + items.length) % items.length; img.src = items[idx].dataset.full; };
+      items.forEach((b, i) => b.addEventListener('click', () => { show(i); lb.showModal(); }));
+      lb.querySelector('[data-lb-close]').addEventListener('click', () => lb.close());
+      lb.querySelector('[data-lb-prev]').addEventListener('click', () => show(idx - 1));
+      lb.querySelector('[data-lb-next]').addEventListener('click', () => show(idx + 1));
+      lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
+      lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+    }
+  });
+</script>
+
+<style>
+  .proj__hero { position: relative; height: 92svh; min-height: 520px; overflow: hidden; }
+  .proj__hero :global(.proj__heroMedia) { position: absolute; inset: 0; height: 100%; animation: heroZoom 2.4s var(--ease) both; }
+  @keyframes heroZoom { from { transform: scale(1.08); opacity: 0; } to { transform: none; opacity: 1; } }
+  .proj__heroShade { position: absolute; inset: 0; background: linear-gradient(180deg, #05050580 0%, #05050500 30%, #05050500 55%, #050505 100%); }
+  .proj__heroCopy { position: absolute; inset: auto 0 0; padding-bottom: clamp(28px, 5vw, 64px); }
+  .proj__heroCopy .display { font-size: clamp(2.6rem, 8vw, 9rem); }
+  .proj__hero :global(.ph-tag) { top: calc(84px + env(safe-area-inset-top)); left: auto; right: var(--pad-x); }
+  .back { display: inline-block; margin-bottom: 28px; }
+
+  .proj__meta dl { margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; padding-block: 32px; border-bottom: 1px solid var(--line); }
+  .proj__meta dd { margin: 8px 0 0; font-size: 0.95rem; }
+  .blk { padding-top: clamp(72px, 10vw, 150px); }
+  .overview__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 120px); }
+
+  .film--lead { padding-top: clamp(40px, 5vw, 80px); padding-inline: var(--pad-x); }
+  .film + .film { margin-top: var(--gap); }
+  .film { margin: 0; }
+  .film figcaption { padding-top: 12px; }
+  .film :global(video) { background: #000; }
+
+  .mc__head { display: flex; justify-content: space-between; gap: 16px; }
+  .mc__stage { aspect-ratio: 16/9; }
+  .mc__stage video { width: 100%; height: 100%; object-fit: cover; }
+  .mc__live { position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; background: #050505b8; padding: 7px 10px; }
+  .mc__live i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-hot); animation: liveBlink 1.6s ease-in-out infinite; }
+  @keyframes liveBlink { 50% { opacity: 0.3; } }
+  .mc__angles { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 12px; }
+  .mc__angle { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 8px; color: var(--muted); }
+  .mc__angle .media { aspect-ratio: 16/9; outline: 1px solid transparent; outline-offset: 3px; transition: outline-color 0.4s; }
+  .mc__angle[aria-selected="true"] { color: var(--fg); }
+  .mc__angle[aria-selected="true"] .media { outline-color: var(--fg); }
+
+  .gal { display: grid; gap: var(--gap); }
+  .gal--lg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gal--lg .gal__item:nth-child(3n + 1) { grid-column: 1 / -1; }
+  .gal--sm { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gal__item { padding: 0; border: 0; background: none; cursor: zoom-in; display: block; }
+  .gal__item :global(.media) { height: 100%; }
+  .gal--lg .gal__item :global(.media) { aspect-ratio: 3/2; }
+  .gal--sm .gal__item :global(.media) { aspect-ratio: 4/5; }
+
+  .prod__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .prod__grid > div { padding: 24px 24px 24px 0; }
+  .prod__grid > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .prod h3 { margin: 0 0 16px; font-weight: 400; }
+  .prod ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.95rem; }
+  .prod__details { margin-top: 32px; }
+  .prod--lead .prod__grid { border-top-color: var(--dim); }
+
+  .bts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+  .info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 120px); }
+  .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .rel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+
+  .nextp { position: relative; display: block; height: clamp(360px, 60vh, 640px); margin-top: var(--section); overflow: hidden; }
+  .nextp :global(.nextp__media) { position: absolute; inset: 0; height: 100%; }
+  .nextp :global(.nextp__media img), .nextp :global(.nextp__media video) { filter: brightness(0.45); transition: transform 1.8s var(--ease), filter 1s; }
+  .nextp:hover :global(.nextp__media img), .nextp:hover :global(.nextp__media video) { transform: scale(1.05); filter: brightness(0.6); }
+  .nextp__copy { position: absolute; inset: auto 0 0; padding-bottom: clamp(28px, 5vw, 64px); display: flex; flex-direction: column; gap: 14px; }
+
+  .lb { border: 0; padding: 0; background: #050505f2; max-width: none; max-height: none; width: 100vw; height: 100dvh; color: var(--fg); }
+  .lb::backdrop { background: #050505e6; }
+  .lb img { width: 100%; height: 100%; object-fit: contain; padding: clamp(48px, 6vw, 96px); }
+  .lb__close { position: absolute; top: 20px; right: var(--pad-x); background: none; border: 0; cursor: pointer; padding: 10px; }
+  .lb__nav { position: absolute; top: 50%; transform: translateY(-50%); background: none; border: 0; font-size: 22px; padding: 20px; cursor: pointer; }
+  .lb__prev { left: 8px; } .lb__next { right: 8px; }
+
+  @media (max-width: 900px) {
+    .proj__meta dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .overview__grid, .info { grid-template-columns: 1fr; }
+    .prod__grid { grid-template-columns: 1fr 1fr; }
+    .prod__grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .gal--sm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rel { grid-template-columns: 1fr 1fr; }
+    .rel > :global(:nth-child(3)) { display: none; }
+  }
+  @media (max-width: 560px) {
+    .proj__meta dl { grid-template-columns: 1fr 1fr; }
+    .gal--lg, .bts, .rel { grid-template-columns: 1fr; }
+    .rel > :global(:nth-child(3)) { display: block; }
+    .prod__grid { grid-template-columns: 1fr; }
+    .prod__grid > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>
