@@ -7,13 +7,10 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import site from '../data/site.json';
-import { themeName, themeCss } from '../lib/theme.js';
 
 interface Props { title?: string; description?: string; footerCta?: boolean; }
 const { title, description = site.description, footerCta = true } = Astro.props;
 const pageKey = '/' + Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').split('/').filter(Boolean).join('/');
-// a different airbrush glow per page, like the quotation pages
-const glowIndex = [...pageKey].reduce((a, c) => a + c.charCodeAt(0), 0) % 6;
 const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — Visual Production House`;
 
 // Cinematic page change: fade + slight zoom + blur, both directions.
@@ -29,7 +26,7 @@ const cine = {
 };
 ---
 <!doctype html>
-<html lang="en" data-theme={themeName}>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -40,7 +37,6 @@ const cine = {
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1080'%3E%3Crect width='1080' height='1080' fill='%23050505'/%3E%3Cpath fill='%23fff' d='M490 285h98l345 510H825L540 373 255 795H146z'/%3E%3C/svg%3E" />
-  <style is:inline set:html={themeCss()}></style>
   {!import.meta.env.PREVIEW && <ClientRouter fallback="swap" />}
   {import.meta.env.PREVIEW && (
     <style is:inline>{`@view-transition { navigation: auto; }
@@ -61,11 +57,10 @@ const cine = {
     <span class="bar"></span>
   </div>
 
-  <div class="glow" data-glow transition:persist="glow" aria-hidden="true"></div>
   <canvas class="ambient" data-ambient transition:persist="ambient" aria-hidden="true"></canvas>
   <Header />
 
-  <main id="main" data-page={pageKey} data-glow-i={glowIndex} transition:name="page" transition:animation={cine}>
+  <main id="main" data-page={pageKey} transition:name="page" transition:animation={cine}>
     <slot />
     <Footer cta={footerCta} />
   </main>

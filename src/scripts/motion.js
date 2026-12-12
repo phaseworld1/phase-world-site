@@ -102,11 +102,3 @@ document.addEventListener('astro:after-swap', () => document.documentElement.cla
 // Private preview build has no client router (its host serves files under a
 // sub-path); fire the same lifecycle event once the page has loaded.
 if (import.meta.env.PREVIEW) addEventListener('load', () => document.dispatchEvent(new Event('astro:page-load')), { once: true });
-
-// Page glow: each page gets its own airbrush colour and corner.
-function glow() {
-  const g = document.querySelector('[data-glow]');
-  const i = document.querySelector('main')?.dataset.glowI ?? '0';
-  if (g) g.dataset.i = i;
-}
-document.addEventListener('astro:page-load', glow);

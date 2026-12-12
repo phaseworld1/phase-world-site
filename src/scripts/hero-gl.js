@@ -10,8 +10,6 @@ uniform float uTheta;   /* loop phase 0..2PI — seamless loop  */
 uniform float uTime;    /* free-running seconds (grain only)  */
 uniform vec2  uMouse;   /* smoothed pointer, -1..1            */
 uniform float uIntro;   /* 0..1 fade from darkness            */
-uniform vec3  uEnvTop, uEnvSide, uEnvLow, uKick; /* theme: reflection colours */
-uniform vec3  uBgTop, uBgLow;                     /* theme: airbrush glows      */
 
 #define PI 3.14159265
 
@@ -108,10 +106,10 @@ vec3 env(vec3 r){
   float strip1 = exp(-pow((r.x - 0.72)*7.0, 2.)) * smoothstep(-0.3, 0.5, r.y);
   float strip2 = exp(-pow((r.x + 0.78)*12.0, 2.)) * smoothstep(0.0, 0.7, r.y) * 0.55;
   float back   = exp(-pow((r.z - 0.85)*3.0, 2.)) * 0.25;
-  vec3 c = uEnvTop * top*2.0 + uEnvSide * (strip1*1.5 + strip2*1.3) + vec3(1.0) * back;
-  c += uKick * exp(-pow((r.x + 0.9)*6.0, 2.)) * smoothstep(0.2, -0.6, r.y) * 0.5;
+  vec3 c = vec3(1.0) * (top*2.0 + strip1*1.5 + strip2*1.3 + back);
+  c += vec3(0.62, 0.03, 0.05) * exp(-pow((r.x + 0.9)*6.0, 2.)) * smoothstep(0.2, -0.6, r.y) * 0.5;
   c += vec3(0.015) * (0.5 + 0.5*r.y);
-  c += uEnvLow * 0.16 * smoothstep(-0.05, -0.7, r.y);      /* lit floor below */
+  c += vec3(0.16) * smoothstep(-0.05, -0.7, r.y);          /* lit floor below */
   c += vec3(0.45) * exp(-r.y*r.y*60.);                       /* horizon line    */
   return c;
 }
@@ -201,14 +199,6 @@ void main(){
   if (g2.x > 0. && (hitT < 0. || g2.x < hitT)) ringGlow += (exp(-g2.y*420.)*0.28 + exp(-g2.y*50.)*0.015) * (0.5 + 0.5*sin(uTheta + 1.));
   col += vec3(1.) * ringGlow * smoothstep(0.35, 1.0, uIntro);
 
-  /* airbrush glows behind the sculpture (theme colours) */
-  vec2 sp = gl_FragCoord.xy / uRes;
-  float asp = uRes.x / uRes.y;
-  vec2 dt = (sp - vec2(0.5, 1.05)) * vec2(asp, 1.0);
-  vec2 dl = (sp - vec2(0.5, -0.15)) * vec2(asp, 1.0);
-  float occ = hitT > 0. ? 0.35 : 1.0;
-  col += (uBgTop * exp(-dot(dt, dt) * 3.2) + uBgLow * exp(-dot(dl, dl) * 3.6)) * occ;
-
   /* exposure, tone map, vignette, grain */
   col *= uIntro;
   col = 1. - exp(-col*1.35);
@@ -250,7 +240,7 @@ export function initHero(root) {
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, 'aPos'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    ['uRes', 'uCenter', 'uSize', 'uTheta', 'uTime', 'uMouse', 'uIntro', 'uEnvTop', 'uEnvSide', 'uEnvLow', 'uKick', 'uBgTop', 'uBgLow'].forEach((n) => (U[n] = gl.getUniformLocation(prog, n)));
+    ['uRes', 'uCenter', 'uSize', 'uTheta', 'uTime', 'uMouse', 'uIntro'].forEach((n) => (U[n] = gl.getUniformLocation(prog, n)));
   } catch (err) {
     console.warn('PHASE.WORLD hero: WebGL unavailable', err);
     prog = null; root.classList.add('no-gl'); canvas.style.display = 'none';
@@ -298,14 +288,8 @@ export function initHero(root) {
     }
     dctx.globalAlpha = 1;
   }
-  // theme colours come from <section data-hero data-colors='{"envTop":"#fff",...}'>
-  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-  const theme = Object.assign({ envTop: '#ffffff', envSide: '#ffffff', envLow: '#ffffff', kick: '#9e0814', bgTop: '#000000', bgLow: '#000000' },
-    JSON.parse(root.dataset.colors || '{}'));
   function draw(theta, t, introVal) {
     if (!prog) return;
-    gl.uniform3fv(U.uEnvTop, hex(theme.envTop)); gl.uniform3fv(U.uEnvSide, hex(theme.envSide)); gl.uniform3fv(U.uEnvLow, hex(theme.envLow));
-    gl.uniform3fv(U.uKick, hex(theme.kick)); gl.uniform3fv(U.uBgTop, hex(theme.bgTop)); gl.uniform3fv(U.uBgLow, hex(theme.bgLow));
     gl.uniform2f(U.uRes, bufW, bufH); gl.uniform2f(U.uCenter, center[0], center[1]); gl.uniform1f(U.uSize, slot);
     gl.uniform1f(U.uTheta, theta); gl.uniform1f(U.uTime, t); gl.uniform2f(U.uMouse, mouse.x, mouse.y); gl.uniform1f(U.uIntro, introVal);
     gl.drawArrays(gl.TRIANGLES, 0, 3);

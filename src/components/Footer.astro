@@ -2,7 +2,6 @@
 import site from '../data/site.json';
 import { href } from '../lib/url.js';
 import { chunk } from '../lib/text.js';
-import Title from './Title.astro';
 interface Props { cta?: boolean }
 const { cta = true } = Astro.props;
 const year = new Date().getFullYear();
@@ -11,7 +10,9 @@ const year = new Date().getFullYear();
   {cta && (
     <a class="ftr__cta wrap" href={href('/contact')}>
       <p class="micro kicker">Start a project</p>
-      <Title tag="span" class="mega ftr__title" lines={chunk(site.home.ctaTitle, 2)} gradLast />
+      <span class="display mega" data-reveal="lines">
+        {chunk(site.home.ctaTitle, 2).map((l) => <span class="ln"><span>{l}</span></span>)}
+      </span>
       <span class="ftr__go micro">Get in touch <span aria-hidden="true">→</span></span>
     </a>
   )}
@@ -43,7 +44,7 @@ const year = new Date().getFullYear();
 <style>
   .ftr { border-top: 1px solid var(--line); margin-top: var(--section); }
   .ftr__cta { display: block; padding-block: clamp(80px, 12vw, 180px) clamp(60px, 8vw, 120px); }
-  .ftr__cta :global(.ftr__title) { display: block; }
+  .ftr__cta .display { display: block; }
   .ftr__go { display: inline-flex; gap: 10px; margin-top: clamp(28px, 4vw, 48px); padding-bottom: 6px; border-bottom: 1px solid var(--fg); transition: gap 0.6s var(--ease); }
   .ftr__cta:hover .ftr__go { gap: 18px; }
   .ftr__grid {
