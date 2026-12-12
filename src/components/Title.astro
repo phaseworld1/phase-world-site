@@ -1,0 +1,17 @@
+---
+// Display title, revealed line by line, ending with the coloured full stop
+// used across the quotations (THE OFFER.). Lines that end in "." keep one dot.
+interface Props { lines: string[]; tag?: string; class?: string; dot?: boolean; gradLast?: boolean; reveal?: boolean }
+const { lines, tag = 'h2', class: cls = '', dot = true, gradLast = false, reveal = true } = Astro.props;
+const Tag = tag as any;
+const last = lines.length - 1;
+const parts = lines.map((l, i) => {
+  const t = l.replace(/\.\s*$/, '');
+  return { t, dot: i === last ? dot : /\.\s*$/.test(l) };
+});
+---
+<Tag class:list={['display', cls]} data-reveal={reveal ? 'lines' : undefined}>
+  {parts.map((p, i) => (
+    <span class="ln"><span class:list={[gradLast && i === last && 'grad-text']}>{p.t}{p.dot && <span class="pd">.</span>}</span></span>
+  ))}
+</Tag>

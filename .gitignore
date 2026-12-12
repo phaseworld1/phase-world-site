@@ -2,3 +2,5 @@ node_modules/
 dist/
 dist-preview/
 .astro/
+dist-recap/
+dist-preview-recap/

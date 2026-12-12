@@ -5,6 +5,8 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Approach from '../components/Approach.astro';
 import Collaborators from '../components/Collaborators.astro';
 import site from '../data/site.json';
+import Title from '../components/Title.astro';
+import { theme } from '../lib/theme.js';
 import { href } from '../lib/url.js';
 
 const projects = (await getCollection('projects', (p) => p.data.status === 'published')).sort((a, b) => a.data.order - b.data.order);
@@ -20,7 +22,7 @@ const layout = [
 ---
 <Base>
   <!-- 01 · Hero: the Coming Soon sculpture -->
-  <section class="hero" data-hero>
+  <section class="hero" data-hero data-colors={JSON.stringify(theme.hero)}>
     <canvas class="hero__gl" data-gl aria-hidden="true"></canvas>
     <canvas class="hero__dust" data-dust aria-hidden="true"></canvas>
     <div class="hero__in">
@@ -30,7 +32,7 @@ const layout = [
       <div class="hero__copy">
         <h1 class="display hero__title">
           <span class="sr-only">{site.home.heroTitle.join(' ')}</span>
-          {site.home.heroTitle.map((l) => <span class="ln" aria-hidden="true"><span>{l}</span></span>)}
+          {site.home.heroTitle.map((l, i, a) => <span class="ln" aria-hidden="true"><span>{i === a.length - 1 ? l.replace(/\.$/, '') : l}{i === a.length - 1 && <span class="pd">.</span>}</span></span>)}
         </h1>
         <p class="hero__sub muted">{site.home.heroSub}</p>
       </div>
@@ -44,9 +46,7 @@ const layout = [
 
   <!-- 02 · Statement -->
   <section class="section wrap statement">
-    <p class="display xl" data-reveal="lines">
-      {site.home.statement.map((l) => <span class="ln"><span>{l}</span></span>)}
-    </p>
+    <Title tag="p" class="xl" lines={site.home.statement} />
   </section>
 
   <!-- 03 · Intro -->
@@ -65,7 +65,7 @@ const layout = [
     <div class="shead">
       <div>
         <p class="micro kicker" data-reveal>Selected work</p>
-        <h2 class="display xl" data-reveal="lines"><span class="ln"><span>Recent</span></span><span class="ln"><span>productions</span></span></h2>
+        <Title class="xl" lines={['Recent', 'productions']} />
       </div>
       <a class="btn" href={href('/work')} data-reveal>All projects <span class="arrow">→</span></a>
     </div>
@@ -98,7 +98,7 @@ const layout = [
     <div class="shead">
       <div>
         <p class="micro kicker" data-reveal>Artists & clients</p>
-        <h2 class="display l" data-reveal="lines"><span class="ln"><span>Who we work with</span></span></h2>
+        <Title class="l" lines={['Who we work with']} />
       </div>
       <a class="btn" href={href('/artists-partners')} data-reveal>Artists & Partners <span class="arrow">→</span></a>
     </div>
@@ -110,7 +110,7 @@ const layout = [
   <!-- 07 · Approach -->
   <section class="section wrap">
     <p class="micro kicker" data-reveal>How we work</p>
-    <h2 class="display l appr-title" data-reveal="lines"><span class="ln"><span>Concept to delivery,</span></span><span class="ln"><span>one team.</span></span></h2>
+    <Title class="l appr-title" lines={['Concept to delivery,', 'one team.']} />
     <Approach />
   </section>
 </Base>
@@ -184,7 +184,7 @@ const layout = [
   .caps__row:hover { padding-left: 16px; }
   .caps__row:hover .caps__arrow { transform: translateX(6px); color: var(--accent-hot); }
   .caps__list:hover .caps__row:not(:hover) { color: var(--dim); }
-  .appr-title { margin-bottom: clamp(40px, 6vw, 80px); }
+  :global(.appr-title) { margin-bottom: clamp(40px, 6vw, 80px); }
 
   @media (max-width: 900px) {
     .intro__grid { grid-template-columns: 1fr; }

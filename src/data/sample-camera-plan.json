@@ -1,0 +1,154 @@
+{
+  "title": "Main stage — camera plan",
+  "zones": [
+    {
+      "label": "Stage",
+      "x": 360,
+      "y": 40,
+      "w": 280,
+      "h": 70
+    },
+    {
+      "label": "DJ booth",
+      "x": 430,
+      "y": 135,
+      "w": 140,
+      "h": 34,
+      "solid": true
+    },
+    {
+      "label": "VIP",
+      "x": 90,
+      "y": 150,
+      "w": 90,
+      "h": 240
+    },
+    {
+      "label": "VIP",
+      "x": 820,
+      "y": 150,
+      "w": 90,
+      "h": 240
+    },
+    {
+      "label": "Dancefloor",
+      "x": 220,
+      "y": 210,
+      "w": 560,
+      "h": 200,
+      "dashed": true
+    },
+    {
+      "label": "FOH",
+      "x": 450,
+      "y": 440,
+      "w": 100,
+      "h": 44
+    },
+    {
+      "label": "Entrance",
+      "x": 430,
+      "y": 592,
+      "w": 140,
+      "h": 30,
+      "dashed": true
+    }
+  ],
+  "cameras": [
+    {
+      "id": "C1",
+      "x": 500,
+      "y": 180,
+      "angle": 0,
+      "fov": 60,
+      "range": 55,
+      "type": "fixed",
+      "position": "DJ booth — on the mixer table",
+      "camera": "Sony FX3 / A7S III",
+      "lens": "10mm",
+      "shot": "DJ close from the deck"
+    },
+    {
+      "id": "C2",
+      "x": 478,
+      "y": 440,
+      "angle": 0,
+      "fov": 12,
+      "range": 300,
+      "type": "fixed",
+      "position": "FOH centre — close",
+      "camera": "Sony FX3 / A7S III",
+      "lens": "70–200mm",
+      "shot": "Tight on the artist"
+    },
+    {
+      "id": "C3",
+      "x": 522,
+      "y": 440,
+      "angle": 0,
+      "fov": 58,
+      "range": 300,
+      "type": "fixed",
+      "position": "FOH centre — wide",
+      "camera": "Sony FX3 / A7S III",
+      "lens": "16–35mm",
+      "shot": "Full stage + crowd"
+    },
+    {
+      "id": "C4",
+      "x": 500,
+      "y": 122,
+      "angle": 180,
+      "fov": 74,
+      "range": 200,
+      "type": "operator",
+      "position": "DJ booth — behind the DJ",
+      "camera": "Sony FX3 / A7S III",
+      "lens": "16–35mm",
+      "shot": "DJ's back, crowd in front"
+    },
+    {
+      "id": "C5",
+      "x": 135,
+      "y": 410,
+      "angle": 40,
+      "fov": 56,
+      "range": 140,
+      "type": "roaming",
+      "position": "VIP sides — left / right",
+      "camera": "Sony FX3 / A7S III",
+      "lens": "24–70mm",
+      "shot": "Crowd energy, moves between sides"
+    },
+    {
+      "id": "C5",
+      "x": 865,
+      "y": 410,
+      "angle": -40,
+      "fov": 56,
+      "range": 140,
+      "type": "roaming",
+      "hideRow": true
+    },
+    {
+      "id": "D1",
+      "x": 410,
+      "y": 540,
+      "type": "drone",
+      "position": "Behind FOH",
+      "camera": "Drone",
+      "lens": "Fly-through",
+      "shot": "Live — venue — activity"
+    },
+    {
+      "id": "F1",
+      "x": 590,
+      "y": 540,
+      "type": "fpv",
+      "position": "Behind FOH",
+      "camera": "FPV drone",
+      "lens": "Fly-through",
+      "shot": "Live — venue — activity"
+    }
+  ]
+}

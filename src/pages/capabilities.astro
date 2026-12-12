@@ -4,6 +4,9 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Media from '../components/Media.astro';
 import Approach from '../components/Approach.astro';
+import Title from '../components/Title.astro';
+import CameraPlan from '../components/CameraPlan.astro';
+import samplePlan from '../data/sample-camera-plan.json';
 const caps = (await getCollection('capabilities')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Capabilities" description="Multicam & live streaming, aftermovies & films, photography, artist visuals, creative direction and crew management.">
@@ -23,20 +26,21 @@ const caps = (await getCollection('capabilities')).sort((a, b) => a.data.order -
         <section class="cap" id={c.id} data-cap>
           <header class="cap__head">
             <span class="micro muted" data-reveal>{String(i + 1).padStart(2, '0')} / {String(caps.length).padStart(2, '0')}</span>
-            <h2 class="display xl" data-reveal="lines"><span class="ln"><span>{c.data.title}</span></span></h2>
+            <Title class="xl" lines={[c.data.title]} />
             <p class="lead cap__intro" data-reveal style="--d:.1s">{c.data.intro}</p>
           </header>
           <Media item={c.data.media} ratio="16/9" placeholder={true} />
+          {c.id === 'multicam-live-streaming' && <div class="cap__plan"><CameraPlan plan={samplePlan} placeholder table={false} /></div>}
           <div class="cap__cols">
-            <div data-reveal>
+            <div class="box" data-reveal>
               <h3 class="micro kicker">What we do</h3>
               <ul>{c.data.whatWeDo.map((x) => <li>{x}</li>)}</ul>
             </div>
-            <div data-reveal style="--d:.08s">
+            <div class="box" data-reveal style="--d:.08s">
               <h3 class="micro kicker">What we deliver</h3>
               <ul>{c.data.whatWeDeliver.map((x) => <li>{x}</li>)}</ul>
             </div>
-            <div data-reveal style="--d:.16s">
+            <div class="box box--hot" data-reveal style="--d:.16s">
               <h3 class="micro kicker">Our approach</h3>
               <p class="body">{c.data.approach}</p>
             </div>
@@ -48,7 +52,7 @@ const caps = (await getCollection('capabilities')).sort((a, b) => a.data.order -
 
   <section class="section wrap">
     <p class="micro kicker" data-reveal>Every production</p>
-    <h2 class="display l" data-reveal="lines" style="margin-bottom:clamp(40px,6vw,80px)"><span class="ln"><span>Concept → Planning →</span></span><span class="ln"><span>Production → Delivery</span></span></h2>
+    <div style="margin-bottom:clamp(40px,6vw,80px)"><Title class="l" lines={['Concept → Planning →', 'Production → Delivery']} /></div>
     <Approach />
   </section>
 </Base>
@@ -77,10 +81,11 @@ const caps = (await getCollection('capabilities')).sort((a, b) => a.data.order -
   .cap { padding-block: clamp(48px, 7vw, 110px); border-top: 1px solid var(--line); scroll-margin-top: 80px; }
   .cap:first-child { border-top: 0; padding-top: 0; }
   .cap__head { display: grid; gap: 22px; margin-bottom: clamp(32px, 4vw, 56px); }
-  .cap__head .xl { font-size: clamp(2.2rem, 5.4vw, 5.6rem); }
+  .cap__head :global(.xl) { font-size: clamp(2.2rem, 5.4vw, 5.6rem); }
   .cap__intro { color: var(--muted); max-width: 32ch; }
   .cap__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); margin-top: clamp(32px, 4vw, 56px); }
   .cap__cols .kicker { margin-bottom: 18px; }
+  .cap__plan { margin-top: var(--gap); }
   .cap__cols ul { list-style: none; margin: 0; padding: 0; }
   .cap__cols li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.98rem; }
   @media (max-width: 960px) {

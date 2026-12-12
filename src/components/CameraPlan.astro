@@ -1,0 +1,93 @@
+---
+// Camera plan drawn from data, in the style of the quotations:
+// venue zones on a grid, each camera with its angle of view, and a table.
+import { theme } from '../lib/theme.js';
+interface Props { plan: any; placeholder?: boolean; table?: boolean }
+const { plan, placeholder = false, table = true } = Astro.props;
+const C = theme.plan;
+const LABEL = { fixed: 'Fixed', operator: 'Operator', roaming: 'Roaming L / R', drone: 'Drone', fpv: 'FPV' };
+const rad = (d) => (d * Math.PI) / 180;
+const cone = (c) => {
+  const a0 = rad(c.angle - c.fov / 2), a1 = rad(c.angle + c.fov / 2);
+  const p = (a) => [c.x + Math.sin(a) * c.range, c.y - Math.cos(a) * c.range].map((n) => n.toFixed(1)).join(' ');
+  return `M ${c.x} ${c.y} L ${p(a0)} A ${c.range} ${c.range} 0 0 1 ${p(a1)} Z`;
+};
+const types = [...new Set(plan.cameras.map((c) => c.type))];
+const gid = `cp${Math.random().toString(36).slice(2, 7)}`;
+---
+<figure class="cplan">
+  <div class="cplan__frame box">
+    <div class="box__tag"><span>{plan.title}</span><span>{placeholder ? 'Placeholder — not to scale' : 'Not to scale'}</span></div>
+    <svg viewBox="0 0 1000 640" role="img" aria-label={`${plan.title}: ${plan.cameras.length} camera positions`}>
+      <defs>
+        <pattern id={`${gid}g`} width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".06" /></pattern>
+        {types.map((t) => (
+          <radialGradient id={`${gid}${t}`} cx="0" cy="0" r="1" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color={C[t]} stop-opacity=".55" /><stop offset="1" stop-color={C[t]} stop-opacity=".06" />
+          </radialGradient>
+        ))}
+      </defs>
+      <rect width="1000" height="640" fill={`url(#${gid}g)`} />
+      {plan.zones.map((z) => (
+        <g>
+          <rect x={z.x} y={z.y} width={z.w} height={z.h} fill={z.solid ? '#ffffff' : '#ffffff'} fill-opacity={z.solid ? '.9' : '.025'}
+            stroke="#ffffff" stroke-opacity=".55" stroke-dasharray={z.dashed ? '6 6' : undefined} />
+          <text x={z.x + 10} y={z.y + 18} class:list={['zl', z.solid && 'zl--dark']}>{z.label.toUpperCase()}</text>
+        </g>
+      ))}
+      {plan.cameras.filter((c) => c.type !== 'drone' && c.type !== 'fpv').map((c) => (
+        <path d={cone(c)} fill={C[c.type]} fill-opacity=".13" stroke={C[c.type]} stroke-opacity=".8" stroke-dasharray={c.type === 'roaming' ? '4 4' : undefined} />
+      ))}
+      {plan.cameras.map((c) => (
+        (c.type === 'drone' || c.type === 'fpv') ? (
+          <g transform={`translate(${c.x} ${c.y})`} class="uav">
+            <path d="M-14 -14L14 14M14 -14L-14 14" stroke={C[c.type]} stroke-width="2" />
+            {[[-14, -14], [14, -14], [-14, 14], [14, 14]].map(([x, y]) => <circle cx={x} cy={y} r="6" fill="#050505" stroke={C[c.type]} stroke-width="1.5" />)}
+            <text x="24" y="5" class="cid" fill={C[c.type]}>{c.id}</text>
+          </g>
+        ) : (
+          <g>
+            <circle cx={c.x} cy={c.y} r="13" fill="#050505" stroke={C[c.type]} stroke-width="2" />
+            <text x={c.x} y={c.y + 4} text-anchor="middle" class="cid" fill={C[c.type]}>{c.id}</text>
+          </g>
+        )
+      ))}
+    </svg>
+    <ul class="cplan__legend">
+      {types.map((t) => <li><i style={`--c:${C[t]}`} class={`lg lg--${t}`}></i>{LABEL[t]}</li>)}
+    </ul>
+  </div>
+  {table && (
+    <div class="cplan__table">
+      <table>
+        <thead><tr><th>Cam</th><th>Position</th><th>Camera</th><th>Lens</th><th>Shot</th><th>Mode</th></tr></thead>
+        <tbody>
+          {plan.cameras.filter((c) => !c.hideRow).map((c) => (
+            <tr>
+              <td style={`color:${C[c.type]}`}><b>{c.id}</b></td><td>{c.position}</td><td class="muted">{c.camera}</td>
+              <td>{c.lens}</td><td class="muted">{c.shot}</td><td><span class="mode" style={`--c:${C[c.type]}`}>{c.type}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</figure>
+<style>
+  .cplan { margin: 0; display: grid; gap: 22px; }
+  .cplan svg { width: 100%; height: auto; display: block; }
+  .zl { font: 500 11px/1 var(--font); letter-spacing: .22em; fill: #ffffffaa; }
+  .zl--dark { fill: #050505; }
+  .cid { font: 700 13px/1 var(--font); letter-spacing: .02em; }
+  .cplan__legend { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .cplan__legend li { display: inline-flex; align-items: center; gap: 8px; }
+  .lg { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--c); }
+  .lg--operator { background: var(--c); }
+  .lg--roaming { border-style: dashed; }
+  .lg--drone, .lg--fpv { border-radius: 2px; transform: rotate(45deg); }
+  .cplan__table { overflow-x: auto; }
+  .cplan table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 680px; }
+  .cplan th { text-align: left; font-weight: 400; font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+  .cplan td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .mode { font-size: 9px; letter-spacing: .18em; text-transform: uppercase; padding: 4px 7px; border: 1px solid var(--c); color: var(--c); white-space: nowrap; }
+</style>

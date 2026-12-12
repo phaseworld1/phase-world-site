@@ -44,6 +44,16 @@ const projects = defineCollection({
     films: z.array(mediaItem.extend({ title: z.string().default('') })).default([]),
     angles: z.array(mediaItem.extend({ label: z.string() })).default([]),
     bts: z.array(mediaItem).default([]),
+    cameraPlan: z.object({
+      title: z.string().default('Camera plan'),
+      zones: z.array(z.object({ label: z.string(), x: z.number(), y: z.number(), w: z.number(), h: z.number(), dashed: z.boolean().optional(), solid: z.boolean().optional() })).default([]),
+      cameras: z.array(z.object({ id: z.string(), x: z.number(), y: z.number(), angle: z.number().default(0), fov: z.number().default(50), range: z.number().default(120),
+        type: z.enum(['fixed', 'operator', 'roaming', 'drone', 'fpv']), position: z.string().default(''), camera: z.string().default(''), lens: z.string().default(''), shot: z.string().default(''), hideRow: z.boolean().optional() })).default([]),
+    }).optional(),
+    schedule: z.object({
+      days: z.array(z.object({ n: z.string(), label: z.string().default('') })),
+      tracks: z.array(z.object({ name: z.string(), cells: z.array(z.number()) })),
+    }).optional(),
     clientInfo: z.string().default(''),
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
   }),
