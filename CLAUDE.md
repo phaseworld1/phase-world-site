@@ -26,3 +26,11 @@
 - Never invent client, artist or partner names. Empty lists render labelled placeholder slots.
 - Contact form posts to `site.json → contact.formEndpoint` (FormSubmit, needs one-time activation from the inbox).
 - Test desktop and 390px: no horizontal overflow; respect prefers-reduced-motion.
+
+## Backlog — waiting for Kiro's confirmation
+- **Client Portal** (proposed 2026-12-11, on hold until Kiro confirms): private per-client page
+  (unguessable revocable link, optional code) showing project status, quotation (line items,
+  auto number PW-YYYY-NNN, PDF, Accept button) and delivery links (Drive, WeTransfer, Frame.io,
+  Vimeo). Owner side in the same Supabase-backed "Studio" dashboard as recruitment.
+  Open questions: currency (EGP/USD/both), VAT 14%?, quote language (EN/AR), link-only or link + code.
+- **Private staging** of `dev` on Netlify (team-login only) to try /admin before launch — offered, not confirmed.
