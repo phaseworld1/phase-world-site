@@ -2,7 +2,7 @@
 // Camera plan: venue drawing + camera table, from a project's `cameraPlan` data.
 // Plan coordinates live on a 1000 x 640 board. Hovering a row highlights that camera.
 interface Pin { x: number; y: number; dir?: number; fov?: number; range?: number }
-interface Cam { id: string; position: string; camera: string; lens: string; shot: string; mode: string; pins: Pin[] }
+interface Cam { id: string; position: string; camera: string; lens: string; shot: string; mode: string; color?: string; pins: Pin[] }
 interface Props { plan: any }
 const { plan } = Astro.props;
 const cams: Cam[] = plan.cameras ?? [];
@@ -15,6 +15,8 @@ const cone = (p: Pin) => {
   const b = [p.x + r * Math.cos(rad(dir + half)), p.y + r * Math.sin(rad(dir + half))];
   return `M${p.x} ${p.y} L${a[0].toFixed(1)} ${a[1].toFixed(1)} A${r} ${r} 0 0 1 ${b[0].toFixed(1)} ${b[1].toFixed(1)} Z`;
 };
+const PALETTE = ['#ff4d6d', '#ff9f43', '#ffd23f', '#b8f34a', '#ff5fd2', '#4dd6ff', '#5b8cff', '#3ee08f', '#ff7a59', '#a78bfa', '#e879f9'];
+const col = (c: Cam, i: number) => c.color || PALETTE[i % PALETTE.length];
 const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[c.mode] = (m[c.mode] ?? 0) + 1), m), {}));
 ---
 <section class="wrap blk cplan" data-cplan>
@@ -38,11 +40,12 @@ const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[
           <text x={a.x + 10} y={a.y + 18}>{a.label.toUpperCase()}</text>
         </g>
       ))}
+      {(plan.lines ?? []).map((l: any) => <path class="cp-line" d={l.d} />)}
       {plan.roaming && <path class="cp-route" d={plan.roaming} />}
       {(plan.marks ?? []).map((m: any) => <text class="cp-mark" x={m.x} y={m.y} text-anchor="middle">{m.label.toUpperCase()}</text>)}
 
-      {cams.map((c) => (
-        <g class="cp-cam" data-cam={c.id} data-mode={c.mode}>
+      {cams.map((c, ci) => (
+        <g class="cp-cam" data-cam={c.id} data-mode={c.mode} style={`--c:${col(c, ci)}`}>
           {c.mode !== 'drone' && c.mode !== 'fpv' && c.pins.map((p) => <path class="cp-cone" d={cone(p)} />)}
           {c.pins.map((p) => (
             c.mode === 'drone' || c.mode === 'fpv' ? (
@@ -66,7 +69,7 @@ const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[
     <ul class="cplan__legend micro muted">
       <li><i class="lg lg--fixed"></i>Fixed</li>
       <li><i class="lg lg--op"></i>Operator</li>
-      <li><i class="lg lg--roam"></i>Roaming L / R</li>
+      <li><i class="lg lg--roam"></i>Roaming</li>
       <li><i class="lg lg--uav"></i>Drone / FPV</li>
       {plan.switchAt && <li><i class="live-dot"></i>Switch at FOH</li>}
     </ul>
@@ -78,11 +81,11 @@ const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[
       <span role="columnheader">Lens</span><span role="columnheader">Shot</span><span role="columnheader">Mode</span>
     </div>
     {cams.map((c, i) => (
-      <div class="cp-row" role="row" data-cam-row={c.id} data-reveal style={`--d:${i * 0.04}s`} tabindex="0">
+      <div class="cp-row" role="row" data-cam-row={c.id} data-reveal style={`--d:${i * 0.04}s;--c:${col(c, i)}`} tabindex="0">
         <span class="cp-id" role="cell">{c.id}</span>
         <span role="cell">{c.position}</span>
         <span role="cell" class="muted" data-k="Camera">{c.camera}</span>
-        <span role="cell" data-k="Lens">{c.lens}</span>
+        <span role="cell" data-k="Lens">{c.lens || '—'}</span>
         <span role="cell" class="muted" data-k="Shot">{c.shot}</span>
         <span role="cell"><em class="cp-mode micro">{MODE[c.mode as keyof typeof MODE]}</em></span>
       </div>
@@ -114,27 +117,30 @@ const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[
   .cp-area--solid text { fill: #050505; }
   .cp-mark { fill: rgba(255, 255, 255, 0.34); font-size: 11px; letter-spacing: 0.22em; }
   .cp-route { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.2; stroke-dasharray: 4 6; }
-  .cp-cone { fill: rgba(255, 255, 255, 0.06); stroke: rgba(255, 255, 255, 0.22); stroke-width: 1; transition: fill 0.4s, stroke 0.4s; }
-  .cp-pin circle { fill: #050505; stroke: #fff; stroke-width: 1.4; transition: fill 0.4s; }
-  .cp-pin text { fill: #fff; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; transition: fill 0.4s; }
-  [data-mode='operator'] .cp-pin circle { fill: #fff; }
+  .cp-line { fill: none; stroke: rgba(255, 255, 255, 0.4); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+  .cp-cone { fill: var(--c); fill-opacity: 0.09; stroke: var(--c); stroke-opacity: 0.5; stroke-width: 1; transition: fill-opacity 0.4s, stroke-opacity 0.4s; }
+  .cp-pin circle { fill: #050505; stroke: var(--c); stroke-width: 1.8; transition: fill 0.4s; }
+  .cp-pin text { fill: var(--c); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; transition: fill 0.4s; }
+  [data-mode='operator'] .cp-pin circle { fill: var(--c); }
   [data-mode='operator'] .cp-pin text { fill: #050505; }
   [data-mode='roaming'] .cp-pin circle { stroke-dasharray: 3 3; }
-  .cp-uav circle, .cp-uav path, .cp-uav rect { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 1.3; }
+  .cp-uav circle, .cp-uav path, .cp-uav rect { fill: none; stroke: var(--c); stroke-width: 1.4; }
   .cp-uav rect { fill: #050505; }
-  .cp-uav text { fill: rgba(255, 255, 255, 0.85); font-size: 11px; font-weight: 600; }
+  .cp-uav text { fill: var(--c); font-size: 11px; font-weight: 700; }
   [data-mode='fpv'] .cp-uav circle { stroke-dasharray: 2 2.5; }
   .cp-switch { fill: var(--accent-hot); }
   .cp-cam { transition: opacity 0.4s; }
   [data-cplan].is-focus .cp-cam { opacity: 0.22; }
   [data-cplan].is-focus .cp-cam.is-on { opacity: 1; }
-  .cp-cam.is-on .cp-cone { fill: rgba(255, 255, 255, 0.16); stroke: rgba(255, 255, 255, 0.6); }
+  .cp-cam.is-on .cp-cone { fill-opacity: 0.22; stroke-opacity: 0.9; }
 
   .cplan__table { margin-top: clamp(24px, 3vw, 40px); }
-  .cp-row { display: grid; grid-template-columns: 56px 1.5fr 1fr 0.8fr 1.5fr 92px; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); transition: background 0.3s; outline: none; }
+  .cp-row { display: grid; grid-template-columns: 64px 1.5fr 1fr 0.8fr 1.5fr 92px; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); transition: background 0.3s; outline: none; }
   .cp-row--head { padding-top: 0; text-transform: uppercase; }
   .cp-row:not(.cp-row--head):hover, .cp-row:not(.cp-row--head):focus-visible, .cp-row.is-on { background: rgba(255, 255, 255, 0.035); }
-  .cp-id { font-weight: 600; letter-spacing: 0.04em; }
+  .cp-id { font-weight: 700; letter-spacing: 0.04em; color: var(--c, var(--fg)); display: inline-flex; align-items: center; gap: 8px; }
+  .cp-id::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--fg)); }
+  .cp-row.is-on { box-shadow: inset 2px 0 0 var(--c); }
   .cp-mode { font-style: normal; display: inline-block; border: 1px solid var(--line); padding: 5px 8px; text-transform: uppercase; }
   @media (max-width: 760px) {
     .cplan__board svg { padding: 4px 6px 0; width: 720px; max-width: none; }
@@ -142,7 +148,7 @@ const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[
     .cplan__bar span:last-child::after { content: ' · swipe →'; }
     .cplan__bar, .cplan__legend { padding-inline: 12px; }
     .cp-row--head { display: none; }
-    .cp-row { grid-template-columns: 44px 1fr auto; gap: 4px 12px; }
+    .cp-row { grid-template-columns: 52px 1fr auto; gap: 4px 12px; }
     .cp-row > :nth-child(1) { grid-row: span 3; align-self: start; }
     .cp-row > :nth-child(2) { grid-column: 2; }
     .cp-row > :nth-child(6) { grid-column: 3; grid-row: 1; }
@@ -154,6 +160,8 @@ const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[
 <script>
   document.addEventListener('astro:page-load', () => {
     document.querySelectorAll<HTMLElement>('[data-cplan]').forEach((root) => {
+      const sc = root.querySelector<HTMLElement>('.cplan__scroll');
+      if (sc && sc.scrollWidth > sc.clientWidth) sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2; // start on the stage
       const set = (id: string | null) => {
         root.classList.toggle('is-focus', !!id);
         root.querySelectorAll<HTMLElement>('.cp-cam').forEach((g) => g.classList.toggle('is-on', g.dataset.cam === id));

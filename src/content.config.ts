@@ -55,9 +55,11 @@ const projects = defineCollection({
       marks: z.array(z.object({ label: z.string(), x: z.number(), y: z.number() })).default([]),
       switchAt: z.object({ x: z.number(), y: z.number() }).optional(),
       roaming: z.string().optional(), // SVG path for the roaming route
+      lines: z.array(z.object({ label: z.string().default(''), d: z.string() })).default([]), // barriers etc.
       cameras: z.array(z.object({
         id: z.string(), position: z.string(), camera: z.string().default(''), lens: z.string().default(''), shot: z.string().default(''),
         mode: z.enum(['fixed', 'operator', 'roaming', 'drone', 'fpv']),
+        color: z.string().optional(), // pin / cone colour; falls back to the plan palette
         pins: z.array(z.object({ x: z.number(), y: z.number(), dir: z.number().default(-90), fov: z.number().default(50), range: z.number().default(200) })),
       })).default([]),
     }).optional(),
