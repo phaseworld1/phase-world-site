@@ -14,8 +14,9 @@ const caps = (await getCollection('capabilities')).sort((a, b) => a.data.order -
 const artists = await getCollection('artists');
 const clients = await getCollection('clients');
 const layout = [
-  { size: 'f-a', ratio: '4/3' }, { size: 'f-b', ratio: '4/5' },
-  { size: 'f-c', ratio: '4/5' }, { size: 'f-d', ratio: '4/3' },
+  // two vertical cards first, the horizontal slot is #3
+  { size: 'f-a', ratio: '4/5' }, { size: 'f-b', ratio: '4/5' },
+  { size: 'f-c', ratio: '16/10' }, { size: 'f-d', ratio: '4/5' },
 ];
 ---
 <Base>
@@ -169,10 +170,10 @@ const layout = [
   .shead .kicker { margin-bottom: 18px; }
 
   .featured { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px) var(--gap); }
-  .featured :global(.f-a) { grid-column: 1 / span 7; }
-  .featured :global(.f-b) { grid-column: 9 / span 4; margin-top: clamp(60px, 12vw, 200px); }
-  .featured :global(.f-c) { grid-column: 2 / span 4; }
-  .featured :global(.f-d) { grid-column: 7 / span 6; margin-top: clamp(40px, 8vw, 140px); }
+  .featured :global(.f-a) { grid-column: 2 / span 4; }
+  .featured :global(.f-b) { grid-column: 8 / span 4; margin-top: clamp(60px, 12vw, 200px); }
+  .featured :global(.f-c) { grid-column: 1 / span 8; }
+  .featured :global(.f-d) { grid-column: 10 / span 3; margin-top: clamp(40px, 8vw, 140px); }
 
   .caps { position: relative; }
   .caps__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -189,8 +190,8 @@ const layout = [
   @media (max-width: 900px) {
     .intro__grid { grid-template-columns: 1fr; }
     .featured { grid-template-columns: 1fr 1fr; }
-    .featured :global(.f-a), .featured :global(.f-d) { grid-column: 1 / -1; margin-top: 0; }
-    .featured :global(.f-b), .featured :global(.f-c) { grid-column: auto; margin-top: 0; }
+    .featured :global(.f-c) { grid-column: 1 / -1; margin-top: 0; }
+    .featured :global(.f-a), .featured :global(.f-b), .featured :global(.f-d) { grid-column: auto; margin-top: 0; }
     .caps__row { grid-template-columns: 32px minmax(0, 1fr) 20px; }
     .caps__short { display: none; }
   }
