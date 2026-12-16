@@ -10,6 +10,7 @@ const mediaItem = z.object({
   poster: z.string().optional(),
   ratio: z.string().optional(), // e.g. "16/9", "4/5"
   caption: z.string().optional(),
+  focus: z.string().optional(), // object-position, e.g. "50% 30%"
 });
 
 // One JSON file per project in src/content/projects/
@@ -43,6 +44,7 @@ const projects = defineCollection({
     gallery: z.array(mediaItem).default([]),
     films: z.array(mediaItem.extend({ title: z.string().default('') })).default([]),
     angles: z.array(mediaItem.extend({ label: z.string() })).default([]),
+    anglesNoun: z.string().default('angles'), // e.g. "parts" for a set cut into chapters
     bts: z.array(mediaItem).default([]),
     clientInfo: z.string().default(''),
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),

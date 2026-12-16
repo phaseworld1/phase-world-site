@@ -29,6 +29,10 @@ const sections = ORDER[d.type].filter((s) => ({
   bts: d.bts.length > 0, info: !!(d.clientInfo || d.links.length),
 }[s]));
 const galleryLarge = d.type === 'photography';
+// multicam: "angles" = synced cameras (muted loops); anything else (e.g. "parts") = chapters with sound
+const isParts = d.anglesNoun !== 'angles';
+const mcRatio = d.angles[0]?.ratio ?? '16/9';
+const portrait = (() => { const [w, h] = mcRatio.split('/').map(Number); return h > w; })();
 const meta = [
   ['Artist', d.artist], ['Client', d.client], ['Location', d.location], ['Date', d.date || d.year],
   ['Category', cats[d.category.id]], ['Production', d.production.type],
@@ -77,23 +81,31 @@ const meta = [
         )}
 
         {s === 'angles' && (
-          <section class="wrap blk mc" data-multicam>
+          <section class:list={['wrap blk mc', isParts && 'mc--parts', portrait && 'mc--portrait']} data-multicam data-mode={isParts ? 'parts' : 'angles'}>
             <div class="mc__head">
-              <p class="micro kicker" data-reveal>Multicam — {d.angles.length} angles</p>
-              <p class="micro muted" data-reveal>Select an angle</p>
+              <p class="micro kicker" data-reveal>Multicam — {d.angles.length} {d.anglesNoun}</p>
+              <p class="micro muted" data-reveal>{isParts ? 'Plays in order · select a part' : 'Select an angle'}</p>
             </div>
-            <div class="mc__stage media" data-reveal="media">
-              {d.placeholder && <span class="ph-tag">Placeholder</span>}
-              <video data-mc-main src={d.angles[0].src} poster={d.angles[0].poster} muted loop playsinline autoplay preload="metadata"></video>
-              <span class="mc__live micro"><i></i><span data-mc-label>{d.angles[0].label}</span></span>
-            </div>
-            <div class="mc__angles" role="tablist">
-              {d.angles.map((a, i) => (
-                <button type="button" class="mc__angle" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-src={a.src} data-poster={a.poster} data-label={a.label}>
-                  <span class="media"><video data-src={a.src} poster={a.poster} muted loop playsinline preload="none" data-autoplay></video></span>
-                  <span class="micro">{a.label}</span>
-                </button>
-              ))}
+            <div class="mc__body">
+              <div class="mc__stage media" data-reveal="media" style={`aspect-ratio:${mcRatio}`}>
+                {d.placeholder && <span class="ph-tag">Placeholder</span>}
+                {isParts
+                  ? <video data-mc-main src={d.angles[0].src} poster={d.angles[0].poster} controls playsinline preload="metadata"></video>
+                  : <video data-mc-main src={d.angles[0].src} poster={d.angles[0].poster} muted loop playsinline autoplay preload="metadata"></video>}
+                <span class="mc__live micro"><i></i><span data-mc-label>{d.angles[0].label}</span></span>
+              </div>
+              <div class="mc__angles" role="tablist">
+                {d.angles.map((a, i) => (
+                  <button type="button" class="mc__angle" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-src={a.src} data-poster={a.poster} data-label={a.label}>
+                    <span class="media" style={`aspect-ratio:${a.ratio ?? mcRatio}`}>
+                      {isParts && a.poster
+                        ? <img src={a.poster} alt="" loading="lazy" decoding="async" />
+                        : <video data-src={a.src} poster={a.poster} muted loop playsinline preload="none" data-autoplay></video>}
+                    </span>
+                    <span class="micro">{a.label}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </section>
         )}
@@ -177,13 +189,24 @@ const meta = [
     if (mc) {
       const main = mc.querySelector('[data-mc-main]');
       const label = mc.querySelector('[data-mc-label]');
-      mc.querySelectorAll('.mc__angle').forEach((b) => b.addEventListener('click', () => {
+      const btns = [...mc.querySelectorAll('.mc__angle')];
+      const parts = mc.dataset.mode === 'parts';
+      const select = (b, play) => {
         const t = main.currentTime;
         main.poster = b.dataset.poster || ''; main.src = b.dataset.src;
-        main.addEventListener('loadedmetadata', () => { try { main.currentTime = t % (main.duration || 1); } catch (e) {} main.play().catch(() => {}); }, { once: true });
+        main.addEventListener('loadedmetadata', () => {
+          if (!parts) { try { main.currentTime = t % (main.duration || 1); } catch (e) {} }
+          if (play || !parts) main.play().catch(() => {});
+        }, { once: true });
         label.textContent = b.dataset.label;
-        mc.querySelectorAll('.mc__angle').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-      }));
+        btns.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      };
+      btns.forEach((b) => b.addEventListener('click', () => select(b, true)));
+      // chapters play one after another
+      if (parts) main.addEventListener('ended', () => {
+        const i = btns.findIndex((x) => x.getAttribute('aria-selected') === 'true');
+        if (i < btns.length - 1) select(btns[i + 1], true);
+      });
     }
     // Gallery lightbox
     const gal = document.querySelector('[data-gallery]');
@@ -226,6 +249,10 @@ const meta = [
 
   .mc__head { display: flex; justify-content: space-between; gap: 16px; }
   .mc__stage { aspect-ratio: 16/9; }
+  .mc__stage video { background: #000; }
+  .mc--portrait .mc__body { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: start; }
+  .mc--portrait .mc__angles { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); margin-top: 0; }
+  .mc--parts .mc__stage video { object-fit: contain; }
   .mc__stage video { width: 100%; height: 100%; object-fit: cover; }
   .mc__live { position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; background: #050505b8; padding: 7px 10px; }
   .mc__live i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-hot); animation: liveBlink 1.6s ease-in-out infinite; }
@@ -272,6 +299,9 @@ const meta = [
   .lb__prev { left: 8px; } .lb__next { right: 8px; }
 
   @media (max-width: 900px) {
+    .mc--portrait .mc__body { grid-template-columns: 1fr; }
+    .mc--portrait .mc__stage { max-width: 520px; margin-inline: auto; width: 100%; }
+    .mc--portrait .mc__angles { margin-top: 12px; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
     .proj__meta dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .overview__grid, .info { grid-template-columns: 1fr; }
     .prod__grid { grid-template-columns: 1fr 1fr; }

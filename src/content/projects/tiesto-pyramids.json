@@ -1,0 +1,167 @@
+{
+  "title": "Tiësto — Pyramids",
+  "placeholder": false,
+  "status": "published",
+  "featured": true,
+  "order": 0,
+  "type": "multicam",
+  "category": "nightlife-festivals",
+  "client": "PLUS",
+  "artist": "Tiësto",
+  "location": "Pyramids of Giza, Egypt",
+  "year": "2025",
+  "date": "19 Dec 2025",
+  "summary": "Multicam and photography for Tiësto at the Pyramids of Giza.",
+  "overview": "",
+  "cover": {
+    "src": "/media/projects/tiesto-pyramids/cover.webp",
+    "alt": "Tiësto at the Pyramids of Giza",
+    "focus": "50% 42%"
+  },
+  "hero": {
+    "src": "/media/projects/tiesto-pyramids/cover.webp",
+    "alt": "Tiësto at the Pyramids of Giza",
+    "focus": "50% 45%"
+  },
+  "production": {
+    "type": "Multicam + Photography",
+    "scope": [],
+    "equipment": [],
+    "details": [],
+    "crew": []
+  },
+  "gallery": [
+    {
+      "src": "/media/projects/tiesto-pyramids/photo-01.webp",
+      "alt": "Tiësto at the Pyramids of Giza — photo 1"
+    },
+    {
+      "src": "/media/projects/tiesto-pyramids/photo-02.webp",
+      "alt": "Tiësto at the Pyramids of Giza — photo 2"
+    },
+    {
+      "src": "/media/projects/tiesto-pyramids/photo-03.webp",
+      "alt": "Tiësto at the Pyramids of Giza — photo 3"
+    },
+    {
+      "src": "/media/projects/tiesto-pyramids/photo-04.webp",
+      "alt": "Tiësto at the Pyramids of Giza — photo 4"
+    },
+    {
+      "src": "/media/projects/tiesto-pyramids/photo-05.webp",
+      "alt": "Tiësto at the Pyramids of Giza — photo 5"
+    },
+    {
+      "src": "/media/projects/tiesto-pyramids/photo-06.webp",
+      "alt": "Tiësto at the Pyramids of Giza — photo 6"
+    },
+    {
+      "src": "/media/projects/tiesto-pyramids/photo-07.webp",
+      "alt": "Tiësto at the Pyramids of Giza — photo 7"
+    },
+    {
+      "src": "/media/projects/tiesto-pyramids/photo-08.webp",
+      "alt": "Tiësto at the Pyramids of Giza — photo 8"
+    },
+    {
+      "src": "/media/projects/tiesto-pyramids/photo-09.webp",
+      "alt": "Tiësto at the Pyramids of Giza — photo 9"
+    },
+    {
+      "src": "/media/projects/tiesto-pyramids/photo-10.webp",
+      "alt": "Tiësto at the Pyramids of Giza — photo 10"
+    },
+    {
+      "src": "/media/projects/tiesto-pyramids/photo-11.webp",
+      "alt": "Tiësto at the Pyramids of Giza — photo 11"
+    },
+    {
+      "src": "/media/projects/tiesto-pyramids/photo-12.webp",
+      "alt": "Tiësto at the Pyramids of Giza — photo 12"
+    }
+  ],
+  "films": [],
+  "anglesNoun": "parts",
+  "angles": [
+    {
+      "label": "01 — Intro",
+      "src": "/media/projects/tiesto-pyramids/multicam/part-01.mp4",
+      "poster": "/media/projects/tiesto-pyramids/multicam/part-01.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 1"
+    },
+    {
+      "label": "02",
+      "src": "/media/projects/tiesto-pyramids/multicam/part-02.mp4",
+      "poster": "/media/projects/tiesto-pyramids/multicam/part-02.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 2"
+    },
+    {
+      "label": "03",
+      "src": "/media/projects/tiesto-pyramids/multicam/part-03.mp4",
+      "poster": "/media/projects/tiesto-pyramids/multicam/part-03.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 3"
+    },
+    {
+      "label": "04",
+      "src": "/media/projects/tiesto-pyramids/multicam/part-04.mp4",
+      "poster": "/media/projects/tiesto-pyramids/multicam/part-04.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 4"
+    },
+    {
+      "label": "05",
+      "src": "/media/projects/tiesto-pyramids/multicam/part-05.mp4",
+      "poster": "/media/projects/tiesto-pyramids/multicam/part-05.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 5"
+    },
+    {
+      "label": "06",
+      "src": "/media/projects/tiesto-pyramids/multicam/part-06.mp4",
+      "poster": "/media/projects/tiesto-pyramids/multicam/part-06.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 6"
+    },
+    {
+      "label": "07",
+      "src": "/media/projects/tiesto-pyramids/multicam/part-07.mp4",
+      "poster": "/media/projects/tiesto-pyramids/multicam/part-07.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 7"
+    },
+    {
+      "label": "08",
+      "src": "/media/projects/tiesto-pyramids/multicam/part-08.mp4",
+      "poster": "/media/projects/tiesto-pyramids/multicam/part-08.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 8"
+    },
+    {
+      "label": "09",
+      "src": "/media/projects/tiesto-pyramids/multicam/part-09.mp4",
+      "poster": "/media/projects/tiesto-pyramids/multicam/part-09.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 9"
+    },
+    {
+      "label": "10",
+      "src": "/media/projects/tiesto-pyramids/multicam/part-10.mp4",
+      "poster": "/media/projects/tiesto-pyramids/multicam/part-10.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 10"
+    },
+    {
+      "label": "11 — Outro",
+      "src": "/media/projects/tiesto-pyramids/multicam/part-11.mp4",
+      "poster": "/media/projects/tiesto-pyramids/multicam/part-11.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 11"
+    }
+  ],
+  "bts": [],
+  "clientInfo": "",
+  "links": []
+}
