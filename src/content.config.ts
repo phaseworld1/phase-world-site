@@ -46,6 +46,14 @@ const projects = defineCollection({
     angles: z.array(mediaItem.extend({ label: z.string() })).default([]),
     anglesNoun: z.string().default('angles'), // e.g. "parts" for a set cut into chapters
     bts: z.array(mediaItem).default([]),
+    // a full video published elsewhere (artist's YouTube), embedded on click
+    fullSet: z.object({
+      youtube: z.string(), // video id
+      title: z.string().default('Full set'),
+      label: z.string().default('Official release'),
+      start: z.number().default(0),
+      poster: z.string().optional(),
+    }).optional(),
     cameraPlan: z.object({
       placeholder: z.boolean().default(false),
       title: z.string().default('Main stage'),

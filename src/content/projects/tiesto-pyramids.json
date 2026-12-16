@@ -163,7 +163,12 @@
   ],
   "bts": [],
   "clientInfo": "",
-  "links": [],
+  "links": [
+    {
+      "label": "Full set on YouTube",
+      "url": "https://youtu.be/r6fO-Ki9LzE"
+    }
+  ],
   "cameraPlan": {
     "placeholder": false,
     "title": "Main stage",
@@ -423,5 +428,11 @@
         ]
       }
     ]
+  },
+  "fullSet": {
+    "youtube": "r6fO-Ki9LzE",
+    "title": "Tiësto — Pyramids of Giza, full set",
+    "label": "Full set — official release",
+    "start": 0
   }
 }

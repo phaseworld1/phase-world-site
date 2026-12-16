@@ -20,13 +20,13 @@ const hero = d.hero?.src ? d.hero : d.cover;
 // The project type decides which deliverables lead the page.
 // brief (overview + scope) and release always render; empty ones show a labelled slot to fill in.
 const ORDER = {
-  photography: ['brief', 'gallery', 'bts', 'release', 'info'],
-  multicam: ['brief', 'angles', 'film', 'gallery', 'plan', 'bts', 'release', 'info'],
-  aftermovie: ['film', 'brief', 'gallery', 'plan', 'bts', 'release', 'info'],
-  commercial: ['brief', 'film', 'gallery', 'plan', 'bts', 'release', 'info'],
+  photography: ['brief', 'gallery', 'fullset', 'bts', 'release', 'info'],
+  multicam: ['brief', 'angles', 'fullset', 'film', 'gallery', 'plan', 'bts', 'release', 'info'],
+  aftermovie: ['film', 'fullset', 'brief', 'gallery', 'plan', 'bts', 'release', 'info'],
+  commercial: ['brief', 'film', 'fullset', 'gallery', 'plan', 'bts', 'release', 'info'],
 };
 const sections = ORDER[d.type].filter((s) => ({
-  brief: true, release: true, gallery: d.gallery.length > 0, film: d.films.length > 0, angles: d.angles.length > 0,
+  brief: true, release: true, fullset: !!d.fullSet, gallery: d.gallery.length > 0, film: d.films.length > 0, angles: d.angles.length > 0,
   plan: !!d.cameraPlan?.cameras?.length, bts: d.bts.length > 0, info: !!d.clientInfo,
 }[s]));
 const galleryLarge = d.type === 'photography';
@@ -141,6 +141,24 @@ const meta = [
           </section>
         )}
 
+        {s === 'fullset' && d.fullSet && (
+          <section class="wrap blk fullset">
+            <div class="gal__head">
+              <p class="micro kicker" data-reveal>{d.fullSet.label}</p>
+              <a class="micro ulink" href={`https://youtu.be/${d.fullSet.youtube}${d.fullSet.start ? `?t=${d.fullSet.start}` : ''}`} target="_blank" rel="noopener" data-reveal>Watch on YouTube ↗</a>
+            </div>
+            <div class="yt" data-yt={d.fullSet.youtube} data-start={d.fullSet.start} data-reveal="media">
+              {d.fullSet.poster
+                ? <img src={d.fullSet.poster} alt="" loading="lazy" decoding="async" />
+                : <img src={`https://i.ytimg.com/vi/${d.fullSet.youtube}/maxresdefault.jpg`} data-fallback={d.cover.src} alt="" loading="lazy" decoding="async" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback}" />}
+              <button type="button" class="yt__play" aria-label={`Play ${d.fullSet.title}`}>
+                <span class="yt__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+                <span class="yt__title"><span class="micro muted">Play — YouTube</span><span class="display">{d.fullSet.title}</span></span>
+              </button>
+            </div>
+          </section>
+        )}
+
         {s === 'plan' && <CameraPlan plan={d.cameraPlan} />}
 
         {s === 'bts' && (
@@ -217,6 +235,19 @@ const meta = [
         if (i < btns.length - 1) select(btns[i + 1], true);
       });
     }
+    // Full set: load the YouTube player only when asked
+    document.querySelectorAll('[data-yt]').forEach((box) => {
+      box.querySelector('.yt__play')?.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        const start = Number(box.dataset.start) || 0;
+        f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1${start ? `&start=${start}` : ''}`;
+        f.title = 'YouTube video player';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        box.replaceChildren(f); box.classList.add('is-on');
+      });
+    });
     // Gallery: one-row carousel (swipe / trackpad / drag / arrows) + lightbox with swipe
     const gal = document.querySelector('[data-gallery]');
     const lb = document.querySelector('[data-lightbox]');
@@ -324,6 +355,16 @@ const meta = [
   .gal { display: grid; gap: var(--gap); }
   .gal--lg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gal--lg .gal__item:nth-child(3n + 1) { grid-column: 1 / -1; }
+  .yt { position: relative; aspect-ratio: 16/9; background: #000; overflow: hidden; }
+  .yt img, .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .yt img { opacity: 0.62; transform: scale(1.02); transition: opacity 0.6s, transform 1.2s var(--ease); }
+  .yt:hover img { opacity: 0.8; transform: scale(1.05); }
+  .yt__play { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 20px; padding: clamp(18px, 3vw, 40px); background: linear-gradient(180deg, #05050500 40%, #050505cc 100%); border: 0; color: var(--fg); cursor: pointer; text-align: left; }
+  .yt__btn { flex: none; width: clamp(56px, 6vw, 84px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.7); display: grid; place-items: center; transition: background 0.4s, border-color 0.4s; }
+  .yt__btn svg { width: 38%; fill: currentColor; margin-left: 6%; }
+  .yt__play:hover .yt__btn, .yt__play:focus-visible .yt__btn { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .yt__title { display: grid; gap: 8px; }
+  .yt__title .display { font-size: clamp(1.25rem, 2.6vw, 2.4rem); line-height: 1; }
   .gal__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
   .gal__head .kicker { margin: 0; }
   .gal__ctrl { display: flex; align-items: center; gap: 10px; }
