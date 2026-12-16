@@ -1,0 +1,194 @@
+{
+  "placeholder": true,
+  "title": "Main stage",
+  "intro": "5 cameras, a drone and an FPV. Fixed angles on the deck and at FOH, operators behind the DJ and on the VIP sides, and drone + FPV for live, venue and activity.",
+  "areas": [
+    {
+      "label": "Stage",
+      "x": 337,
+      "y": 46,
+      "w": 337,
+      "h": 78,
+      "style": "box"
+    },
+    {
+      "label": "DJ booth",
+      "x": 406,
+      "y": 153,
+      "w": 200,
+      "h": 48,
+      "style": "solid"
+    },
+    {
+      "label": "VIP",
+      "x": 99,
+      "y": 136,
+      "w": 95,
+      "h": 227,
+      "style": "box"
+    },
+    {
+      "label": "VIP",
+      "x": 815,
+      "y": 136,
+      "w": 95,
+      "h": 227,
+      "style": "box"
+    },
+    {
+      "label": "FOH",
+      "x": 450,
+      "y": 405,
+      "w": 110,
+      "h": 42,
+      "style": "box"
+    },
+    {
+      "label": "Entrance",
+      "x": 415,
+      "y": 598,
+      "w": 180,
+      "h": 22,
+      "style": "box"
+    }
+  ],
+  "marks": [
+    {
+      "label": "Dancefloor",
+      "x": 250,
+      "y": 476
+    },
+    {
+      "label": "DJ",
+      "x": 503,
+      "y": 140
+    }
+  ],
+  "switchAt": {
+    "x": 552,
+    "y": 412
+  },
+  "roaming": "M158 400 Q 505 530 848 400",
+  "cameras": [
+    {
+      "id": "C1",
+      "position": "DJ booth — on the mixer table",
+      "camera": "Sony FX3 / A7S III",
+      "lens": "10mm",
+      "shot": "DJ close from the deck",
+      "mode": "fixed",
+      "pins": [
+        {
+          "x": 570,
+          "y": 178,
+          "dir": -150,
+          "fov": 80,
+          "range": 95
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "position": "FOH centre — close",
+      "camera": "Sony FX3 / A7S III",
+      "lens": "70–200mm",
+      "shot": "Tight on the artist",
+      "mode": "fixed",
+      "pins": [
+        {
+          "x": 474,
+          "y": 393,
+          "dir": -84,
+          "fov": 12,
+          "range": 260
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "position": "FOH centre — wide",
+      "camera": "Sony FX3 / A7S III",
+      "lens": "16–35mm",
+      "shot": "Full stage + crowd",
+      "mode": "fixed",
+      "pins": [
+        {
+          "x": 535,
+          "y": 393,
+          "dir": -95,
+          "fov": 52,
+          "range": 250
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "position": "DJ booth — behind the DJ",
+      "camera": "Sony FX3 / A7S III",
+      "lens": "16–35mm",
+      "shot": "DJ's back, crowd in front",
+      "mode": "operator",
+      "pins": [
+        {
+          "x": 503,
+          "y": 90,
+          "dir": 90,
+          "fov": 70,
+          "range": 260
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "position": "VIP sides — left / right",
+      "camera": "Sony FX3 / A7S III",
+      "lens": "24–70mm",
+      "shot": "Crowd energy, moves between sides",
+      "mode": "roaming",
+      "pins": [
+        {
+          "x": 158,
+          "y": 384,
+          "dir": -40,
+          "fov": 60,
+          "range": 120
+        },
+        {
+          "x": 848,
+          "y": 384,
+          "dir": -140,
+          "fov": 60,
+          "range": 120
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "position": "Behind FOH",
+      "camera": "DJI Mavic 4 Pro",
+      "lens": "Fly-through",
+      "shot": "Live — venue — activity",
+      "mode": "drone",
+      "pins": [
+        {
+          "x": 438,
+          "y": 535
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "position": "Behind FOH",
+      "camera": "FPV drone",
+      "lens": "Fly-through",
+      "shot": "Live — venue — activity",
+      "mode": "fpv",
+      "pins": [
+        {
+          "x": 573,
+          "y": 535
+        }
+      ]
+    }
+  ]
+}

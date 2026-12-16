@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import CameraPlan from '../../components/CameraPlan.astro';
 import { href } from '../../lib/url.js';
 
 export async function getStaticPaths() {
@@ -17,16 +18,16 @@ const relatedList = related.length ? related : all.filter((p) => p.id !== projec
 const hero = d.hero?.src ? d.hero : d.cover;
 
 // The project type decides which deliverables lead the page.
+// brief (overview + scope) and release always render; empty ones show a labelled slot to fill in.
 const ORDER = {
-  photography: ['overview', 'gallery', 'production', 'bts', 'info'],
-  multicam: ['overview', 'angles', 'film', 'production', 'gallery', 'bts', 'info'],
-  aftermovie: ['film', 'overview', 'gallery', 'production', 'bts', 'info'],
-  commercial: ['overview', 'film', 'gallery', 'production', 'bts', 'info'],
+  photography: ['brief', 'gallery', 'bts', 'release', 'info'],
+  multicam: ['brief', 'angles', 'film', 'gallery', 'plan', 'bts', 'release', 'info'],
+  aftermovie: ['film', 'brief', 'gallery', 'plan', 'bts', 'release', 'info'],
+  commercial: ['brief', 'film', 'gallery', 'plan', 'bts', 'release', 'info'],
 };
 const sections = ORDER[d.type].filter((s) => ({
-  overview: !!d.overview, gallery: d.gallery.length > 0, film: d.films.length > 0, angles: d.angles.length > 0,
-  production: !!(d.production.scope.length || d.production.equipment.length || d.production.crew.length),
-  bts: d.bts.length > 0, info: !!(d.clientInfo || d.links.length),
+  brief: true, release: true, gallery: d.gallery.length > 0, film: d.films.length > 0, angles: d.angles.length > 0,
+  plan: !!d.cameraPlan?.cameras?.length, bts: d.bts.length > 0, info: !!d.clientInfo,
 }[s]));
 const galleryLarge = d.type === 'photography';
 // multicam: "angles" = synced cameras (muted loops); anything else (e.g. "parts") = chapters with sound
@@ -58,12 +59,20 @@ const meta = [
 
     {sections.map((s) => (
       <>
-        {s === 'overview' && (
-          <section class="wrap blk overview">
-            <p class="micro kicker" data-reveal>Overview</p>
-            <div class="overview__grid">
-              <p class="lead" data-reveal>{d.summary}</p>
-              <div data-reveal style="--d:.1s">{d.overview.split('\n\n').map((para) => <p class="body">{para}</p>)}</div>
+        {s === 'brief' && (
+          <section class="wrap blk brief">
+            <div class="brief__col">
+              <p class="micro kicker" data-reveal>Overview</p>
+              {d.overview
+                ? <div data-reveal>{d.summary && <p class="lead">{d.summary}</p>}{d.overview.split('\n\n').map((para) => <p class="body">{para}</p>)}</div>
+                : <div class="slot" data-reveal><span class="micro">Overview — to be written</span><span class="body muted">The story of the project in 2–4 sentences: the event, the brief, what we set out to capture.</span></div>}
+            </div>
+            <div class="brief__col" data-reveal style="--d:.08s">
+              <p class="micro kicker">Scope of work</p>
+              {d.production.scope.length
+                ? <ul class="scope">{d.production.scope.map((x) => <li>{x}</li>)}</ul>
+                : <div class="slot"><span class="micro">Scope of work — to be added</span><span class="body muted">What we delivered, one line each (e.g. multicam recording, live switching, photography, reels).</span></div>}
+              {d.production.details.length > 0 && <div class="prod__details">{d.production.details.map((x) => <p class="body muted">{x}</p>)}</div>}
             </div>
           </section>
         )}
@@ -112,7 +121,7 @@ const meta = [
 
         {s === 'gallery' && (
           <section class="wrap blk">
-            <p class="micro kicker" data-reveal>{galleryLarge ? 'Photography' : 'Stills'}</p>
+            <p class="micro kicker" data-reveal>{galleryLarge ? 'Photography' : 'Photos'}</p>
             <div class:list={['gal', galleryLarge ? 'gal--lg' : 'gal--sm']} data-gallery>
               {d.gallery.map((g, i) => (
                 <button type="button" class="gal__item" data-full={g.src} aria-label={`Open image ${i + 1}`}>
@@ -123,18 +132,7 @@ const meta = [
           </section>
         )}
 
-        {s === 'production' && (
-          <section class:list={['wrap blk prod', d.type === 'commercial' && 'prod--lead']}>
-            <p class="micro kicker" data-reveal>Production</p>
-            <div class="prod__grid">
-              {d.production.scope.length > 0 && <div data-reveal><h3 class="micro muted">Scope of work</h3><ul>{d.production.scope.map((x) => <li>{x}</li>)}</ul></div>}
-              {d.production.type && <div data-reveal style="--d:.05s"><h3 class="micro muted">Production type</h3><ul><li>{d.production.type}</li></ul></div>}
-              {d.production.equipment.length > 0 && <div data-reveal style="--d:.1s"><h3 class="micro muted">Equipment</h3><ul>{d.production.equipment.map((x) => <li>{x}</li>)}</ul></div>}
-              {d.production.crew.length > 0 && <div data-reveal style="--d:.15s"><h3 class="micro muted">Crew</h3><ul>{d.production.crew.map((c) => <li><span class="muted">{c.role}</span> {c.name}</li>)}</ul></div>}
-            </div>
-            {d.production.details.length > 0 && <div class="prod__details" data-reveal>{d.production.details.map((x) => <p class="body">{x}</p>)}</div>}
-          </section>
-        )}
+        {s === 'plan' && <CameraPlan plan={d.cameraPlan} />}
 
         {s === 'bts' && (
           <section class="wrap blk">
@@ -143,18 +141,19 @@ const meta = [
           </section>
         )}
 
+        {s === 'release' && (
+          <section class="wrap blk release">
+            <p class="micro kicker" data-reveal>Official release</p>
+            {d.links.length
+              ? <ul class="links" data-reveal>{d.links.map((l) => <li><a class="ulink" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></li>)}</ul>
+              : <div class="slot" data-reveal><span class="micro">Official release — links to be added</span><span class="body muted">Where the work was published: the artist's or client's post, the aftermovie on YouTube / Vimeo, press.</span></div>}
+          </section>
+        )}
+
         {s === 'info' && (
-          <section class="wrap blk info">
-            <div data-reveal>
-              <p class="micro kicker">About the client / artist</p>
-              <p class="body">{d.clientInfo}</p>
-            </div>
-            {d.links.length > 0 && (
-              <div data-reveal style="--d:.1s">
-                <p class="micro kicker">Official release</p>
-                <ul class="links">{d.links.map((l) => <li><a class="ulink" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></li>)}</ul>
-              </div>
-            )}
+          <section class="wrap blk">
+            <p class="micro kicker" data-reveal>About the client / artist</p>
+            <p class="body info__body" data-reveal>{d.clientInfo}</p>
           </section>
         )}
       </>
@@ -239,7 +238,14 @@ const meta = [
   .proj__meta dl { margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; padding-block: 32px; border-bottom: 1px solid var(--line); }
   .proj__meta dd { margin: 8px 0 0; font-size: 0.95rem; }
   .blk { padding-top: clamp(72px, 10vw, 150px); }
-  .overview__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 120px); }
+  .brief { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 120px); }
+  .brief .kicker, .release .kicker { margin-bottom: 18px; }
+  .scope { list-style: none; margin: 0; padding: 0; }
+  .scope li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .slot { display: grid; gap: 10px; padding: 22px 24px; border: 1px dashed var(--dim); }
+  .slot .micro { text-transform: uppercase; color: var(--fg); }
+  .release .slot { max-width: 640px; }
+  .info__body { max-width: 62ch; }
 
   .film--lead { padding-top: clamp(40px, 5vw, 80px); padding-inline: var(--pad-x); }
   .film + .film { margin-top: var(--gap); }
@@ -299,6 +305,7 @@ const meta = [
   .lb__prev { left: 8px; } .lb__next { right: 8px; }
 
   @media (max-width: 900px) {
+    .brief { grid-template-columns: 1fr; }
     .mc--portrait .mc__body { grid-template-columns: 1fr; }
     .mc--portrait .mc__stage { max-width: 520px; margin-inline: auto; width: 100%; }
     .mc--portrait .mc__angles { margin-top: 12px; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }

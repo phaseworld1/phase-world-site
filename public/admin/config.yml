@@ -83,9 +83,9 @@ collections:
         fields:
           - { label: Production type, name: type, widget: string, required: false }
           - { label: Scope of work, name: scope, widget: list, required: false }
-          - { label: Equipment used, name: equipment, widget: list, required: false }
+          - { label: Equipment used (not shown — goes in the camera plan), name: equipment, widget: list, required: false }
           - { label: Production details, name: details, widget: list, required: false }
-          - label: Crew
+          - label: Crew (not shown on the site)
             name: crew
             widget: list
             required: false
@@ -109,6 +109,55 @@ collections:
           - { label: Video, name: src, widget: file }
           - { label: Poster, name: poster, widget: image, required: false }
           - { label: Alt text, name: alt, widget: string, required: false }
+      - label: Camera plan (multicam projects)
+        name: cameraPlan
+        widget: object
+        required: false
+        collapsed: true
+        hint: "Start from src/data/camera-plan-template.json and edit it to match what was shot. Plan board is 1000 x 640."
+        fields:
+          - { label: Placeholder plan, name: placeholder, widget: boolean, default: true, required: false }
+          - { label: Stage / area name, name: title, widget: string, default: Main stage }
+          - { label: Intro line, name: intro, widget: text, required: false }
+          - label: Cameras
+            name: cameras
+            widget: list
+            summary: "{{fields.id}} — {{fields.position}}"
+            fields:
+              - { label: ID (C1, D1…), name: id, widget: string }
+              - { label: Position, name: position, widget: string }
+              - { label: Camera, name: camera, widget: string, required: false }
+              - { label: Lens, name: lens, widget: string, required: false }
+              - { label: Shot, name: shot, widget: string, required: false }
+              - { label: Mode, name: mode, widget: select, options: [fixed, operator, roaming, drone, fpv] }
+              - label: Spots on the plan
+                name: pins
+                widget: list
+                fields:
+                  - { label: X (0–1000), name: x, widget: number, value_type: int }
+                  - { label: Y (0–640), name: y, widget: number, value_type: int }
+                  - { label: Direction (degrees, -90 = up), name: dir, widget: number, value_type: int, default: -90, required: false }
+                  - { label: Field of view (degrees), name: fov, widget: number, value_type: int, default: 50, required: false }
+                  - { label: Range, name: range, widget: number, value_type: int, default: 200, required: false }
+          - label: Venue areas
+            name: areas
+            widget: list
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: X, name: x, widget: number, value_type: int }
+              - { label: Y, name: y, widget: number, value_type: int }
+              - { label: Width, name: w, widget: number, value_type: int }
+              - { label: Height, name: h, widget: number, value_type: int }
+              - { label: Style, name: style, widget: select, options: [box, solid], default: box }
+          - label: Text marks
+            name: marks
+            widget: list
+            required: false
+            fields: [{ label: Label, name: label, widget: string }, { label: X, name: x, widget: number, value_type: int }, { label: Y, name: y, widget: number, value_type: int }]
+          - { label: Switch point (red dot), name: switchAt, widget: object, required: false, fields: [{ label: X, name: x, widget: number, value_type: int }, { label: Y, name: y, widget: number, value_type: int }] }
+          - { label: Roaming route (SVG path), name: roaming, widget: string, required: false }
       - { label: Behind the scenes, name: bts, widget: list, required: false, fields: *media }
       - { label: About the client / artist, name: clientInfo, widget: text, required: false }
       - label: Official release links

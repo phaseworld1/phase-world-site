@@ -46,6 +46,21 @@ const projects = defineCollection({
     angles: z.array(mediaItem.extend({ label: z.string() })).default([]),
     anglesNoun: z.string().default('angles'), // e.g. "parts" for a set cut into chapters
     bts: z.array(mediaItem).default([]),
+    cameraPlan: z.object({
+      placeholder: z.boolean().default(false),
+      title: z.string().default('Main stage'),
+      intro: z.string().default(''),
+      // venue shapes on a 1000 x 640 plan
+      areas: z.array(z.object({ label: z.string(), x: z.number(), y: z.number(), w: z.number(), h: z.number(), style: z.string().default('box') })).default([]),
+      marks: z.array(z.object({ label: z.string(), x: z.number(), y: z.number() })).default([]),
+      switchAt: z.object({ x: z.number(), y: z.number() }).optional(),
+      roaming: z.string().optional(), // SVG path for the roaming route
+      cameras: z.array(z.object({
+        id: z.string(), position: z.string(), camera: z.string().default(''), lens: z.string().default(''), shot: z.string().default(''),
+        mode: z.enum(['fixed', 'operator', 'roaming', 'drone', 'fpv']),
+        pins: z.array(z.object({ x: z.number(), y: z.number(), dir: z.number().default(-90), fov: z.number().default(50), range: z.number().default(200) })),
+      })).default([]),
+    }).optional(),
     clientInfo: z.string().default(''),
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
   }),

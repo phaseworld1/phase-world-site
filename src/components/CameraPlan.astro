@@ -1,0 +1,174 @@
+---
+// Camera plan: venue drawing + camera table, from a project's `cameraPlan` data.
+// Plan coordinates live on a 1000 x 640 board. Hovering a row highlights that camera.
+interface Pin { x: number; y: number; dir?: number; fov?: number; range?: number }
+interface Cam { id: string; position: string; camera: string; lens: string; shot: string; mode: string; pins: Pin[] }
+interface Props { plan: any }
+const { plan } = Astro.props;
+const cams: Cam[] = plan.cameras ?? [];
+const MODE = { fixed: 'Fixed', operator: 'Operator', roaming: 'Roaming', drone: 'Drone', fpv: 'FPV' } as const;
+
+const rad = (d: number) => (d * Math.PI) / 180;
+const cone = (p: Pin) => {
+  const dir = p.dir ?? -90, half = (p.fov ?? 50) / 2, r = p.range ?? 200;
+  const a = [p.x + r * Math.cos(rad(dir - half)), p.y + r * Math.sin(rad(dir - half))];
+  const b = [p.x + r * Math.cos(rad(dir + half)), p.y + r * Math.sin(rad(dir + half))];
+  return `M${p.x} ${p.y} L${a[0].toFixed(1)} ${a[1].toFixed(1)} A${r} ${r} 0 0 1 ${b[0].toFixed(1)} ${b[1].toFixed(1)} Z`;
+};
+const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[c.mode] = (m[c.mode] ?? 0) + 1), m), {}));
+---
+<section class="wrap blk cplan" data-cplan>
+  <div class="cplan__head">
+    <p class="micro kicker" data-reveal>Camera plan</p>
+    <p class="micro muted" data-reveal>{cams.length} positions — {counts.map(([m, n]) => `${n} ${MODE[m as keyof typeof MODE].toLowerCase()}`).join(' · ')}</p>
+  </div>
+  {plan.intro && <p class="lead cplan__intro" data-reveal>{plan.intro}</p>}
+
+  <div class="cplan__board" data-reveal="media">
+    {plan.placeholder && <span class="cplan__tag micro">Placeholder<span class="cplan__tagx"> — template from the quotation</span></span>}
+    <div class="cplan__bar micro muted"><span>{plan.title} — camera plan</span><span>Not to scale</span></div>
+    <div class="cplan__scroll"><svg viewBox="0 0 1000 640" role="img" aria-label={`${plan.title} camera plan`}>
+      <defs>
+        <pattern id="cpgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.045)" stroke-width="1" /></pattern>
+      </defs>
+      <rect width="1000" height="640" fill="url(#cpgrid)" />
+      {(plan.areas ?? []).map((a: any) => (
+        <g class:list={['cp-area', a.style === 'solid' && 'cp-area--solid']}>
+          <rect x={a.x} y={a.y} width={a.w} height={a.h} />
+          <text x={a.x + 10} y={a.y + 18}>{a.label.toUpperCase()}</text>
+        </g>
+      ))}
+      {plan.roaming && <path class="cp-route" d={plan.roaming} />}
+      {(plan.marks ?? []).map((m: any) => <text class="cp-mark" x={m.x} y={m.y} text-anchor="middle">{m.label.toUpperCase()}</text>)}
+
+      {cams.map((c) => (
+        <g class="cp-cam" data-cam={c.id} data-mode={c.mode}>
+          {c.mode !== 'drone' && c.mode !== 'fpv' && c.pins.map((p) => <path class="cp-cone" d={cone(p)} />)}
+          {c.pins.map((p) => (
+            c.mode === 'drone' || c.mode === 'fpv' ? (
+              <g class="cp-uav" transform={`translate(${p.x} ${p.y})`}>
+                {[[-15, -15], [15, -15], [-15, 15], [15, 15]].map(([dx, dy]) => <circle cx={dx} cy={dy} r={c.mode === 'fpv' ? 7 : 9} />)}
+                <path d="M-15 -15L15 15M15 -15L-15 15" />
+                <rect x="-6" y="-6" width="12" height="12" rx="2" />
+                <text y="42" text-anchor="middle">{c.id}</text>
+              </g>
+            ) : (
+              <g class="cp-pin" transform={`translate(${p.x} ${p.y})`}>
+                <circle r="15" />
+                <text y="4.5" text-anchor="middle">{c.id}</text>
+              </g>
+            )
+          ))}
+        </g>
+      ))}
+      {plan.switchAt && <circle class="cp-switch" cx={plan.switchAt.x} cy={plan.switchAt.y} r="5" />}
+    </svg></div>
+    <ul class="cplan__legend micro muted">
+      <li><i class="lg lg--fixed"></i>Fixed</li>
+      <li><i class="lg lg--op"></i>Operator</li>
+      <li><i class="lg lg--roam"></i>Roaming L / R</li>
+      <li><i class="lg lg--uav"></i>Drone / FPV</li>
+      {plan.switchAt && <li><i class="live-dot"></i>Switch at FOH</li>}
+    </ul>
+  </div>
+
+  <div class="cplan__table" role="table" aria-label="Camera list">
+    <div class="cp-row cp-row--head micro muted" role="row">
+      <span role="columnheader">Cam</span><span role="columnheader">Position</span><span role="columnheader">Camera</span>
+      <span role="columnheader">Lens</span><span role="columnheader">Shot</span><span role="columnheader">Mode</span>
+    </div>
+    {cams.map((c, i) => (
+      <div class="cp-row" role="row" data-cam-row={c.id} data-reveal style={`--d:${i * 0.04}s`} tabindex="0">
+        <span class="cp-id" role="cell">{c.id}</span>
+        <span role="cell">{c.position}</span>
+        <span role="cell" class="muted" data-k="Camera">{c.camera}</span>
+        <span role="cell" data-k="Lens">{c.lens}</span>
+        <span role="cell" class="muted" data-k="Shot">{c.shot}</span>
+        <span role="cell"><em class="cp-mode micro">{MODE[c.mode as keyof typeof MODE]}</em></span>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .cplan__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .cplan__intro { max-width: 62ch; margin: 18px 0 clamp(28px, 4vw, 48px); }
+  .cplan__board { position: relative; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.015); }
+  .cplan__tag { position: absolute; top: -12px; right: 18px; background: var(--bg); border: 1px solid var(--dim); padding: 5px 9px; text-transform: uppercase; color: var(--muted); }
+  .cplan__scroll { overflow-x: auto; scrollbar-width: none; }
+  .cplan__scroll::-webkit-scrollbar { display: none; }
+  .cplan__bar { display: flex; justify-content: space-between; padding: 14px 18px 0; text-transform: uppercase; }
+  .cplan__board svg { display: block; width: 100%; height: auto; padding: 8px 18px 0; }
+  .cplan__legend { display: flex; flex-wrap: wrap; gap: 10px 26px; list-style: none; margin: 0; padding: 14px 18px 18px; border-top: 1px solid var(--line); text-transform: uppercase; }
+  .cplan__legend li { display: inline-flex; align-items: center; gap: 8px; }
+  .lg { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+  .lg--fixed { border: 1px solid #fff; }
+  .lg--op { background: #fff; }
+  .lg--roam { width: 22px; height: 0; border-radius: 0; border-top: 1px dashed rgba(255, 255, 255, 0.7); }
+  .lg--uav { width: 11px; height: 11px; border-radius: 2px; border: 1px solid rgba(255, 255, 255, 0.7); transform: rotate(45deg); }
+
+  svg :global(text) { font-family: inherit; }
+  .cp-area rect { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1; }
+  .cp-area text { fill: rgba(255, 255, 255, 0.5); font-size: 11px; letter-spacing: 0.22em; }
+  .cp-area--solid rect { fill: rgba(255, 255, 255, 0.9); stroke: none; }
+  .cp-area--solid text { fill: #050505; }
+  .cp-mark { fill: rgba(255, 255, 255, 0.34); font-size: 11px; letter-spacing: 0.22em; }
+  .cp-route { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.2; stroke-dasharray: 4 6; }
+  .cp-cone { fill: rgba(255, 255, 255, 0.06); stroke: rgba(255, 255, 255, 0.22); stroke-width: 1; transition: fill 0.4s, stroke 0.4s; }
+  .cp-pin circle { fill: #050505; stroke: #fff; stroke-width: 1.4; transition: fill 0.4s; }
+  .cp-pin text { fill: #fff; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; transition: fill 0.4s; }
+  [data-mode='operator'] .cp-pin circle { fill: #fff; }
+  [data-mode='operator'] .cp-pin text { fill: #050505; }
+  [data-mode='roaming'] .cp-pin circle { stroke-dasharray: 3 3; }
+  .cp-uav circle, .cp-uav path, .cp-uav rect { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 1.3; }
+  .cp-uav rect { fill: #050505; }
+  .cp-uav text { fill: rgba(255, 255, 255, 0.85); font-size: 11px; font-weight: 600; }
+  [data-mode='fpv'] .cp-uav circle { stroke-dasharray: 2 2.5; }
+  .cp-switch { fill: var(--accent-hot); }
+  .cp-cam { transition: opacity 0.4s; }
+  [data-cplan].is-focus .cp-cam { opacity: 0.22; }
+  [data-cplan].is-focus .cp-cam.is-on { opacity: 1; }
+  .cp-cam.is-on .cp-cone { fill: rgba(255, 255, 255, 0.16); stroke: rgba(255, 255, 255, 0.6); }
+
+  .cplan__table { margin-top: clamp(24px, 3vw, 40px); }
+  .cp-row { display: grid; grid-template-columns: 56px 1.5fr 1fr 0.8fr 1.5fr 92px; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); transition: background 0.3s; outline: none; }
+  .cp-row--head { padding-top: 0; text-transform: uppercase; }
+  .cp-row:not(.cp-row--head):hover, .cp-row:not(.cp-row--head):focus-visible, .cp-row.is-on { background: rgba(255, 255, 255, 0.035); }
+  .cp-id { font-weight: 600; letter-spacing: 0.04em; }
+  .cp-mode { font-style: normal; display: inline-block; border: 1px solid var(--line); padding: 5px 8px; text-transform: uppercase; }
+  @media (max-width: 760px) {
+    .cplan__board svg { padding: 4px 6px 0; width: 720px; max-width: none; }
+    .cplan__tagx { display: none; }
+    .cplan__bar span:last-child::after { content: ' · swipe →'; }
+    .cplan__bar, .cplan__legend { padding-inline: 12px; }
+    .cp-row--head { display: none; }
+    .cp-row { grid-template-columns: 44px 1fr auto; gap: 4px 12px; }
+    .cp-row > :nth-child(1) { grid-row: span 3; align-self: start; }
+    .cp-row > :nth-child(2) { grid-column: 2; }
+    .cp-row > :nth-child(6) { grid-column: 3; grid-row: 1; }
+    .cp-row > :nth-child(3), .cp-row > :nth-child(4), .cp-row > :nth-child(5) { grid-column: 2 / span 2; font-size: 13px; }
+    .cp-row > :nth-child(4)::before { content: 'Lens — '; color: var(--muted); }
+  }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-cplan]').forEach((root) => {
+      const set = (id: string | null) => {
+        root.classList.toggle('is-focus', !!id);
+        root.querySelectorAll<HTMLElement>('.cp-cam').forEach((g) => g.classList.toggle('is-on', g.dataset.cam === id));
+        root.querySelectorAll<HTMLElement>('[data-cam-row]').forEach((r) => r.classList.toggle('is-on', r.dataset.camRow === id));
+      };
+      root.querySelectorAll<HTMLElement>('[data-cam-row]').forEach((r) => {
+        r.addEventListener('mouseenter', () => set(r.dataset.camRow!));
+        r.addEventListener('focus', () => set(r.dataset.camRow!));
+        r.addEventListener('click', () => set(r.classList.contains('is-on') ? null : r.dataset.camRow!));
+      });
+      root.querySelectorAll<SVGGElement>('.cp-cam').forEach((g) => {
+        g.addEventListener('mouseenter', () => set(g.dataset.cam!));
+      });
+      root.querySelector('.cplan__table')?.addEventListener('mouseleave', () => set(null));
+      root.querySelector('svg')?.addEventListener('mouseleave', () => set(null));
+    });
+  });
+</script>
