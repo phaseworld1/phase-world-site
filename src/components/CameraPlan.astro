@@ -9,6 +9,16 @@ const cams: Cam[] = plan.cameras ?? [];
 const MODE = { fixed: 'Fixed', operator: 'Operator', roaming: 'Roaming', drone: 'Drone', fpv: 'FPV' } as const;
 
 const rad = (d: number) => (d * Math.PI) / 180;
+// k stretches the plan vertically (phones get a taller drawing so nothing sits on top of anything else)
+const coneK = (p: Pin, k: number) => {
+  const dir = p.dir ?? -90, half = (p.fov ?? 50) / 2, r = p.range ?? 200, n = 18;
+  const pts = Array.from({ length: n + 1 }, (_, i) => {
+    const a = rad(dir - half + (2 * half * i) / n);
+    return `${(p.x + r * Math.cos(a)).toFixed(1)} ${((p.y + r * Math.sin(a)) * k).toFixed(1)}`;
+  });
+  return `M${p.x} ${(p.y * k).toFixed(1)} L${pts.join(' L')} Z`;
+};
+const VARIANTS = [{ k: 1, cls: 'cp-svg--wide' }, { k: 1.75, cls: 'cp-svg--tall' }];
 const cone = (p: Pin) => {
   const dir = p.dir ?? -90, half = (p.fov ?? 50) / 2, r = p.range ?? 200;
   const a = [p.x + r * Math.cos(rad(dir - half)), p.y + r * Math.sin(rad(dir - half))];
@@ -29,34 +39,35 @@ const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[
   <div class="cplan__board" data-reveal="media">
     {plan.placeholder && <span class="cplan__tag micro">Placeholder<span class="cplan__tagx"> — template from the quotation</span></span>}
     <div class="cplan__bar micro muted"><span>{plan.title} — camera plan</span><span>Not to scale</span></div>
-    <div class="cplan__scroll"><svg viewBox="0 0 1000 640" role="img" aria-label={`${plan.title} camera plan`}>
+    <div class="cplan__scroll">{VARIANTS.map(({ k, cls }) => (
+    <svg class={cls} viewBox={`0 0 1000 ${640 * k}`} role="img" aria-label={`${plan.title} camera plan`}>
       <defs>
-        <pattern id="cpgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.045)" stroke-width="1" /></pattern>
+        <pattern id={`cpgrid-${cls}`} width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.045)" stroke-width="1" /></pattern>
       </defs>
-      <rect width="1000" height="640" fill="url(#cpgrid)" />
+      <rect width="1000" height={640 * k} fill={`url(#cpgrid-${cls})`} />
       {(plan.areas ?? []).map((a: any) => (
         <g class:list={['cp-area', a.style === 'solid' && 'cp-area--solid']}>
-          <rect x={a.x} y={a.y} width={a.w} height={a.h} />
-          <text x={a.x + 10} y={a.y + 18}>{a.label.toUpperCase()}</text>
+          <rect x={a.x} y={a.y * k} width={a.w} height={a.h * (k === 1 ? 1 : Math.max(1, k * 0.85))} />
+          <text x={a.x + 10} y={a.y * k + (k === 1 ? 18 : 30)}>{a.label.toUpperCase()}</text>
         </g>
       ))}
-      {(plan.lines ?? []).map((l: any) => <path class="cp-line" d={l.d} />)}
-      {plan.roaming && <path class="cp-route" d={plan.roaming} />}
-      {(plan.marks ?? []).map((m: any) => <text class="cp-mark" x={m.x} y={m.y} text-anchor="middle">{m.label.toUpperCase()}</text>)}
+      {(plan.lines ?? []).map((l: any) => <path class="cp-line" d={l.d} transform={`scale(1 ${k})`} vector-effect="non-scaling-stroke" />)}
+      {plan.roaming && <path class="cp-route" d={plan.roaming} transform={`scale(1 ${k})`} vector-effect="non-scaling-stroke" />}
+      {(plan.marks ?? []).map((m: any) => <text class="cp-mark" x={m.x} y={m.y * k} text-anchor="middle">{m.label.toUpperCase()}</text>)}
 
       {cams.map((c, ci) => (
         <g class="cp-cam" data-cam={c.id} data-mode={c.mode} style={`--c:${col(c, ci)}`}>
-          {c.mode !== 'drone' && c.mode !== 'fpv' && c.pins.map((p) => <path class="cp-cone" d={cone(p)} />)}
+          {c.mode !== 'drone' && c.mode !== 'fpv' && c.pins.map((p) => <path class="cp-cone" d={coneK(p, k)} />)}
           {c.pins.map((p) => (
             c.mode === 'drone' || c.mode === 'fpv' ? (
-              <g class="cp-uav" transform={`translate(${p.x} ${p.y})`}><g class="cp-s">
+              <g class="cp-uav" transform={`translate(${p.x} ${p.y * k})`}><g class="cp-s">
                 {[[-15, -15], [15, -15], [-15, 15], [15, 15]].map(([dx, dy]) => <circle cx={dx} cy={dy} r={c.mode === 'fpv' ? 7 : 9} />)}
                 <path d="M-15 -15L15 15M15 -15L-15 15" />
                 <rect x="-6" y="-6" width="12" height="12" rx="2" />
                 <text y="42" text-anchor="middle">{c.id}</text>
               </g></g>
             ) : (
-              <g class="cp-pin" transform={`translate(${p.x} ${p.y})`}><g class="cp-s">
+              <g class="cp-pin" transform={`translate(${p.x} ${p.y * k})`}><g class="cp-s">
                 <circle r="15" />
                 <text y="4.5" text-anchor="middle">{c.id}</text>
               </g></g>
@@ -64,8 +75,9 @@ const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[
           ))}
         </g>
       ))}
-      {plan.switchAt && <circle class="cp-switch" cx={plan.switchAt.x} cy={plan.switchAt.y} r="5" />}
-    </svg></div>
+      {plan.switchAt && <circle class="cp-switch" cx={plan.switchAt.x} cy={plan.switchAt.y * k} r="5" />}
+    </svg>
+    ))}</div>
     <p class="cplan__now" data-cp-now aria-live="polite" hidden></p>
     <ul class="cplan__legend micro muted">
       <li><i class="lg lg--fixed"></i>Fixed</li>
@@ -103,6 +115,7 @@ const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[
   .cplan__scroll::-webkit-scrollbar { display: none; }
   .cplan__bar { display: flex; justify-content: space-between; padding: 14px 18px 0; text-transform: uppercase; }
   .cplan__board svg { display: block; width: 100%; height: auto; padding: 8px 18px 0; }
+  .cp-svg--tall { display: none !important; }
   .cplan__now { display: flex; gap: 12px; align-items: baseline; margin: 0; padding: 12px 18px; border-top: 1px solid var(--line); font-size: 0.95rem; }
   .cplan__now[hidden] { display: none; }
   .cplan__now strong { color: var(--c); letter-spacing: 0.04em; }
@@ -150,6 +163,8 @@ const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[
   .cp-mode { font-style: normal; display: inline-block; border: 1px solid var(--line); padding: 5px 8px; text-transform: uppercase; }
   @media (max-width: 760px) {
     .cplan__board svg { padding: 4px 4px 0; }
+    .cp-svg--wide { display: none !important; }
+    .cp-svg--tall { display: block !important; }
     .cplan__tagx { display: none; }
     .cp-s { transform: scale(1.75); }
     .cp-area text, .cp-mark { font-size: 24px; letter-spacing: 0.12em; }
@@ -157,13 +172,20 @@ const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[
     .cp-line, .cp-route { stroke-width: 3; }
     .cp-cone { stroke-width: 2; }
     .cplan__bar, .cplan__legend { padding-inline: 12px; }
-    .cp-row--head { display: none; }
-    .cp-row { grid-template-columns: 52px 1fr auto; gap: 4px 12px; }
-    .cp-row > :nth-child(1) { grid-row: span 3; align-self: start; }
-    .cp-row > :nth-child(2) { grid-column: 2; }
-    .cp-row > :nth-child(6) { grid-column: 3; grid-row: 1; }
-    .cp-row > :nth-child(3), .cp-row > :nth-child(4), .cp-row > :nth-child(5) { grid-column: 2 / span 2; font-size: 13px; }
-    .cp-row > :nth-child(4)::before { content: 'Lens — '; color: var(--muted); }
+    .cp-row, .cp-row--head { grid-template-columns: 40px minmax(0, 1.25fr) minmax(0, 1fr) 74px; grid-template-areas: 'id pos cam mode' 'id shot lens mode'; gap: 2px 10px; padding: 12px 0; font-size: 13px; }
+    .cp-row--head { padding-top: 0; font-size: 9px; }
+    .cp-row > :nth-child(1) { grid-area: id; align-self: start; }
+    .cp-row > :nth-child(2) { grid-area: pos; }
+    .cp-row > :nth-child(3) { grid-area: cam; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cp-row--head > :nth-child(3) { font-size: 9px; }
+    .cp-row { align-items: start; }
+    .cp-row > :nth-child(4) { grid-area: lens; }
+    .cp-row > :nth-child(5) { grid-area: shot; font-size: 12px; }
+    .cp-row > :nth-child(6) { grid-area: mode; align-self: center; justify-self: end; }
+    .cp-row--head > :nth-child(5), .cp-row--head > :nth-child(4) { font-size: 9px; color: var(--dim); }
+    .cp-id { gap: 5px; }
+    .cp-id::before { width: 6px; height: 6px; }
+    .cp-mode { padding: 4px 5px; font-size: 8px; letter-spacing: 0.1em; }
   }
 </style>
 
