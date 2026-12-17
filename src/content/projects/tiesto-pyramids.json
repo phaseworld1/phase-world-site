@@ -172,7 +172,7 @@
   "cameraPlan": {
     "placeholder": false,
     "title": "Main stage",
-    "intro": "9 cameras, an Inspire 3 and an FPV. Three fixed angles from FOH, two fixed on the DJ, both VIP sides, a roaming operator on the floor and one on the crowd from the barrier.",
+    "intro": "",
     "areas": [
       {
         "label": "Stage",
