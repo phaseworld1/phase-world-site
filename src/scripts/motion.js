@@ -63,6 +63,8 @@ function header() {
     const p = a.dataset.nav;
     const on = p === '/' ? path === '/' : path === p || path.startsWith(p + '/');
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    const strip = a.closest('[data-strip]');
+    if (on && strip) strip.scrollLeft = Math.max(0, a.offsetLeft - strip.clientWidth / 2 + a.offsetWidth / 2);
   });
 }
 

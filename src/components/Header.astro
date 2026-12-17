@@ -1,9 +1,6 @@
 ---
 import site from '../data/site.json';
 import { href } from '../lib/url.js';
-// phones get a bottom bar instead of a menu; the other links live in the footer
-const BAR = ['/work', '/capabilities', '/about', '/contact'];
-const bar = BAR.map((p) => site.nav.find((n) => n.path === p)).filter(Boolean);
 ---
 <header class="hdr" transition:persist="header" data-header>
   <div class="hdr__in">
@@ -22,9 +19,10 @@ const bar = BAR.map((p) => site.nav.find((n) => n.path === p)).filter(Boolean);
     </button>
   </div>
 
-  <nav class="tabbar" aria-label="Main (mobile)">
-    {bar.map((n) => (<a class="micro" href={href(n.path)} data-nav={n.path}>{n.label}</a>))}
+  <nav class="strip" data-strip aria-label="Main (mobile)">
+    {site.nav.map((n) => (<a class="micro" href={href(n.path)} data-nav={n.path}>{n.label}</a>))}
   </nav>
+
 
   <div class="menu" id="menu" data-menu>
     <nav aria-label="Mobile">
@@ -91,22 +89,22 @@ const bar = BAR.map((p) => site.nav.find((n) => n.path === p)).filter(Boolean);
     .hdr__toggle { display: block; }
   }
 
-  .tabbar { display: none; }
+  .strip { display: none; }
+  /* phones: no menu — all links in a swipeable strip under the logo */
+  @media (max-width: 760px) {
+    .strip {
+      pointer-events: auto; display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none;
+      padding: 12px var(--pad-x); border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a;
+      background: rgba(5, 5, 5, 0.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .strip::-webkit-scrollbar { display: none; }
+    .strip a { flex: none; color: var(--muted); font-size: 10.5px; letter-spacing: 0.14em; position: relative; }
+    .strip a[aria-current="page"] { color: var(--fg); padding-left: 10px; }
+    .strip a[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: var(--accent-hot); box-shadow: 0 0 8px rgba(224, 27, 36, 0.9); }
+    .hdr__in { padding-bottom: 12px; }
+  }
   @media (max-width: 760px) {
     .hdr__toggle, .menu { display: none; }
-    .tabbar {
-      pointer-events: auto; position: fixed; z-index: 3;
-      left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
-      display: flex; justify-content: space-around; align-items: center; height: 50px; padding: 0 8px;
-      border: 1px solid #262626; border-radius: 25px; background: rgba(13, 13, 13, 0.86);
-      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    }
-    .tabbar a { position: relative; color: var(--muted); font-size: 10.5px; letter-spacing: 0.12em; padding: 14px 6px; transition: color 0.3s; }
-    .tabbar a[aria-current="page"] { color: var(--fg); }
-    .tabbar a[aria-current="page"]::before {
-      content: ""; position: absolute; left: 50%; top: 5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%;
-      background: var(--accent-hot); box-shadow: 0 0 8px rgba(224, 27, 36, 0.9);
-    }
-    :global(body) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+    :global(.hdr.is-hidden) .hdr__in { transform: none; }
   }
 </style>
