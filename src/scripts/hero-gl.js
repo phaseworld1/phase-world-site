@@ -246,7 +246,8 @@ export function initHero(root) {
     prog = null; root.classList.add('no-gl'); canvas.style.display = 'none';
   }
 
-  let quality = matchMedia('(max-width: 760px)').matches ? 0.62 : 0.78;
+  // render scale (× device pixels). Starts sharp; only steps down if the device can't hold ~40fps.
+  let quality = matchMedia('(max-width: 760px)').matches ? 0.9 : 1;
   let bufW = 0, bufH = 0, pxScale = 1, center = [0, 0], slot = 1, cssW = 1, cssH = 1;
   const dctx = dustCanvas.getContext('2d');
   let motes = [];
@@ -254,7 +255,7 @@ export function initHero(root) {
   function layout() {
     const r = root.getBoundingClientRect();
     cssW = Math.max(1, r.width); cssH = Math.max(1, r.height);
-    const dpr = Math.min(devicePixelRatio || 1, 1.75);
+    const dpr = Math.min(devicePixelRatio || 1, 2);
     pxScale = dpr * quality;
     const w = Math.round(cssW * pxScale), h = Math.round(cssH * pxScale);
     if (prog && (w !== bufW || h !== bufH)) { canvas.width = bufW = w; canvas.height = bufH = h; gl.viewport(0, 0, w, h); }
@@ -304,8 +305,9 @@ export function initHero(root) {
     draw(((t % LOOP_SECONDS) / LOOP_SECONDS) * Math.PI * 2, t, 1 - Math.pow(1 - intro, 3));
     if (t > 1.5) { acc += dt; frames++;
       if (frames >= 45) { const ms = (acc / frames) * 1000;
-        if (ms > 21 && quality > 0.38) { quality = Math.max(0.38, quality - 0.1); layout(); }
-        else if (ms < 13 && quality < 1) { quality = Math.min(1, quality + 0.05); layout(); }
+        // a 60Hz screen gives ~16.7ms at best, so "fast" means under 18ms
+        if (ms > 25 && quality > 0.55) { quality = Math.max(0.55, quality - 0.08); layout(); }
+        else if (ms < 18 && quality < 1) { quality = Math.min(1, quality + 0.05); layout(); }
         frames = 0; acc = 0; } }
     drawDust(dt, t);
     raf = requestAnimationFrame(frame);
