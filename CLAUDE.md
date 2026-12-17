@@ -28,6 +28,9 @@
 - Test desktop and 390px: no horizontal overflow; respect prefers-reduced-motion.
 
 ## Backlog — waiting for Kiro's confirmation
+- **Video hosting on Cloudflare R2** (agreed 2026-12-17, to do on another day): move project videos off GitHub
+  (Pages: 1 GB site, ~100 GB/month bandwidth) to an R2 bucket; keep the same <video> player and posters, only the
+  src URLs change. Kiro creates the Cloudflare account. Use the r2.dev URL first; a media.phaseworld.co domain needs DNS → ask first.
 - **Client Portal** (proposed 2026-12-11, on hold until Kiro confirms): private per-client page
   (unguessable revocable link, optional code) showing project status, quotation (line items,
   auto number PW-YYYY-NNN, PDF, Accept button) and delivery links (Drive, WeTransfer, Frame.io,
