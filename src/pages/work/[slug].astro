@@ -20,13 +20,13 @@ const hero = d.hero?.src ? d.hero : d.cover;
 // The project type decides which deliverables lead the page.
 // brief (overview + scope) and release always render; empty ones show a labelled slot to fill in.
 const ORDER = {
-  photography: ['brief', 'gallery', 'fullset', 'bts', 'release', 'info'],
-  multicam: ['brief', 'angles', 'fullset', 'film', 'gallery', 'plan', 'bts', 'release', 'info'],
-  aftermovie: ['film', 'fullset', 'brief', 'gallery', 'plan', 'bts', 'release', 'info'],
-  commercial: ['brief', 'film', 'fullset', 'gallery', 'plan', 'bts', 'release', 'info'],
+  photography: ['brief', 'gallery', 'scope', 'fullset', 'bts', 'release', 'info'],
+  multicam: ['brief', 'angles', 'fullset', 'film', 'gallery', 'plan', 'scope', 'bts', 'release', 'info'],
+  aftermovie: ['film', 'fullset', 'brief', 'gallery', 'plan', 'scope', 'bts', 'release', 'info'],
+  commercial: ['brief', 'film', 'fullset', 'gallery', 'plan', 'scope', 'bts', 'release', 'info'],
 };
 const sections = ORDER[d.type].filter((s) => ({
-  brief: true, release: true, fullset: !!d.fullSet, gallery: d.gallery.length > 0, film: d.films.length > 0, angles: d.angles.length > 0,
+  brief: true, scope: true, release: true, fullset: !!d.fullSet, gallery: d.gallery.length > 0, film: d.films.length > 0, angles: d.angles.length > 0,
   plan: !!d.cameraPlan?.cameras?.length, bts: d.bts.length > 0, info: !!d.clientInfo,
 }[s]));
 const galleryLarge = d.type === 'photography';
@@ -66,13 +66,6 @@ const meta = [
               {d.overview
                 ? <div data-reveal>{d.summary && <p class="lead">{d.summary}</p>}{d.overview.split('\n\n').map((para) => <p class="body">{para}</p>)}</div>
                 : <div class="slot" data-reveal><span class="micro">Overview — to be written</span><span class="body muted">The story of the project in 2–4 sentences: the event, the brief, what we set out to capture.</span></div>}
-            </div>
-            <div class="brief__col" data-reveal style="--d:.08s">
-              <p class="micro kicker">Scope of work</p>
-              {d.production.scope.length
-                ? <ul class="scope">{d.production.scope.map((x) => <li>{x}</li>)}</ul>
-                : <div class="slot"><span class="micro">Scope of work — to be added</span><span class="body muted">What we delivered, one line each (e.g. multicam recording, live switching, photography, reels).</span></div>}
-              {d.production.details.length > 0 && <div class="prod__details">{d.production.details.map((x) => <p class="body muted">{x}</p>)}</div>}
             </div>
           </section>
         )}
@@ -151,15 +144,25 @@ const meta = [
               {d.fullSet.poster
                 ? <img src={d.fullSet.poster} alt="" loading="lazy" decoding="async" />
                 : <img src={`https://i.ytimg.com/vi/${d.fullSet.youtube}/maxresdefault.jpg`} data-fallback={d.cover.src} alt="" loading="lazy" decoding="async" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback}" />}
-              <button type="button" class="yt__play" aria-label={`Play ${d.fullSet.title}`}>
+              <a class="yt__play" href={`https://youtu.be/${d.fullSet.youtube}${d.fullSet.start ? `?t=${d.fullSet.start}` : ''}`} target="_blank" rel="noopener" aria-label={`Play ${d.fullSet.title}`}>
                 <span class="yt__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
                 <span class="yt__title"><span class="micro muted">Play — YouTube</span><span class="display">{d.fullSet.title}</span></span>
-              </button>
+              </a>
             </div>
           </section>
         )}
 
         {s === 'plan' && <CameraPlan plan={d.cameraPlan} />}
+
+        {s === 'scope' && (
+          <section class="wrap blk"><div class="scopeblk" data-reveal>
+              <p class="micro kicker">Scope of work</p>
+              {d.production.scope.length
+                ? <ul class="scope">{d.production.scope.map((x) => <li>{x}</li>)}</ul>
+                : <div class="slot"><span class="micro">Scope of work — to be added</span><span class="body muted">What we delivered, one line each (e.g. multicam recording, live switching, photography, reels).</span></div>}
+              {d.production.details.length > 0 && <div class="prod__details">{d.production.details.map((x) => <p class="body muted">{x}</p>)}</div>}
+          </div></section>
+        )}
 
         {s === 'bts' && (
           <section class="wrap blk">
@@ -237,7 +240,10 @@ const meta = [
     }
     // Full set: load the YouTube player only when asked
     document.querySelectorAll('[data-yt]').forEach((box) => {
-      box.querySelector('.yt__play')?.addEventListener('click', () => {
+      box.querySelector('.yt__play')?.addEventListener('click', (e) => {
+        // phones and tablets: let the link open the YouTube app (more reliable than an embedded player)
+        if (matchMedia('(pointer: coarse)').matches) return;
+        e.preventDefault();
         const f = document.createElement('iframe');
         const start = Number(box.dataset.start) || 0;
         f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1${start ? `&start=${start}` : ''}`;
@@ -321,7 +327,9 @@ const meta = [
   .proj__meta dl { margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; padding-block: 32px; border-bottom: 1px solid var(--line); }
   .proj__meta dd { margin: 8px 0 0; font-size: 0.95rem; }
   :global(.blk) { padding-top: clamp(72px, 10vw, 150px); }
-  .brief { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 120px); }
+  .brief__col { max-width: 760px; }
+  .scopeblk { max-width: 760px; }
+  .scopeblk .kicker { margin-bottom: 18px; }
   .brief .kicker, .release .kicker { margin-bottom: 18px; }
   .scope { list-style: none; margin: 0; padding: 0; }
   .scope li { padding: 12px 0; border-bottom: 1px solid var(--line); }
@@ -411,7 +419,6 @@ const meta = [
   .lb__prev { left: 8px; } .lb__next { right: 8px; }
 
   @media (max-width: 900px) {
-    .brief { grid-template-columns: 1fr; }
     .mc--portrait .mc__body { grid-template-columns: 1fr; }
     .mc--portrait .mc__stage { max-width: 520px; margin-inline: auto; width: 100%; }
     .mc--portrait .mc__angles { margin-top: 12px; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
@@ -420,7 +427,7 @@ const meta = [
     .prod__grid { grid-template-columns: 1fr 1fr; }
     .prod__grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
     .gal--sm { gap: 8px; }
-    .gal--sm .gal__item { flex-basis: calc((100% - 8px * 3) / 3.25); }
+    .gal--sm .gal__item { flex-basis: calc((100% - 8px * 2) / 2.2); }
     .gal__ctrl .gal__arrow { display: none; }
     .rel { grid-template-columns: 1fr 1fr; }
     .rel > :global(:nth-child(3)) { display: none; }
