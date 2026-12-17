@@ -453,7 +453,13 @@ const meta = [
     .rel > :global(:nth-child(3)) { display: none; }
   }
   @media (max-width: 560px) {
-    .proj__meta dl { grid-template-columns: 1fr 1fr; }
+    .proj__meta dl { grid-template-columns: 1fr 1fr; gap: 16px 20px; padding-block: 22px; }
+    .proj__meta dd { margin-top: 6px; }
+    /* phones: a shorter cover so the title and project details show on the first screen */
+    .proj__hero { height: 56svh; min-height: 380px; }
+    .proj__heroCopy { padding-bottom: 18px; }
+    .back { margin-bottom: 18px; }
+    .proj__heroCopy .kicker { margin-bottom: 10px; }
     .gal--lg, .bts { grid-template-columns: 1fr; }
     .rel { grid-template-columns: 1fr 1fr; }
     .rel > :global(:nth-child(3)) { display: block; }
