@@ -119,17 +119,23 @@ const meta = [
               {!galleryLarge && (
                 <div class="gal__ctrl micro muted" data-reveal>
                   <span><span data-gal-count>1–{Math.min(5, d.gallery.length)}</span> / {d.gallery.length}</span>
-                  <button type="button" class="gal__arrow" data-gal-prev aria-label="Previous photos">←</button>
-                  <button type="button" class="gal__arrow" data-gal-next aria-label="Next photos">→</button>
                 </div>
               )}
             </div>
+            <div class="gal__wrap">
+            {!galleryLarge && (
+              <>
+                <button type="button" class="gal__arrow gal__arrow--prev" data-gal-prev aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+                <button type="button" class="gal__arrow gal__arrow--next" data-gal-next aria-label="Next photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+              </>
+            )}
             <div class:list={['gal', galleryLarge ? 'gal--lg' : 'gal--sm']} data-gallery data-reveal={galleryLarge ? undefined : ''}>
               {d.gallery.map((g, i) => (
                 <button type="button" class="gal__item" data-full={g.src} aria-label={`Open image ${i + 1}`}>
                   <Media item={g} placeholder={d.placeholder && i === 0} delay={galleryLarge ? (i % 3) * 0.06 : 0} reveal={galleryLarge} />
                 </button>
               ))}
+            </div>
             </div>
           </section>
         )}
@@ -241,8 +247,6 @@ const meta = [
     // Full set: load the YouTube player only when asked
     document.querySelectorAll('[data-yt]').forEach((box) => {
       box.querySelector('.yt__play')?.addEventListener('click', (e) => {
-        // phones and tablets: let the link open the YouTube app (more reliable than an embedded player)
-        if (matchMedia('(pointer: coarse)').matches) return;
         e.preventDefault();
         const f = document.createElement('iframe');
         const start = Number(box.dataset.start) || 0;
@@ -267,6 +271,8 @@ const meta = [
           const first = Math.round(gal.scrollLeft / step());
           const vis = Math.max(1, Math.round(gal.clientWidth / step()));
           if (count) count.textContent = `${first + 1}–${Math.min(items.length, first + vis)}`;
+          document.querySelector('[data-gal-prev]')?.toggleAttribute('disabled', gal.scrollLeft < 4);
+          document.querySelector('[data-gal-next]')?.toggleAttribute('disabled', gal.scrollLeft + gal.clientWidth > gal.scrollWidth - 4);
         };
         gal.addEventListener('scroll', update, { passive: true }); update();
         const page = (dir) => gal.scrollBy({ left: dir * Math.max(step(), Math.floor(gal.clientWidth / step()) * step()), behavior: 'smooth' });
@@ -378,8 +384,13 @@ const meta = [
   .gal__head .kicker { margin: 0; }
   .gal__ctrl { display: flex; align-items: center; gap: 10px; }
   .gal__ctrl > span { margin-right: 8px; letter-spacing: 0.14em; }
-  .gal__arrow { width: 40px; height: 40px; border: 1px solid var(--line); background: none; color: var(--fg); cursor: pointer; transition: border-color 0.3s, background 0.3s; }
-  .gal__arrow:hover { border-color: var(--dim); background: rgba(255, 255, 255, 0.04); }
+  .gal__wrap { position: relative; }
+  .gal__arrow { position: absolute; top: 50%; z-index: 2; width: 46px; height: 46px; margin-top: -23px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.55); background: rgba(5, 5, 5, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--fg); cursor: pointer; display: grid; place-items: center; padding: 0; transition: opacity 0.35s, background 0.3s, border-color 0.3s; }
+  .gal__arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  @media (hover: hover) { .gal__arrow:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); } }
+  .gal__arrow--prev { left: 14px; }
+  .gal__arrow--next { right: 14px; }
+  .gal__arrow[disabled] { opacity: 0; pointer-events: none; }
   .gal--sm { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
   .gal--sm::-webkit-scrollbar { display: none; }
   .gal--sm.is-drag { cursor: grabbing; scroll-snap-type: none; }
@@ -427,8 +438,10 @@ const meta = [
     .prod__grid { grid-template-columns: 1fr 1fr; }
     .prod__grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
     .gal--sm { gap: 8px; }
-    .gal--sm .gal__item { flex-basis: calc((100% - 8px * 2) / 2.2); }
-    .gal__ctrl .gal__arrow { display: none; }
+    .gal--sm .gal__item { flex-basis: calc((100% - 8px) / 2); }
+    .gal__arrow { width: 40px; height: 40px; margin-top: -20px; }
+    .gal__arrow--prev { left: 8px; }
+    .gal__arrow--next { right: 8px; }
     .rel { grid-template-columns: 1fr 1fr; }
     .rel > :global(:nth-child(3)) { display: none; }
   }
