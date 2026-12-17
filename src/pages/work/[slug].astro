@@ -62,7 +62,7 @@ const meta = [
         {s === 'brief' && (
           <section class="wrap blk brief">
             <div class="brief__col">
-              <h2 class="sec-t" data-reveal>Overview<i>.</i></h2>
+              <h2 class="sec-t" data-reveal>Overview</h2>
               {d.overview
                 ? <div data-reveal>{d.summary && <p class="lead">{d.summary}</p>}{d.overview.split('\n\n').map((para) => <p class="body">{para}</p>)}</div>
                 : <div class="slot" data-reveal><span class="micro">Overview — to be written</span><span class="body muted">The story of the project in 2–4 sentences: the event, the brief, what we set out to capture.</span></div>}
@@ -72,7 +72,7 @@ const meta = [
 
         {s === 'film' && (
           <section class:list={['blk', d.type === 'aftermovie' ? 'film--lead' : 'wrap']}>
-            {d.type !== 'aftermovie' && <h2 class="sec-t" data-reveal>{d.type === 'commercial' ? 'Campaign film' : 'Film'}<i>.</i></h2>}
+            {d.type !== 'aftermovie' && <h2 class="sec-t" data-reveal>{d.type === 'commercial' ? 'Campaign film' : 'Film'}</h2>}
             {d.films.map((f) => (
               <figure class="film">
                 <Media item={f} ratio="16/9" controls placeholder={d.placeholder} />
@@ -85,7 +85,7 @@ const meta = [
         {s === 'angles' && (
           <section class:list={['wrap blk mc', isParts && 'mc--parts', portrait && 'mc--portrait']} data-multicam data-mode={isParts ? 'parts' : 'angles'}>
             <div class="mc__head">
-              <h2 class="sec-t" data-reveal>Multicam<i>.</i></h2>
+              <h2 class="sec-t" data-reveal>Multicam</h2>
               <p class="micro muted" data-reveal>{d.angles.length} {d.anglesNoun} · {isParts ? 'plays in order' : 'select an angle'}</p>
             </div>
             <div class="mc__body">
@@ -115,7 +115,7 @@ const meta = [
         {s === 'gallery' && (
           <section class="wrap blk">
             <div class="gal__head">
-              <h2 class="sec-t" data-reveal>{galleryLarge ? 'Photography' : 'Photos'}<i>.</i></h2>
+              <h2 class="sec-t" data-reveal>{galleryLarge ? 'Photography' : 'Photos'}</h2>
               {!galleryLarge && (
                 <div class="gal__ctrl micro muted" data-reveal>
                   <span><span data-gal-count>1–{Math.min(5, d.gallery.length)}</span> / {d.gallery.length}</span>
@@ -143,7 +143,7 @@ const meta = [
         {s === 'fullset' && d.fullSet && (
           <section class="wrap blk fullset">
             <div class="gal__head">
-              <h2 class="sec-t" data-reveal>Full set<i>.</i></h2>
+              <h2 class="sec-t" data-reveal>Full set</h2>
               <a class="micro ulink" title={d.fullSet.label} href={`https://youtu.be/${d.fullSet.youtube}${d.fullSet.start ? `?t=${d.fullSet.start}` : ''}`} target="_blank" rel="noopener" data-reveal>Watch on YouTube ↗</a>
             </div>
             <div class="yt" data-yt={d.fullSet.youtube} data-start={d.fullSet.start} data-reveal="media">
@@ -162,7 +162,7 @@ const meta = [
 
         {s === 'scope' && (
           <section class="wrap blk"><div class="scopeblk" data-reveal>
-              <h2 class="sec-t">Scope of work<i>.</i></h2>
+              <h2 class="sec-t">Scope of work</h2>
               {d.production.scope.length
                 ? <ul class="scope">{d.production.scope.map((x) => <li>{x}</li>)}</ul>
                 : <div class="slot"><span class="micro">Scope of work — to be added</span><span class="body muted">What we delivered, one line each (e.g. multicam recording, live switching, photography, reels).</span></div>}
@@ -172,14 +172,14 @@ const meta = [
 
         {s === 'bts' && (
           <section class="wrap blk">
-            <h2 class="sec-t" data-reveal>Behind the scenes<i>.</i></h2>
+            <h2 class="sec-t" data-reveal>Behind the scenes</h2>
             <div class="bts">{d.bts.map((b, i) => <Media item={b} ratio="4/3" delay={i * 0.08} placeholder={d.placeholder && i === 0} />)}</div>
           </section>
         )}
 
         {s === 'release' && (
           <section class="wrap blk release">
-            <h2 class="sec-t" data-reveal>Official release<i>.</i></h2>
+            <h2 class="sec-t" data-reveal>Official release</h2>
             {d.links.length
               ? <ul class="links" data-reveal>{d.links.map((l) => <li><a class="ulink" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></li>)}</ul>
               : <div class="slot" data-reveal><span class="micro">Official release — links to be added</span><span class="body muted">Where the work was published: the artist's or client's post, the aftermovie on YouTube / Vimeo, press.</span></div>}
@@ -188,7 +188,7 @@ const meta = [
 
         {s === 'info' && (
           <section class="wrap blk">
-            <h2 class="sec-t" data-reveal>About<i>.</i></h2>
+            <h2 class="sec-t" data-reveal>About</h2>
             <p class="body info__body" data-reveal>{d.clientInfo}</p>
           </section>
         )}
@@ -196,7 +196,7 @@ const meta = [
     ))}
 
     <section class="wrap blk">
-      <h2 class="sec-t" data-reveal>Related projects<i>.</i></h2>
+      <h2 class="sec-t" data-reveal>Related projects</h2>
       <div class="rel">{relatedList.map((p, i) => <ProjectCard project={p} categoryLabel={cats[p.data.category.id]} delay={i * 0.08} />)}</div>
     </section>
 

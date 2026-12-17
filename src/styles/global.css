@@ -157,5 +157,4 @@ button { font: inherit; color: inherit; }
 main { position: relative; z-index: 1; }
 
 /* Section titles — big, like the quotation ("CAMERA PLAN.") */
-.sec-t { margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: -0.045em; line-height: 0.92; font-size: clamp(2.4rem, 6.4vw, 5.6rem); }
-.sec-t i { font-style: normal; color: var(--accent-hot); }
+.sec-t { margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: -0.045em; line-height: 0.92; font-size: clamp(1.8rem, 4.2vw, 3.6rem); }

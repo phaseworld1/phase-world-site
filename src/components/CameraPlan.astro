@@ -31,7 +31,7 @@ const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[
 ---
 <section class="wrap blk cplan" data-cplan>
   <div class="cplan__head">
-    <h2 class="sec-t" data-reveal>Camera plan<i>.</i></h2>
+    <h2 class="sec-t" data-reveal>Camera plan</h2>
     <p class="micro muted" data-reveal>{cams.length} positions — {counts.map(([m, n]) => `${n} ${MODE[m as keyof typeof MODE].toLowerCase()}`).join(' · ')}</p>
   </div>
   {plan.intro && <p class="lead cplan__intro" data-reveal>{plan.intro}</p>}
