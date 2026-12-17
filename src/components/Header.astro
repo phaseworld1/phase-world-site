@@ -19,7 +19,7 @@ import { href } from '../lib/url.js';
     </button>
   </div>
 
-  <nav class="strip" data-strip aria-label="Main (mobile)">
+  <nav class="toplinks" aria-label="Main (mobile, top)">
     {site.nav.map((n) => (<a class="micro" href={href(n.path)} data-nav={n.path}>{n.label}</a>))}
   </nav>
 
@@ -89,22 +89,17 @@ import { href } from '../lib/url.js';
     .hdr__toggle { display: block; }
   }
 
-  .strip { display: none; }
-  /* phones: no menu — all links in a swipeable strip under the logo */
+  .toplinks { display: none; }
+  /* option D (preview only with <html class="nav-d">): links shown at the top of the page, gone once you scroll; Menu after that */
   @media (max-width: 760px) {
-    .strip {
-      pointer-events: auto; display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none;
-      padding: 12px var(--pad-x); border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a;
-      background: rgba(5, 5, 5, 0.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    :global(html.nav-d) .toplinks {
+      pointer-events: auto; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px 10px;
+      padding: 2px var(--pad-x) 14px; transition: opacity 0.4s, transform 0.5s var(--ease);
     }
-    .strip::-webkit-scrollbar { display: none; }
-    .strip a { flex: none; color: var(--muted); font-size: 10.5px; letter-spacing: 0.14em; position: relative; }
-    .strip a[aria-current="page"] { color: var(--fg); padding-left: 10px; }
-    .strip a[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: var(--accent-hot); box-shadow: 0 0 8px rgba(224, 27, 36, 0.9); }
-    .hdr__in { padding-bottom: 12px; }
-  }
-  @media (max-width: 760px) {
-    .hdr__toggle, .menu { display: none; }
-    :global(.hdr.is-hidden) .hdr__in { transform: none; }
+    :global(html.nav-d) .toplinks a { color: var(--muted); font-size: 10.5px; letter-spacing: 0.12em; }
+    :global(html.nav-d) .toplinks a[aria-current="page"] { color: var(--fg); }
+    :global(html.nav-d .hdr.is-scrolled) .toplinks { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+    :global(html.nav-d .hdr:not(.is-scrolled)) .hdr__toggle { opacity: 0; pointer-events: none; }
+    :global(html.nav-d) .hdr__toggle { transition: opacity 0.4s; }
   }
 </style>
