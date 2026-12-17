@@ -38,6 +38,7 @@ const count = (id) => projects.filter((p) => p.data.category.id === id).length;
     const empty = document.querySelector('[data-empty]');
     const apply = (id, push = true) => {
       bar.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
+      grid.classList.toggle('is-filtered', id !== 'all'); // the category line only shows under All Projects
       grid.classList.add('is-switching');
       setTimeout(() => {
         let shown = 0;
@@ -61,6 +62,7 @@ const count = (id) => projects.filter((p) => p.data.category.id === id).length;
   .chip[aria-pressed="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
   .grid { display: grid; grid-auto-flow: row dense; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) var(--gap); transition: opacity 0.38s ease, transform 0.6s var(--ease); }
   .grid :global(.wide) { grid-column: span 2; }
+  .grid.is-filtered :global(.pcard__cat) { display: none; }
   .grid:global(.is-switching) { opacity: 0; transform: translateY(12px) scale(0.995); }
   .empty { padding: 80px 0; text-align: center; }
   @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

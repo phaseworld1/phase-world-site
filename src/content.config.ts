@@ -28,6 +28,8 @@ const projects = defineCollection({
     client: z.string().default(''),
     artist: z.string().default(''),
     location: z.string().default(''),
+    name: z.string().default(''),  // short name on cards, e.g. "Tiësto" (falls back to title)
+    place: z.string().default(''), // short place on cards, e.g. "Pyramids — Egypt" (falls back to location)
     year: z.string().default(''),
     date: z.string().default(''),
     summary: z.string().default(''),

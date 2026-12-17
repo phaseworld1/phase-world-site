@@ -53,6 +53,8 @@ collections:
           - { label: "Multicam — camera angles first", value: multicam }
           - { label: "Aftermovie — film first", value: aftermovie }
           - { label: "Commercial — campaign & production first", value: commercial }
+      - { label: Card name (short, e.g. Tiësto), name: name, widget: string, required: false }
+      - { label: Card place (short, e.g. Pyramids — Egypt), name: place, widget: string, required: false }
       - label: Category
         name: category
         widget: relation
