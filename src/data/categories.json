@@ -6,24 +6,14 @@
       "order": 1
     },
     {
-      "id": "commercial",
-      "label": "Commercial",
+      "id": "commercial-corporate",
+      "label": "Commercial & Corporate",
       "order": 2
     },
     {
-      "id": "corporate",
-      "label": "Corporate",
+      "id": "lifestyle-hospitality",
+      "label": "Lifestyle & Hospitality",
       "order": 3
-    },
-    {
-      "id": "hospitality",
-      "label": "Hospitality",
-      "order": 4
-    },
-    {
-      "id": "lifestyle",
-      "label": "Lifestyle",
-      "order": 5
     }
   ]
 }

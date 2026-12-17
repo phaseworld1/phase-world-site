@@ -36,7 +36,7 @@ const mcRatio = d.angles[0]?.ratio ?? '16/9';
 const portrait = (() => { const [w, h] = mcRatio.split('/').map(Number); return h > w; })();
 const meta = [
   ['Artist', d.artist], ['Client', d.client], ['Location', d.location], ['Date', d.date || d.year],
-  ['Category', cats[d.category.id]], ['Production', d.production.type],
+  ['Production', d.production.type],
 ].filter(([, v]) => v);
 ---
 <Base title={d.title} description={d.summary}>
@@ -46,7 +46,7 @@ const meta = [
       <div class="proj__heroShade"></div>
       <div class="wrap proj__heroCopy">
         <a href={href('/work')} class="micro muted ulink back">← All work</a>
-        <p class="micro kicker">{cats[d.category.id]} — {d.production.type}</p>
+        {d.production.type && <p class="micro kicker">{d.production.type}</p>}
         <h1 class="display mega" data-reveal="lines"><span class="ln"><span>{d.title}</span></span></h1>
       </div>
     </header>
@@ -62,7 +62,7 @@ const meta = [
         {s === 'brief' && (
           <section class="wrap blk brief">
             <div class="brief__col">
-              <p class="micro kicker" data-reveal>Overview</p>
+              <h2 class="sec-t" data-reveal>Overview<i>.</i></h2>
               {d.overview
                 ? <div data-reveal>{d.summary && <p class="lead">{d.summary}</p>}{d.overview.split('\n\n').map((para) => <p class="body">{para}</p>)}</div>
                 : <div class="slot" data-reveal><span class="micro">Overview — to be written</span><span class="body muted">The story of the project in 2–4 sentences: the event, the brief, what we set out to capture.</span></div>}
@@ -72,7 +72,7 @@ const meta = [
 
         {s === 'film' && (
           <section class:list={['blk', d.type === 'aftermovie' ? 'film--lead' : 'wrap']}>
-            {d.type !== 'aftermovie' && <p class="micro kicker" data-reveal>{d.type === 'commercial' ? 'Campaign film' : 'Film'}</p>}
+            {d.type !== 'aftermovie' && <h2 class="sec-t" data-reveal>{d.type === 'commercial' ? 'Campaign film' : 'Film'}<i>.</i></h2>}
             {d.films.map((f) => (
               <figure class="film">
                 <Media item={f} ratio="16/9" controls placeholder={d.placeholder} />
@@ -85,8 +85,8 @@ const meta = [
         {s === 'angles' && (
           <section class:list={['wrap blk mc', isParts && 'mc--parts', portrait && 'mc--portrait']} data-multicam data-mode={isParts ? 'parts' : 'angles'}>
             <div class="mc__head">
-              <p class="micro kicker" data-reveal>Multicam — {d.angles.length} {d.anglesNoun}</p>
-              <p class="micro muted" data-reveal>{isParts ? 'Plays in order · select a part' : 'Select an angle'}</p>
+              <h2 class="sec-t" data-reveal>Multicam<i>.</i></h2>
+              <p class="micro muted" data-reveal>{d.angles.length} {d.anglesNoun} · {isParts ? 'plays in order' : 'select an angle'}</p>
             </div>
             <div class="mc__body">
               <div class="mc__stage media" data-reveal="media" style={`aspect-ratio:${mcRatio}`}>
@@ -115,7 +115,7 @@ const meta = [
         {s === 'gallery' && (
           <section class="wrap blk">
             <div class="gal__head">
-              <p class="micro kicker" data-reveal>{galleryLarge ? 'Photography' : 'Photos'}</p>
+              <h2 class="sec-t" data-reveal>{galleryLarge ? 'Photography' : 'Photos'}<i>.</i></h2>
               {!galleryLarge && (
                 <div class="gal__ctrl micro muted" data-reveal>
                   <span><span data-gal-count>1–{Math.min(5, d.gallery.length)}</span> / {d.gallery.length}</span>
@@ -143,8 +143,8 @@ const meta = [
         {s === 'fullset' && d.fullSet && (
           <section class="wrap blk fullset">
             <div class="gal__head">
-              <p class="micro kicker" data-reveal>{d.fullSet.label}</p>
-              <a class="micro ulink" href={`https://youtu.be/${d.fullSet.youtube}${d.fullSet.start ? `?t=${d.fullSet.start}` : ''}`} target="_blank" rel="noopener" data-reveal>Watch on YouTube ↗</a>
+              <h2 class="sec-t" data-reveal>Full set<i>.</i></h2>
+              <a class="micro ulink" title={d.fullSet.label} href={`https://youtu.be/${d.fullSet.youtube}${d.fullSet.start ? `?t=${d.fullSet.start}` : ''}`} target="_blank" rel="noopener" data-reveal>Watch on YouTube ↗</a>
             </div>
             <div class="yt" data-yt={d.fullSet.youtube} data-start={d.fullSet.start} data-reveal="media">
               {d.fullSet.poster
@@ -162,7 +162,7 @@ const meta = [
 
         {s === 'scope' && (
           <section class="wrap blk"><div class="scopeblk" data-reveal>
-              <p class="micro kicker">Scope of work</p>
+              <h2 class="sec-t">Scope of work<i>.</i></h2>
               {d.production.scope.length
                 ? <ul class="scope">{d.production.scope.map((x) => <li>{x}</li>)}</ul>
                 : <div class="slot"><span class="micro">Scope of work — to be added</span><span class="body muted">What we delivered, one line each (e.g. multicam recording, live switching, photography, reels).</span></div>}
@@ -172,14 +172,14 @@ const meta = [
 
         {s === 'bts' && (
           <section class="wrap blk">
-            <p class="micro kicker" data-reveal>Behind the scenes</p>
+            <h2 class="sec-t" data-reveal>Behind the scenes<i>.</i></h2>
             <div class="bts">{d.bts.map((b, i) => <Media item={b} ratio="4/3" delay={i * 0.08} placeholder={d.placeholder && i === 0} />)}</div>
           </section>
         )}
 
         {s === 'release' && (
           <section class="wrap blk release">
-            <p class="micro kicker" data-reveal>Official release</p>
+            <h2 class="sec-t" data-reveal>Official release<i>.</i></h2>
             {d.links.length
               ? <ul class="links" data-reveal>{d.links.map((l) => <li><a class="ulink" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a></li>)}</ul>
               : <div class="slot" data-reveal><span class="micro">Official release — links to be added</span><span class="body muted">Where the work was published: the artist's or client's post, the aftermovie on YouTube / Vimeo, press.</span></div>}
@@ -188,7 +188,7 @@ const meta = [
 
         {s === 'info' && (
           <section class="wrap blk">
-            <p class="micro kicker" data-reveal>About the client / artist</p>
+            <h2 class="sec-t" data-reveal>About<i>.</i></h2>
             <p class="body info__body" data-reveal>{d.clientInfo}</p>
           </section>
         )}
@@ -196,7 +196,7 @@ const meta = [
     ))}
 
     <section class="wrap blk">
-      <p class="micro kicker" data-reveal>Related projects</p>
+      <h2 class="sec-t" data-reveal>Related projects<i>.</i></h2>
       <div class="rel">{relatedList.map((p, i) => <ProjectCard project={p} categoryLabel={cats[p.data.category.id]} delay={i * 0.08} />)}</div>
     </section>
 
@@ -237,7 +237,12 @@ const meta = [
         label.textContent = b.dataset.label;
         btns.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
       };
-      btns.forEach((b) => b.addEventListener('click', () => select(b, true)));
+      const stage = mc.querySelector('.mc__stage');
+      btns.forEach((b) => b.addEventListener('click', () => {
+        select(b, true);
+        const r = stage.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > innerHeight) stage.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      }));
       // chapters play one after another
       if (parts) main.addEventListener('ended', () => {
         const i = btns.findIndex((x) => x.getAttribute('aria-selected') === 'true');
@@ -382,6 +387,8 @@ const meta = [
   .yt__title .display { font-size: clamp(1.25rem, 2.6vw, 2.4rem); line-height: 1; }
   .gal__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
   .gal__head .kicker { margin: 0; }
+  .mc__head, .gal__head { align-items: flex-end; margin-bottom: clamp(20px, 3vw, 36px); flex-wrap: wrap; }
+  .brief .sec-t, .scopeblk .sec-t, .release .sec-t, .blk > .sec-t { margin-bottom: clamp(20px, 3vw, 36px); }
   .gal__ctrl { display: flex; align-items: center; gap: 10px; }
   .gal__ctrl > span { margin-right: 8px; letter-spacing: 0.14em; }
   .gal__wrap { position: relative; }
@@ -447,7 +454,8 @@ const meta = [
   }
   @media (max-width: 560px) {
     .proj__meta dl { grid-template-columns: 1fr 1fr; }
-    .gal--lg, .bts, .rel { grid-template-columns: 1fr; }
+    .gal--lg, .bts { grid-template-columns: 1fr; }
+    .rel { grid-template-columns: 1fr 1fr; }
     .rel > :global(:nth-child(3)) { display: block; }
     .prod__grid { grid-template-columns: 1fr; }
     .prod__grid > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
