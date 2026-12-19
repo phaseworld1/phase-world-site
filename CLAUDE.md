@@ -18,6 +18,8 @@
   (currently the r2.dev dev URL; before launch move to a custom domain such as media.phaseworld.co — needs DNS on Cloudflare, ask Kiro first).
   Keys mirror the old paths: `projects/<slug>/multicam/part-NN.mp4`. Posters/photos stay in `public/media/projects/`.
   Encode: libx264 veryfast CRF 22, maxrate 6M, AAC 160k, +faststart, keep source resolution.
+  The preview artifact can't load remote media: `media()` in src/lib/url.js maps mediaBase → /media in PREVIEW builds and
+  scripts/preview-media.sh copies local copies from `.media-cache/` (git-ignored). Artifact cap 256 MiB total.
 - `coming-soon/index.html` — copy of the live Coming Soon page.
 
 ## Recruitment (Join the Team)
