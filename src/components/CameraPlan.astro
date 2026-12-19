@@ -5,7 +5,22 @@ interface Pin { x: number; y: number; dir?: number; fov?: number; range?: number
 interface Cam { id: string; position: string; camera: string; lens: string; shot: string; mode: string; color?: string; route?: string; pins: Pin[] }
 interface Props { plan: any }
 const { plan } = Astro.props;
-const cams: Cam[] = plan.cameras ?? [];
+// House rule, every project: the FOH box sits centred under the DJ booth, and the FOH cameras sit
+// side by side in the middle of the FOH, each aimed at the centre of the booth.
+const areas: any[] = (plan.areas ?? []).map((a: any) => ({ ...a }));
+const booth = areas.find((a) => /booth/i.test(a.label));
+const foh = areas.find((a) => /^foh$/i.test(a.label));
+const bx = booth ? booth.x + booth.w / 2 : 500, by = booth ? booth.y + booth.h / 2 : 162;
+if (booth && foh) foh.x = Math.round(bx - foh.w / 2);
+const cams: Cam[] = (plan.cameras ?? []).map((c: Cam) => ({ ...c, pins: c.pins.map((p) => ({ ...p })) }));
+const fohCams = cams.filter((c) => /^foh/i.test(c.position) && c.pins.length);
+fohCams.forEach((c, i) => {
+  const p = c.pins[0];
+  p.x = Math.round(bx + (i - (fohCams.length - 1) / 2) * 55);
+  if (foh) p.y = foh.y - 12;
+  p.dir = Math.round((Math.atan2(by - p.y, bx - p.x) * 180) / Math.PI);
+  p.range = Math.round(Math.hypot(bx - p.x, by - p.y) - 20);
+});
 const MODE = { fixed: 'Fixed', operator: 'Operator', roaming: 'Roaming', drone: 'Drone', fpv: 'FPV' } as const;
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -46,7 +61,7 @@ const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[
         <pattern id={`cpgrid-${cls}`} width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.045)" stroke-width="1" /></pattern>
       </defs>
       <rect width="1000" height={640 * k} fill={`url(#cpgrid-${cls})`} />
-      {(plan.areas ?? []).map((a: any) => (
+      {areas.map((a: any) => (
         <g class:list={['cp-area', a.style === 'solid' && 'cp-area--solid']}>
           <rect x={a.x} y={a.y * k} width={a.w} height={a.h * (k === 1 ? 1 : Math.max(1, k * 0.85))} />
           <text x={a.x + 10} y={a.y * k + (k === 1 ? 18 : 30)}>{a.label.toUpperCase()}</text>
