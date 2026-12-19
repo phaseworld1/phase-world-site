@@ -14,7 +14,7 @@ for d, _, fs in os.walk(root):
     for f in fs:
         if f.startswith('_'):
             os.rename(os.path.join(d, f), os.path.join(d, 'x' + f)); renames[f] = 'x' + f
-ATTR = re.compile(r'((?:src|href|poster|data-src|data-preview|data-full|data-poster|content)=")/(?!/)')
+ATTR = re.compile(r'((?:src|href|poster|data-src|data-preview|data-full|data-poster|content)=")/(?!/|_blob/)')
 for d, _, fs in os.walk(root):
     for f in fs:
         p = os.path.join(d, f)

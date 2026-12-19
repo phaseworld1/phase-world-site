@@ -20,7 +20,9 @@
   Keys mirror the old paths: `projects/<slug>/multicam/part-NN.mp4`. Posters/photos stay in `public/media/projects/`.
   Encode: libx264 veryfast CRF 22, maxrate 6M, AAC 160k, +faststart, keep source resolution.
   The preview artifact can't load remote media: `media()` in src/lib/url.js maps mediaBase → /media in PREVIEW builds and
-  scripts/preview-media.sh copies local copies from `.media-cache/` (git-ignored). Artifact cap 256 MiB total.
+  scripts/preview-media.sh copies local copies from `.media-cache/` (git-ignored). Artifact cap 256 MiB total, so preview videos
+  are uploaded to the artifact's asset store instead (upload_asset, 1 GiB) and listed in `src/data/preview-assets.json`
+  (/media/… path → /_blob/<id>); those are not copied. Preview copies: 540×720, CRF 28, maxrate 700k, AAC 80k.
 - `coming-soon/index.html` — copy of the live Coming Soon page.
 
 ## Recruitment (Join the Team)
