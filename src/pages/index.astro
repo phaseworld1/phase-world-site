@@ -197,8 +197,7 @@ const layout = [
   }
   @media (max-width: 560px) {
     .featured { grid-template-columns: 1fr 1fr; gap: 28px 10px; }
-    .featured :global(.f-c) { grid-column: auto; }
-    .featured :global(.f-c .media) { aspect-ratio: 4/5 !important; }
+    .featured :global(.f-c) { grid-column: 1 / -1; }
     .hero__meta { grid-template-columns: 1fr 1fr; }
     .hero__scroll { display: none; }
     .intro__points { columns: 1; }

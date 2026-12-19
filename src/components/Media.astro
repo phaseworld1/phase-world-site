@@ -1,4 +1,5 @@
 ---
+import { media } from '../lib/url.js';
 // Image or video, with lazy loading, reveal and an optional placeholder tag.
 interface Props {
   item: { src: string; alt?: string; poster?: string; ratio?: string; focus?: string };
@@ -20,8 +21,8 @@ const style = [r ? `aspect-ratio:${r}` : '', delay ? `--d:${delay}s` : '', item.
   {placeholder && <span class="ph-tag">Placeholder</span>}
   {isVideo ? (
     controls
-      ? <video src={item.src} poster={item.poster} controls playsinline preload="none" aria-label={item.alt}></video>
-      : <video data-src={item.src} poster={item.poster} muted loop playsinline preload="none" data-autoplay aria-label={item.alt}></video>
+      ? <video src={media(item.src)} poster={item.poster} controls playsinline preload="none" aria-label={item.alt}></video>
+      : <video data-src={media(item.src)} poster={item.poster} muted loop playsinline preload="none" data-autoplay aria-label={item.alt}></video>
   ) : (
     <img src={item.src} alt={item.alt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   )}

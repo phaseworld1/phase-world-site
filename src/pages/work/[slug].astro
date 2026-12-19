@@ -72,7 +72,7 @@ const meta = [
 
         {s === 'film' && (
           <section class:list={['blk', d.type === 'aftermovie' ? 'film--lead' : 'wrap']}>
-            {d.type !== 'aftermovie' && <h2 class="sec-t" data-reveal>{d.type === 'commercial' ? 'Campaign film' : 'Film'}</h2>}
+            <h2 class="sec-t" data-reveal>{d.type === 'commercial' ? 'Campaign film' : d.type === 'aftermovie' ? 'Aftermovie' : 'Film'}</h2>
             {d.films.map((f) => (
               <figure class="film">
                 <Media item={f} ratio="16/9" controls placeholder={d.placeholder} />
@@ -370,6 +370,7 @@ const meta = [
   .info__body { max-width: 62ch; }
 
   .film--lead { padding-top: clamp(40px, 5vw, 80px); padding-inline: var(--pad-x); }
+  .film--lead > .sec-t { margin-bottom: clamp(20px, 3vw, 36px); }
   .film + .film { margin-top: var(--gap); }
   .film { margin: 0; }
   .film figcaption { padding-top: 12px; }

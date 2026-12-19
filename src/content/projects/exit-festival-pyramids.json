@@ -1,0 +1,259 @@
+{
+  "title": "EXIT Festival — Pyramids",
+  "name": "EXIT Festival",
+  "place": "Pyramids — Egypt",
+  "placeholder": false,
+  "status": "published",
+  "featured": true,
+  "order": 2,
+  "type": "aftermovie",
+  "category": "nightlife-festivals",
+  "client": "PLUS",
+  "artist": "",
+  "location": "Pyramids of Giza, Egypt",
+  "year": "2026",
+  "date": "9–10 Oct 2026",
+  "summary": "Aftermovie and photography for EXIT Festival at the Pyramids of Giza.",
+  "overview": "",
+  "cover": {
+    "src": "/media/projects/exit-festival-pyramids/cover-loop.mp4",
+    "poster": "/media/projects/exit-festival-pyramids/cover.webp",
+    "alt": "EXIT Festival at the Pyramids of Giza"
+  },
+  "hero": {
+    "src": "/media/projects/exit-festival-pyramids/cover-loop.mp4",
+    "poster": "/media/projects/exit-festival-pyramids/cover.webp",
+    "alt": "EXIT Festival at the Pyramids of Giza"
+  },
+  "production": {
+    "type": "Aftermovie + Photography",
+    "scope": [],
+    "equipment": [],
+    "details": [],
+    "crew": []
+  },
+  "films": [
+    {
+      "title": "Starlight — Love Wins, Always",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/exit-festival-pyramids/aftermovie.mp4",
+      "poster": "/media/projects/exit-festival-pyramids/film-poster.webp",
+      "alt": "Starlight — Love Wins, Always (aftermovie)"
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-01.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 1",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-02.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 2",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-03.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 3",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-04.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 4",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-05.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 5",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-06.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 6",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-07.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 7",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-08.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 8",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-09.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 9",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-10.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 10",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-11.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 11",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-12.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 12",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-13.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 13",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-14.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 14",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-15.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 15",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-16.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 16",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-17.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 17",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-18.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 18",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-19.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 19",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-20.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 20",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-21.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 21",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-22.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 22",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-23.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 23",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-24.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 24",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-25.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 25",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-26.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 26",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-27.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 27",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-28.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 28",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-29.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 29",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-30.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 30",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-31.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 31",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-32.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 32",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-33.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 33",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-34.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 34",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-35.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 35",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-36.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 36",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-37.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 37",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-38.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 38",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-39.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 39",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-40.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 40",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-41.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 41",
+      "ratio": "4/5"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/photo-42.webp",
+      "alt": "EXIT Festival at the Pyramids of Giza — photo 42",
+      "ratio": "4/5"
+    }
+  ],
+  "angles": [],
+  "bts": [],
+  "clientInfo": "",
+  "links": []
+}
