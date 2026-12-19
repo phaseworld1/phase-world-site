@@ -20,9 +20,9 @@
     "alt": "Black Coffee in Cairo"
   },
   "hero": {
-    "src": "/media/projects/black-coffee-cairo/photo-03.webp",
+    "src": "/media/projects/black-coffee-cairo/photo-09.webp",
     "alt": "Black Coffee in Cairo — the full venue",
-    "focus": "50% 45%"
+    "focus": "50% 50%"
   },
   "production": {
     "type": "Multicam + Photography",
@@ -295,8 +295,8 @@
     "marks": [
       {
         "label": "Dancefloor",
-        "x": 700,
-        "y": 420
+        "x": 690,
+        "y": 400
       },
       {
         "label": "Barrier",
@@ -304,7 +304,7 @@
         "y": 256
       }
     ],
-    "roaming": "M330 345 C 395 345, 415 400, 380 432 S 285 450, 270 405 S 290 345, 330 345",
+    "roaming": "M260 300 C 420 278, 640 282, 780 310 S 830 430, 700 450 S 470 455, 330 442 S 205 365, 260 300",
     "cameras": [
       {
         "id": "C1",
@@ -316,11 +316,11 @@
         "color": "#ff4d6d",
         "pins": [
           {
-            "x": 580,
+            "x": 392,
             "y": 162,
-            "dir": -160,
+            "dir": -12,
             "fov": 60,
-            "range": 48
+            "range": 52
           }
         ]
       },
@@ -334,9 +334,9 @@
         "color": "#ff9f43",
         "pins": [
           {
-            "x": 465,
+            "x": 525,
             "y": 458,
-            "dir": -83,
+            "dir": -95,
             "fov": 10,
             "range": 262
           }
@@ -383,25 +383,44 @@
         "position": "Dancefloor — roaming",
         "camera": "Sony FX3 / A7S III",
         "lens": "",
-        "shot": "Inside the crowd",
+        "shot": "Moving across the whole dancefloor",
         "mode": "roaming",
         "color": "#3ee08f",
         "pins": [
           {
-            "x": 330,
-            "y": 345,
-            "dir": -70,
+            "x": 260,
+            "y": 300,
+            "dir": -30,
             "fov": 55,
             "range": 70
           }
         ]
       },
       {
+        "id": "C6",
+        "position": "Barrier — moving along the front",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "70–200mm",
+        "shot": "Close on Black Coffee",
+        "mode": "operator",
+        "color": "#4dd6ff",
+        "pins": [
+          {
+            "x": 610,
+            "y": 224,
+            "dir": -150,
+            "fov": 12,
+            "range": 130
+          }
+        ],
+        "route": "M330 224 H710"
+      },
+      {
         "id": "D1",
         "position": "Over the venue",
         "camera": "DJI Inspire 3",
         "lens": "Aerial",
-        "shot": "Pyramids, venue, crowd",
+        "shot": "Venue, stage, crowd",
         "mode": "drone",
         "color": "#a78bfa",
         "pins": [
@@ -430,5 +449,17 @@
   },
   "bts": [],
   "clientInfo": "",
-  "links": []
+  "links": [],
+  "sections": [
+    "brief",
+    "angles",
+    "fullset",
+    "film",
+    "plan",
+    "gallery",
+    "scope",
+    "bts",
+    "release",
+    "info"
+  ]
 }

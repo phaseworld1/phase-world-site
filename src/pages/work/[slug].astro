@@ -25,7 +25,7 @@ const ORDER = {
   aftermovie: ['film', 'stills', 'fullset', 'brief', 'gallery', 'plan', 'scope', 'bts', 'release', 'info'],
   commercial: ['brief', 'film', 'stills', 'fullset', 'gallery', 'plan', 'scope', 'bts', 'release', 'info'],
 };
-const sections = ORDER[d.type].filter((s) => ({
+const sections = (d.sections ?? ORDER[d.type]).filter((s) => ({
   brief: true, scope: true, release: true, stills: d.stills.length > 0, fullset: !!d.fullSet, gallery: d.gallery.length > 0, film: d.films.length > 0, angles: d.angles.length > 0,
   plan: !!d.cameraPlan?.cameras?.length, bts: d.bts.length > 0, info: !!d.clientInfo,
 }[s]));

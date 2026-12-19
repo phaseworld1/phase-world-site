@@ -2,7 +2,7 @@
 // Camera plan: venue drawing + camera table, from a project's `cameraPlan` data.
 // Plan coordinates live on a 1000 x 640 board. Hovering a row highlights that camera.
 interface Pin { x: number; y: number; dir?: number; fov?: number; range?: number }
-interface Cam { id: string; position: string; camera: string; lens: string; shot: string; mode: string; color?: string; pins: Pin[] }
+interface Cam { id: string; position: string; camera: string; lens: string; shot: string; mode: string; color?: string; route?: string; pins: Pin[] }
 interface Props { plan: any }
 const { plan } = Astro.props;
 const cams: Cam[] = plan.cameras ?? [];
@@ -58,6 +58,7 @@ const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[
 
       {cams.map((c, ci) => (
         <g class="cp-cam" data-cam={c.id} data-mode={c.mode} style={`--c:${col(c, ci)}`}>
+          {c.route && <path class="cp-route cp-route--cam" d={c.route} transform={`scale(1 ${k})`} vector-effect="non-scaling-stroke" />}
           {c.mode !== 'drone' && c.mode !== 'fpv' && c.pins.map((p) => <path class="cp-cone" d={coneK(p, k)} />)}
           {c.pins.map((p) => (
             c.mode === 'drone' || c.mode === 'fpv' ? (
@@ -137,6 +138,7 @@ const counts = Object.entries(cams.reduce((m: Record<string, number>, c) => ((m[
   .cp-area--solid text { fill: #050505; }
   .cp-mark { fill: rgba(255, 255, 255, 0.34); font-size: 11px; letter-spacing: 0.22em; }
   .cp-route { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.2; stroke-dasharray: 4 6; }
+  .cp-route--cam { stroke: var(--c); stroke-opacity: 0.75; stroke-width: 1.6; }
   .cp-line { fill: none; stroke: rgba(255, 255, 255, 0.4); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
   .cp-cone { fill: var(--c); fill-opacity: 0.09; stroke: var(--c); stroke-opacity: 0.5; stroke-width: 1; transition: fill-opacity 0.4s, stroke-opacity 0.4s; }
   .cp-pin circle { fill: #050505; stroke: var(--c); stroke-width: 1.8; transition: fill 0.4s; }

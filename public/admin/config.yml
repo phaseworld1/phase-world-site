@@ -132,6 +132,7 @@ collections:
               - { label: Lens, name: lens, widget: string, required: false }
               - { label: Shot, name: shot, widget: string, required: false }
               - { label: Mode, name: mode, widget: select, options: [fixed, operator, roaming, drone, fpv] }
+              - { label: Route it moved along (SVG path), name: route, widget: string, required: false }
               - label: Spots on the plan
                 name: pins
                 widget: list

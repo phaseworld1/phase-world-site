@@ -74,8 +74,10 @@ const projects = defineCollection({
         mode: z.enum(['fixed', 'operator', 'roaming', 'drone', 'fpv']),
         color: z.string().optional(), // pin / cone colour; falls back to the plan palette
         pins: z.array(z.object({ x: z.number(), y: z.number(), dir: z.number().default(-90), fov: z.number().default(50), range: z.number().default(200) })),
+        route: z.string().optional(), // SVG path this camera moved along, drawn in its colour
       })).default([]),
     }).optional(),
+    sections: z.array(z.string()).optional(), // override the page order of this project's type
     clientInfo: z.string().default(''),
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
   }),
