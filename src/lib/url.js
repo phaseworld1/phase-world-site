@@ -6,4 +6,8 @@ export function href(path = '/') {
   if (!clean) return PREVIEW ? '/index.html' : '/';
   return PREVIEW ? `${clean}.html` : `${clean}/`;
 }
-export const media = (src) => src; // hook for a future CDN / image service
+import site from '../data/site.json';
+// Videos live on Cloudflare R2 (site.mediaBase). The private preview artifact can only play its own
+// files, so the preview build points them back to /media/… and ships local copies (scripts/preview-media.sh).
+export const media = (src = '') =>
+  PREVIEW && site.mediaBase && src.startsWith(site.mediaBase) ? '/media' + src.slice(site.mediaBase.length) : src;

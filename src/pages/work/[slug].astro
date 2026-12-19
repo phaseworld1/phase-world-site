@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import CameraPlan from '../../components/CameraPlan.astro';
-import { href } from '../../lib/url.js';
+import { href, media } from '../../lib/url.js';
 
 export async function getStaticPaths() {
   const all = (await getCollection('projects', (p) => p.data.status === 'published')).sort((a, b) => a.data.order - b.data.order);
@@ -92,17 +92,17 @@ const meta = [
               <div class="mc__stage media" data-reveal="media" style={`aspect-ratio:${mcRatio}`}>
                 {d.placeholder && <span class="ph-tag">Placeholder</span>}
                 {isParts
-                  ? <video data-mc-main src={d.angles[0].src} poster={d.angles[0].poster} controls playsinline preload="metadata"></video>
-                  : <video data-mc-main src={d.angles[0].src} poster={d.angles[0].poster} muted loop playsinline autoplay preload="metadata"></video>}
+                  ? <video data-mc-main src={media(d.angles[0].src)} poster={d.angles[0].poster} controls playsinline preload="metadata"></video>
+                  : <video data-mc-main src={media(d.angles[0].src)} poster={d.angles[0].poster} muted loop playsinline autoplay preload="metadata"></video>}
                 <span class="mc__live micro"><i></i><span data-mc-label>{d.angles[0].label}</span></span>
               </div>
               <div class="mc__angles" role="tablist">
                 {d.angles.map((a, i) => (
-                  <button type="button" class="mc__angle" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-src={a.src} data-poster={a.poster} data-label={a.label}>
+                  <button type="button" class="mc__angle" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-src={media(a.src)} data-poster={a.poster} data-label={a.label}>
                     <span class="media" style={`aspect-ratio:${a.ratio ?? mcRatio}`}>
                       {isParts && a.poster
                         ? <img src={a.poster} alt="" loading="lazy" decoding="async" />
-                        : <video data-src={a.src} poster={a.poster} muted loop playsinline preload="none" data-autoplay></video>}
+                        : <video data-src={media(a.src)} poster={a.poster} muted loop playsinline preload="none" data-autoplay></video>}
                     </span>
                     <span class="micro">{a.label}</span>
                   </button>
