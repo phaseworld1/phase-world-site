@@ -85,77 +85,77 @@
   "angles": [
     {
       "label": "01 — Intro",
-      "src": "/media/projects/tiesto-pyramids/multicam/part-01.mp4",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/tiesto-pyramids/multicam/part-01.mp4",
       "poster": "/media/projects/tiesto-pyramids/multicam/part-01.webp",
       "ratio": "3/4",
       "alt": "Multicam part 1"
     },
     {
       "label": "02",
-      "src": "/media/projects/tiesto-pyramids/multicam/part-02.mp4",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/tiesto-pyramids/multicam/part-02.mp4",
       "poster": "/media/projects/tiesto-pyramids/multicam/part-02.webp",
       "ratio": "3/4",
       "alt": "Multicam part 2"
     },
     {
       "label": "03",
-      "src": "/media/projects/tiesto-pyramids/multicam/part-03.mp4",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/tiesto-pyramids/multicam/part-03.mp4",
       "poster": "/media/projects/tiesto-pyramids/multicam/part-03.webp",
       "ratio": "3/4",
       "alt": "Multicam part 3"
     },
     {
       "label": "04",
-      "src": "/media/projects/tiesto-pyramids/multicam/part-04.mp4",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/tiesto-pyramids/multicam/part-04.mp4",
       "poster": "/media/projects/tiesto-pyramids/multicam/part-04.webp",
       "ratio": "3/4",
       "alt": "Multicam part 4"
     },
     {
       "label": "05",
-      "src": "/media/projects/tiesto-pyramids/multicam/part-05.mp4",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/tiesto-pyramids/multicam/part-05.mp4",
       "poster": "/media/projects/tiesto-pyramids/multicam/part-05.webp",
       "ratio": "3/4",
       "alt": "Multicam part 5"
     },
     {
       "label": "06",
-      "src": "/media/projects/tiesto-pyramids/multicam/part-06.mp4",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/tiesto-pyramids/multicam/part-06.mp4",
       "poster": "/media/projects/tiesto-pyramids/multicam/part-06.webp",
       "ratio": "3/4",
       "alt": "Multicam part 6"
     },
     {
       "label": "07",
-      "src": "/media/projects/tiesto-pyramids/multicam/part-07.mp4",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/tiesto-pyramids/multicam/part-07.mp4",
       "poster": "/media/projects/tiesto-pyramids/multicam/part-07.webp",
       "ratio": "3/4",
       "alt": "Multicam part 7"
     },
     {
       "label": "08",
-      "src": "/media/projects/tiesto-pyramids/multicam/part-08.mp4",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/tiesto-pyramids/multicam/part-08.mp4",
       "poster": "/media/projects/tiesto-pyramids/multicam/part-08.webp",
       "ratio": "3/4",
       "alt": "Multicam part 8"
     },
     {
       "label": "09",
-      "src": "/media/projects/tiesto-pyramids/multicam/part-09.mp4",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/tiesto-pyramids/multicam/part-09.mp4",
       "poster": "/media/projects/tiesto-pyramids/multicam/part-09.webp",
       "ratio": "3/4",
       "alt": "Multicam part 9"
     },
     {
       "label": "10",
-      "src": "/media/projects/tiesto-pyramids/multicam/part-10.mp4",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/tiesto-pyramids/multicam/part-10.mp4",
       "poster": "/media/projects/tiesto-pyramids/multicam/part-10.webp",
       "ratio": "3/4",
       "alt": "Multicam part 10"
     },
     {
       "label": "11 — Outro",
-      "src": "/media/projects/tiesto-pyramids/multicam/part-11.mp4",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/tiesto-pyramids/multicam/part-11.mp4",
       "poster": "/media/projects/tiesto-pyramids/multicam/part-11.webp",
       "ratio": "3/4",
       "alt": "Multicam part 11"
