@@ -47,6 +47,7 @@ const projects = defineCollection({
     }).default({}),
     gallery: z.array(mediaItem).default([]),
     stills: z.array(mediaItem).default([]), // frames from the film, shown as a row under it
+    filmsTitle: z.string().optional(), // heading of the films section, e.g. "Drone show"
     films: z.array(mediaItem.extend({ title: z.string().default('') })).default([]),
     angles: z.array(mediaItem.extend({ label: z.string() })).default([]),
     anglesNoun: z.string().default('angles'), // e.g. "parts" for a set cut into chapters

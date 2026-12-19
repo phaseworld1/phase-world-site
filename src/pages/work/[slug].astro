@@ -77,10 +77,10 @@ const meta = [
 
         {s === 'film' && (
           <section class="wrap blk">
-            <h2 class="sec-t" data-reveal>{d.type === 'commercial' ? 'Campaign film' : (d.type === 'aftermovie' || /aftermovie/i.test(d.production.type)) ? 'Aftermovie' : 'Film'}</h2>
+            <h2 class="sec-t" data-reveal>{d.filmsTitle || (d.type === 'commercial' ? 'Campaign film' : (d.type === 'aftermovie' || /aftermovie/i.test(d.production.type)) ? 'Aftermovie' : 'Film')}</h2>
             {d.films.map((f) => (
-              <figure class="film">
-                <Media item={f} ratio="16/9" controls placeholder={d.placeholder} />
+              <figure class:list={['film', f.ratio && /^9\/16$/.test(f.ratio) && 'film--tall']}>
+                <Media item={f} ratio={f.ratio || '16/9'} controls placeholder={d.placeholder} />
                 {f.title && <figcaption class="micro muted">{f.title}</figcaption>}
               </figure>
             ))}
@@ -379,6 +379,7 @@ const meta = [
   .film--lead > .sec-t { margin-bottom: clamp(20px, 3vw, 36px); }
   .film + .film { margin-top: var(--gap); }
   .film { margin: 0; max-width: min(100%, calc(78svh * 16 / 9)); } /* whole film fits on a laptop screen */
+  .film--tall { max-width: min(100%, calc(78svh * 9 / 16)); }
   .film figcaption { padding-top: 12px; }
   .film :global(video) { background: #000; }
 

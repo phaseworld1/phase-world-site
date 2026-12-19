@@ -1,0 +1,604 @@
+{
+  "title": "Who Made Who — The Moment",
+  "name": "Who Made Who",
+  "place": "Ain El Sokhna — Egypt",
+  "placeholder": false,
+  "status": "published",
+  "featured": true,
+  "order": 6,
+  "type": "multicam",
+  "category": "nightlife-festivals",
+  "client": "PLUS",
+  "artist": "Who Made Who",
+  "location": "Ain El Sokhna, Egypt",
+  "year": "2026",
+  "date": "21 Mar 2026",
+  "summary": "Multicam, drone show and photography for Who Made Who's The Moment in Ain El Sokhna.",
+  "overview": "",
+  "cover": {
+    "src": "/media/projects/who-made-who-the-moment/cover.webp",
+    "alt": "Who Made Who — The Moment in Ain El Sokhna"
+  },
+  "hero": {
+    "src": "/media/projects/who-made-who-the-moment/cover.webp",
+    "alt": "Who Made Who — The Moment in Ain El Sokhna",
+    "focus": "50% 45%"
+  },
+  "production": {
+    "type": "Multicam + Photography",
+    "scope": [],
+    "equipment": [],
+    "details": [],
+    "crew": []
+  },
+  "gallery": [
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-01.webp",
+      "alt": "Who Made Who — The Moment, photo 1"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-02.webp",
+      "alt": "Who Made Who — The Moment, photo 2"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-03.webp",
+      "alt": "Who Made Who — The Moment, photo 3"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-04.webp",
+      "alt": "Who Made Who — The Moment, photo 4"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-05.webp",
+      "alt": "Who Made Who — The Moment, photo 5"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-06.webp",
+      "alt": "Who Made Who — The Moment, photo 6"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-07.webp",
+      "alt": "Who Made Who — The Moment, photo 7"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-08.webp",
+      "alt": "Who Made Who — The Moment, photo 8"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-09.webp",
+      "alt": "Who Made Who — The Moment, photo 9"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-10.webp",
+      "alt": "Who Made Who — The Moment, photo 10"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-11.webp",
+      "alt": "Who Made Who — The Moment, photo 11"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-12.webp",
+      "alt": "Who Made Who — The Moment, photo 12"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-13.webp",
+      "alt": "Who Made Who — The Moment, photo 13"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-14.webp",
+      "alt": "Who Made Who — The Moment, photo 14"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-15.webp",
+      "alt": "Who Made Who — The Moment, photo 15"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-16.webp",
+      "alt": "Who Made Who — The Moment, photo 16"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-17.webp",
+      "alt": "Who Made Who — The Moment, photo 17"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-18.webp",
+      "alt": "Who Made Who — The Moment, photo 18"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-19.webp",
+      "alt": "Who Made Who — The Moment, photo 19"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-20.webp",
+      "alt": "Who Made Who — The Moment, photo 20"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-21.webp",
+      "alt": "Who Made Who — The Moment, photo 21"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-22.webp",
+      "alt": "Who Made Who — The Moment, photo 22"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-23.webp",
+      "alt": "Who Made Who — The Moment, photo 23"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-24.webp",
+      "alt": "Who Made Who — The Moment, photo 24"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-25.webp",
+      "alt": "Who Made Who — The Moment, photo 25"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-26.webp",
+      "alt": "Who Made Who — The Moment, photo 26"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-27.webp",
+      "alt": "Who Made Who — The Moment, photo 27"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-28.webp",
+      "alt": "Who Made Who — The Moment, photo 28"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-29.webp",
+      "alt": "Who Made Who — The Moment, photo 29"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-30.webp",
+      "alt": "Who Made Who — The Moment, photo 30"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-31.webp",
+      "alt": "Who Made Who — The Moment, photo 31"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-32.webp",
+      "alt": "Who Made Who — The Moment, photo 32"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-33.webp",
+      "alt": "Who Made Who — The Moment, photo 33"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-34.webp",
+      "alt": "Who Made Who — The Moment, photo 34"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-35.webp",
+      "alt": "Who Made Who — The Moment, photo 35"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-36.webp",
+      "alt": "Who Made Who — The Moment, photo 36"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-37.webp",
+      "alt": "Who Made Who — The Moment, photo 37"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-38.webp",
+      "alt": "Who Made Who — The Moment, photo 38"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-39.webp",
+      "alt": "Who Made Who — The Moment, photo 39"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-40.webp",
+      "alt": "Who Made Who — The Moment, photo 40"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-41.webp",
+      "alt": "Who Made Who — The Moment, photo 41"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-42.webp",
+      "alt": "Who Made Who — The Moment, photo 42"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-43.webp",
+      "alt": "Who Made Who — The Moment, photo 43"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-44.webp",
+      "alt": "Who Made Who — The Moment, photo 44"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-45.webp",
+      "alt": "Who Made Who — The Moment, photo 45"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-46.webp",
+      "alt": "Who Made Who — The Moment, photo 46"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-47.webp",
+      "alt": "Who Made Who — The Moment, photo 47"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-48.webp",
+      "alt": "Who Made Who — The Moment, photo 48"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-49.webp",
+      "alt": "Who Made Who — The Moment, photo 49"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-50.webp",
+      "alt": "Who Made Who — The Moment, photo 50"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-51.webp",
+      "alt": "Who Made Who — The Moment, photo 51"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-52.webp",
+      "alt": "Who Made Who — The Moment, photo 52"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-53.webp",
+      "alt": "Who Made Who — The Moment, photo 53"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-54.webp",
+      "alt": "Who Made Who — The Moment, photo 54"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-55.webp",
+      "alt": "Who Made Who — The Moment, photo 55"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-56.webp",
+      "alt": "Who Made Who — The Moment, photo 56"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-57.webp",
+      "alt": "Who Made Who — The Moment, photo 57"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-58.webp",
+      "alt": "Who Made Who — The Moment, photo 58"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-59.webp",
+      "alt": "Who Made Who — The Moment, photo 59"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-60.webp",
+      "alt": "Who Made Who — The Moment, photo 60"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-61.webp",
+      "alt": "Who Made Who — The Moment, photo 61"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-62.webp",
+      "alt": "Who Made Who — The Moment, photo 62"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-63.webp",
+      "alt": "Who Made Who — The Moment, photo 63"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-64.webp",
+      "alt": "Who Made Who — The Moment, photo 64"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-65.webp",
+      "alt": "Who Made Who — The Moment, photo 65"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-66.webp",
+      "alt": "Who Made Who — The Moment, photo 66"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-67.webp",
+      "alt": "Who Made Who — The Moment, photo 67"
+    },
+    {
+      "src": "/media/projects/who-made-who-the-moment/photo-68.webp",
+      "alt": "Who Made Who — The Moment, photo 68"
+    }
+  ],
+  "filmsTitle": "Drone show",
+  "films": [
+    {
+      "title": "Drone show",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/who-made-who-the-moment/drone-show.mp4",
+      "poster": "/media/projects/who-made-who-the-moment/drone-poster.webp",
+      "ratio": "9/16",
+      "alt": "Drone show at The Moment"
+    }
+  ],
+  "stills": [],
+  "anglesNoun": "parts",
+  "angles": [
+    {
+      "label": "01 — Intro",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/who-made-who-the-moment/multicam/part-01.mp4",
+      "poster": "/media/projects/who-made-who-the-moment/multicam/part-01.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 1"
+    },
+    {
+      "label": "02 — Never Alone",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/who-made-who-the-moment/multicam/part-02.mp4",
+      "poster": "/media/projects/who-made-who-the-moment/multicam/part-02.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 2"
+    },
+    {
+      "label": "03",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/who-made-who-the-moment/multicam/part-03.mp4",
+      "poster": "/media/projects/who-made-who-the-moment/multicam/part-03.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 3"
+    },
+    {
+      "label": "04 — Flying Away With You",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/who-made-who-the-moment/multicam/part-04.mp4",
+      "poster": "/media/projects/who-made-who-the-moment/multicam/part-04.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 4"
+    },
+    {
+      "label": "05 — Feel Me",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/who-made-who-the-moment/multicam/part-05.mp4",
+      "poster": "/media/projects/who-made-who-the-moment/multicam/part-05.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 5"
+    },
+    {
+      "label": "06 — We Could Be Lost",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/who-made-who-the-moment/multicam/part-06.mp4",
+      "poster": "/media/projects/who-made-who-the-moment/multicam/part-06.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 6"
+    },
+    {
+      "label": "07 — All the Love",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/who-made-who-the-moment/multicam/part-07.mp4",
+      "poster": "/media/projects/who-made-who-the-moment/multicam/part-07.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 7"
+    },
+    {
+      "label": "08",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/who-made-who-the-moment/multicam/part-08.mp4",
+      "poster": "/media/projects/who-made-who-the-moment/multicam/part-08.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 8"
+    },
+    {
+      "label": "09 — Closer",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/who-made-who-the-moment/multicam/part-09.mp4",
+      "poster": "/media/projects/who-made-who-the-moment/multicam/part-09.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 9"
+    },
+    {
+      "label": "10 — Miracle",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/who-made-who-the-moment/multicam/part-10.mp4",
+      "poster": "/media/projects/who-made-who-the-moment/multicam/part-10.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 10"
+    },
+    {
+      "label": "11 — Love Will",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/who-made-who-the-moment/multicam/part-11.mp4",
+      "poster": "/media/projects/who-made-who-the-moment/multicam/part-11.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 11"
+    }
+  ],
+  "cameraPlan": {
+    "placeholder": false,
+    "title": "Main stage",
+    "intro": "",
+    "areas": [
+      {
+        "label": "Stage",
+        "x": 300,
+        "y": 28,
+        "w": 400,
+        "h": 84,
+        "style": "box"
+      },
+      {
+        "label": "DJ booth",
+        "x": 400,
+        "y": 140,
+        "w": 200,
+        "h": 44,
+        "style": "solid"
+      },
+      {
+        "label": "FOH",
+        "x": 430,
+        "y": 470,
+        "w": 180,
+        "h": 44,
+        "style": "box"
+      }
+    ],
+    "lines": [
+      {
+        "label": "Barrier",
+        "d": "M300 252 H740"
+      }
+    ],
+    "marks": [
+      {
+        "label": "Dancefloor",
+        "x": 690,
+        "y": 400
+      },
+      {
+        "label": "Barrier",
+        "x": 262,
+        "y": 256
+      }
+    ],
+    "roaming": "M260 300 C 420 278, 640 282, 780 310 S 830 430, 700 450 S 470 455, 330 442 S 205 365, 260 300",
+    "cameras": [
+      {
+        "id": "C1",
+        "position": "DJ booth — on the mixer table",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "10mm",
+        "shot": "DJ close from the deck",
+        "mode": "fixed",
+        "color": "#ff4d6d",
+        "pins": [
+          {
+            "x": 392,
+            "y": 162,
+            "dir": -12,
+            "fov": 60,
+            "range": 52
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "position": "FOH — close",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "70–200mm",
+        "shot": "Tight on the artist",
+        "mode": "fixed",
+        "color": "#ff9f43",
+        "pins": [
+          {
+            "x": 525,
+            "y": 458,
+            "dir": -95,
+            "fov": 10,
+            "range": 262
+          }
+        ]
+      },
+      {
+        "id": "C3",
+        "position": "FOH — wide",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "16–35mm",
+        "shot": "Full stage + crowd",
+        "mode": "fixed",
+        "color": "#b8f34a",
+        "pins": [
+          {
+            "x": 575,
+            "y": 458,
+            "dir": -99,
+            "fov": 52,
+            "range": 262
+          }
+        ]
+      },
+      {
+        "id": "C4",
+        "position": "Behind the DJ",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "10mm",
+        "shot": "DJ's back, crowd in front",
+        "mode": "fixed",
+        "color": "#ff5fd2",
+        "pins": [
+          {
+            "x": 500,
+            "y": 100,
+            "dir": 90,
+            "fov": 80,
+            "range": 100
+          }
+        ]
+      },
+      {
+        "id": "C5",
+        "position": "Dancefloor — roaming",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "",
+        "shot": "Moving across the whole dancefloor",
+        "mode": "roaming",
+        "color": "#3ee08f",
+        "pins": [
+          {
+            "x": 260,
+            "y": 300,
+            "dir": -30,
+            "fov": 55,
+            "range": 70
+          }
+        ]
+      },
+      {
+        "id": "C6",
+        "position": "Barrier — moving along the front",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "70–200mm",
+        "shot": "Close on the artist",
+        "mode": "operator",
+        "color": "#4dd6ff",
+        "pins": [
+          {
+            "x": 610,
+            "y": 224,
+            "dir": -150,
+            "fov": 12,
+            "range": 130
+          }
+        ],
+        "route": "M330 224 H710"
+      },
+      {
+        "id": "D1",
+        "position": "Over the venue",
+        "camera": "DJI Inspire 3",
+        "lens": "Aerial",
+        "shot": "Venue, stage, crowd",
+        "mode": "drone",
+        "color": "#a78bfa",
+        "pins": [
+          {
+            "x": 330,
+            "y": 548
+          }
+        ]
+      },
+      {
+        "id": "F1",
+        "position": "Fly-through",
+        "camera": "FPV — DJI Avata",
+        "lens": "FPV",
+        "shot": "Fly-through crowd + stage",
+        "mode": "fpv",
+        "color": "#e879f9",
+        "pins": [
+          {
+            "x": 680,
+            "y": 548
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    "brief",
+    "angles",
+    "plan",
+    "film",
+    "gallery",
+    "scope",
+    "bts",
+    "release",
+    "info"
+  ],
+  "bts": [],
+  "clientInfo": "",
+  "links": []
+}
