@@ -29,7 +29,8 @@ const projects = defineCollection({
     artist: z.string().default(''),
     location: z.string().default(''),
     name: z.string().default(''),  // short name on cards, e.g. "Tiësto" (falls back to title)
-    place: z.string().default(''), // short place on cards, e.g. "Pyramids — Egypt" (falls back to location)
+    place: z.string().default(''),
+    cardZoom: z.number().optional(), // zoom the cover on cards only (e.g. 1.15), not on the project page // short place on cards, e.g. "Pyramids — Egypt" (falls back to location)
     year: z.string().default(''),
     date: z.string().default(''),
     summary: z.string().default(''),

@@ -135,5 +135,6 @@
   "angles": [],
   "bts": [],
   "clientInfo": "",
-  "links": []
+  "links": [],
+  "cardZoom": 1.18
 }

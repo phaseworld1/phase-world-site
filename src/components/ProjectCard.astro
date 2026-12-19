@@ -6,7 +6,7 @@ const { project, categoryLabel, ratio = '4/5', size = '', delay = 0 } = Astro.pr
 const d = project.data;
 ---
 <article class:list={['pcard', size]} data-category={d.category.id}>
-  <a href={href(`/work/${project.id}`)} class="pcard__link">
+  <a href={href(`/work/${project.id}`)} class="pcard__link" style={d.cardZoom ? `--cz:${d.cardZoom}` : undefined}>
     <Media item={d.cover} ratio={ratio} placeholder={d.placeholder} delay={delay} />
     <div class="pcard__meta">
       <h3 class="pcard__title">{d.name || d.title}</h3>
@@ -17,6 +17,7 @@ const d = project.data;
   </a>
 </article>
 <style>
+  .pcard__link :global(.media img) { scale: var(--cz, 1); }
   .pcard__link { display: block; }
   .pcard :global(.media) { transition: transform 1.2s var(--ease); }
   .pcard :global(.media img), .pcard :global(.media video) { transition: transform 1.6s var(--ease), filter 0.8s ease, opacity 0.8s ease; filter: grayscale(0.15) brightness(0.86); }
