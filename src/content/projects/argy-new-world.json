@@ -229,9 +229,9 @@
   "sections": [
     "brief",
     "angles",
+    "plan",
     "film",
     "stills",
-    "plan",
     "gallery",
     "scope",
     "bts",
@@ -240,5 +240,196 @@
   ],
   "bts": [],
   "clientInfo": "",
-  "links": []
+  "links": [],
+  "cameraPlan": {
+    "placeholder": false,
+    "title": "Main stage",
+    "intro": "",
+    "areas": [
+      {
+        "label": "Stage",
+        "x": 300,
+        "y": 28,
+        "w": 400,
+        "h": 84,
+        "style": "box"
+      },
+      {
+        "label": "DJ booth",
+        "x": 400,
+        "y": 140,
+        "w": 200,
+        "h": 44,
+        "style": "solid"
+      },
+      {
+        "label": "FOH",
+        "x": 430,
+        "y": 470,
+        "w": 180,
+        "h": 44,
+        "style": "box"
+      }
+    ],
+    "lines": [
+      {
+        "label": "Barrier",
+        "d": "M300 252 H740"
+      }
+    ],
+    "marks": [
+      {
+        "label": "Dancefloor",
+        "x": 690,
+        "y": 400
+      },
+      {
+        "label": "Barrier",
+        "x": 262,
+        "y": 256
+      }
+    ],
+    "roaming": "M260 300 C 420 278, 640 282, 780 310 S 830 430, 700 450 S 470 455, 330 442 S 205 365, 260 300",
+    "cameras": [
+      {
+        "id": "C1",
+        "position": "DJ booth — on the mixer table",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "10mm",
+        "shot": "DJ close from the deck",
+        "mode": "fixed",
+        "color": "#ff4d6d",
+        "pins": [
+          {
+            "x": 392,
+            "y": 162,
+            "dir": -12,
+            "fov": 60,
+            "range": 52
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "position": "FOH — close",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "70–200mm",
+        "shot": "Tight on the artist",
+        "mode": "fixed",
+        "color": "#ff9f43",
+        "pins": [
+          {
+            "x": 525,
+            "y": 458,
+            "dir": -95,
+            "fov": 10,
+            "range": 262
+          }
+        ]
+      },
+      {
+        "id": "C3",
+        "position": "FOH — wide",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "16–35mm",
+        "shot": "Full stage + crowd",
+        "mode": "fixed",
+        "color": "#b8f34a",
+        "pins": [
+          {
+            "x": 575,
+            "y": 458,
+            "dir": -99,
+            "fov": 52,
+            "range": 262
+          }
+        ]
+      },
+      {
+        "id": "C4",
+        "position": "Behind the DJ",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "10mm",
+        "shot": "DJ's back, crowd in front",
+        "mode": "fixed",
+        "color": "#ff5fd2",
+        "pins": [
+          {
+            "x": 500,
+            "y": 100,
+            "dir": 90,
+            "fov": 80,
+            "range": 100
+          }
+        ]
+      },
+      {
+        "id": "C5",
+        "position": "Dancefloor — roaming",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "",
+        "shot": "Moving across the whole dancefloor",
+        "mode": "roaming",
+        "color": "#3ee08f",
+        "pins": [
+          {
+            "x": 260,
+            "y": 300,
+            "dir": -30,
+            "fov": 55,
+            "range": 70
+          }
+        ]
+      },
+      {
+        "id": "C6",
+        "position": "Barrier — moving along the front",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "70–200mm",
+        "shot": "Close on the artist",
+        "mode": "operator",
+        "color": "#4dd6ff",
+        "pins": [
+          {
+            "x": 610,
+            "y": 224,
+            "dir": -150,
+            "fov": 12,
+            "range": 130
+          }
+        ],
+        "route": "M330 224 H710"
+      },
+      {
+        "id": "D1",
+        "position": "Over the venue",
+        "camera": "DJI Inspire 3",
+        "lens": "Aerial",
+        "shot": "Venue, stage, crowd",
+        "mode": "drone",
+        "color": "#a78bfa",
+        "pins": [
+          {
+            "x": 330,
+            "y": 548
+          }
+        ]
+      },
+      {
+        "id": "F1",
+        "position": "Fly-through",
+        "camera": "FPV — DJI Avata",
+        "lens": "FPV",
+        "shot": "Fly-through crowd + stage",
+        "mode": "fpv",
+        "color": "#e879f9",
+        "pins": [
+          {
+            "x": 680,
+            "y": 548
+          }
+        ]
+      }
+    ]
+  }
 }
