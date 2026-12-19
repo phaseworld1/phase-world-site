@@ -5,6 +5,7 @@
 - `dev` = the full website (Astro). Never merge `dev` into `main`, change Pages settings, or touch DNS without Kiro's explicit approval.
 - `netlify.toml` on `dev` cancels every Netlify build from this branch.
 - Review builds: `npm run preview:build` → `dist-preview/`, published privately as a claude.ai artifact. The artifact host serves files under a sub-path, so the preview build uses relative paths (scripts/relativize-preview.py), no client router (cross-document view transitions instead), and renames `_` files.
+  When republishing, always include every file in `dist-preview/assets/` (page scripts get new hashed names too), not only HTML/CSS.
 
 ## Structure
 - `src/data/*.json` — site copy, nav, contact, capabilities, categories, artists, clients, partners, team.
