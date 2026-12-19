@@ -20,9 +20,9 @@
     "alt": "Black Coffee in Cairo"
   },
   "hero": {
-    "src": "/media/projects/black-coffee-cairo/cover.webp",
-    "alt": "Black Coffee in Cairo",
-    "focus": "50% 22%"
+    "src": "/media/projects/black-coffee-cairo/photo-03.webp",
+    "alt": "Black Coffee in Cairo — the full venue",
+    "focus": "50% 45%"
   },
   "production": {
     "type": "Multicam + Photography",
@@ -177,9 +177,87 @@
   "films": [],
   "stills": [],
   "anglesNoun": "parts",
-  "angles": [],
+  "angles": [
+    {
+      "label": "01",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/black-coffee-cairo/multicam/part-01.mp4",
+      "poster": "/media/projects/black-coffee-cairo/multicam/part-01.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 1"
+    },
+    {
+      "label": "02",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/black-coffee-cairo/multicam/part-02.mp4",
+      "poster": "/media/projects/black-coffee-cairo/multicam/part-02.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 2"
+    },
+    {
+      "label": "03",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/black-coffee-cairo/multicam/part-03.mp4",
+      "poster": "/media/projects/black-coffee-cairo/multicam/part-03.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 3"
+    },
+    {
+      "label": "04",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/black-coffee-cairo/multicam/part-04.mp4",
+      "poster": "/media/projects/black-coffee-cairo/multicam/part-04.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 4"
+    },
+    {
+      "label": "05",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/black-coffee-cairo/multicam/part-05.mp4",
+      "poster": "/media/projects/black-coffee-cairo/multicam/part-05.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 5"
+    },
+    {
+      "label": "06",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/black-coffee-cairo/multicam/part-06.mp4",
+      "poster": "/media/projects/black-coffee-cairo/multicam/part-06.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 6"
+    },
+    {
+      "label": "07",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/black-coffee-cairo/multicam/part-07.mp4",
+      "poster": "/media/projects/black-coffee-cairo/multicam/part-07.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 7"
+    },
+    {
+      "label": "08",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/black-coffee-cairo/multicam/part-08.mp4",
+      "poster": "/media/projects/black-coffee-cairo/multicam/part-08.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 8"
+    },
+    {
+      "label": "09",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/black-coffee-cairo/multicam/part-09.mp4",
+      "poster": "/media/projects/black-coffee-cairo/multicam/part-09.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 9"
+    },
+    {
+      "label": "10",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/black-coffee-cairo/multicam/part-10.mp4",
+      "poster": "/media/projects/black-coffee-cairo/multicam/part-10.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 10"
+    },
+    {
+      "label": "11",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/black-coffee-cairo/multicam/part-11.mp4",
+      "poster": "/media/projects/black-coffee-cairo/multicam/part-11.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 11"
+    }
+  ],
   "cameraPlan": {
-    "placeholder": true,
+    "placeholder": false,
     "title": "Main stage",
     "intro": "",
     "areas": [
@@ -198,22 +276,6 @@
         "w": 200,
         "h": 44,
         "style": "solid"
-      },
-      {
-        "label": "VIP",
-        "x": 50,
-        "y": 150,
-        "w": 105,
-        "h": 250,
-        "style": "box"
-      },
-      {
-        "label": "VIP",
-        "x": 845,
-        "y": 150,
-        "w": 105,
-        "h": 250,
-        "style": "box"
       },
       {
         "label": "FOH",
@@ -281,24 +343,6 @@
         ]
       },
       {
-        "id": "C3",
-        "position": "FOH — medium",
-        "camera": "Sony FX3 / A7S III",
-        "lens": "24–70mm",
-        "shot": "Artist + booth",
-        "mode": "fixed",
-        "color": "#ffd23f",
-        "pins": [
-          {
-            "x": 520,
-            "y": 458,
-            "dir": -91,
-            "fov": 26,
-            "range": 262
-          }
-        ]
-      },
-      {
         "id": "C4",
         "position": "FOH — wide",
         "camera": "Sony FX3 / A7S III",
@@ -335,42 +379,6 @@
         ]
       },
       {
-        "id": "C6",
-        "position": "VIP side — left",
-        "camera": "Sony FX3 / A7S III",
-        "lens": "24–70mm",
-        "shot": "Crowd energy from the left",
-        "mode": "operator",
-        "color": "#4dd6ff",
-        "pins": [
-          {
-            "x": 148,
-            "y": 392,
-            "dir": -40,
-            "fov": 55,
-            "range": 120
-          }
-        ]
-      },
-      {
-        "id": "C7",
-        "position": "VIP side — right",
-        "camera": "Sony FX3 / A7S III",
-        "lens": "24–70mm",
-        "shot": "Crowd energy from the right",
-        "mode": "operator",
-        "color": "#5b8cff",
-        "pins": [
-          {
-            "x": 852,
-            "y": 392,
-            "dir": -140,
-            "fov": 55,
-            "range": 120
-          }
-        ]
-      },
-      {
         "id": "C8",
         "position": "Dancefloor — roaming",
         "camera": "Sony FX3 / A7S III",
@@ -385,24 +393,6 @@
             "dir": -70,
             "fov": 55,
             "range": 70
-          }
-        ]
-      },
-      {
-        "id": "C9",
-        "position": "Barrier — front row",
-        "camera": "Sony FX3 / A7S III",
-        "lens": "",
-        "shot": "Crowd from the front, facing out",
-        "mode": "operator",
-        "color": "#ff7a59",
-        "pins": [
-          {
-            "x": 712,
-            "y": 226,
-            "dir": 100,
-            "fov": 60,
-            "range": 95
           }
         ]
       },
