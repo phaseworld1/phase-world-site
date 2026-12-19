@@ -1,0 +1,444 @@
+{
+  "title": "Black Coffee — Cairo",
+  "name": "Black Coffee",
+  "place": "New Capital — Egypt",
+  "placeholder": false,
+  "status": "published",
+  "featured": true,
+  "order": 3,
+  "type": "multicam",
+  "category": "nightlife-festivals",
+  "client": "PLUS",
+  "artist": "Black Coffee",
+  "location": "New Administrative Capital, Egypt",
+  "year": "2025",
+  "date": "12 Dec 2025",
+  "summary": "Multicam and photography for Black Coffee in Cairo.",
+  "overview": "",
+  "cover": {
+    "src": "/media/projects/black-coffee-cairo/cover.webp",
+    "alt": "Black Coffee in Cairo"
+  },
+  "hero": {
+    "src": "/media/projects/black-coffee-cairo/cover.webp",
+    "alt": "Black Coffee in Cairo",
+    "focus": "50% 22%"
+  },
+  "production": {
+    "type": "Multicam + Photography",
+    "scope": [],
+    "equipment": [
+      "Canon R6",
+      "RF 70–200mm",
+      "RF 16–35mm",
+      "RF 28–70mm f/2"
+    ],
+    "details": [],
+    "crew": []
+  },
+  "gallery": [
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-01.webp",
+      "alt": "Black Coffee in Cairo — photo 1"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-02.webp",
+      "alt": "Black Coffee in Cairo — photo 2"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-03.webp",
+      "alt": "Black Coffee in Cairo — photo 3"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-04.webp",
+      "alt": "Black Coffee in Cairo — photo 4"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-05.webp",
+      "alt": "Black Coffee in Cairo — photo 5"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-06.webp",
+      "alt": "Black Coffee in Cairo — photo 6"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-07.webp",
+      "alt": "Black Coffee in Cairo — photo 7"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-08.webp",
+      "alt": "Black Coffee in Cairo — photo 8"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-09.webp",
+      "alt": "Black Coffee in Cairo — photo 9"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-10.webp",
+      "alt": "Black Coffee in Cairo — photo 10"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-11.webp",
+      "alt": "Black Coffee in Cairo — photo 11"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-12.webp",
+      "alt": "Black Coffee in Cairo — photo 12"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-13.webp",
+      "alt": "Black Coffee in Cairo — photo 13"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-14.webp",
+      "alt": "Black Coffee in Cairo — photo 14"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-15.webp",
+      "alt": "Black Coffee in Cairo — photo 15"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-16.webp",
+      "alt": "Black Coffee in Cairo — photo 16"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-17.webp",
+      "alt": "Black Coffee in Cairo — photo 17"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-18.webp",
+      "alt": "Black Coffee in Cairo — photo 18"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-19.webp",
+      "alt": "Black Coffee in Cairo — photo 19"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-20.webp",
+      "alt": "Black Coffee in Cairo — photo 20"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-21.webp",
+      "alt": "Black Coffee in Cairo — photo 21"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-22.webp",
+      "alt": "Black Coffee in Cairo — photo 22"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-23.webp",
+      "alt": "Black Coffee in Cairo — photo 23"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-24.webp",
+      "alt": "Black Coffee in Cairo — photo 24"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-25.webp",
+      "alt": "Black Coffee in Cairo — photo 25"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-26.webp",
+      "alt": "Black Coffee in Cairo — photo 26"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-27.webp",
+      "alt": "Black Coffee in Cairo — photo 27"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-28.webp",
+      "alt": "Black Coffee in Cairo — photo 28"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-29.webp",
+      "alt": "Black Coffee in Cairo — photo 29"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-30.webp",
+      "alt": "Black Coffee in Cairo — photo 30"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-31.webp",
+      "alt": "Black Coffee in Cairo — photo 31"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-32.webp",
+      "alt": "Black Coffee in Cairo — photo 32"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-33.webp",
+      "alt": "Black Coffee in Cairo — photo 33"
+    },
+    {
+      "src": "/media/projects/black-coffee-cairo/photo-34.webp",
+      "alt": "Black Coffee in Cairo — photo 34"
+    }
+  ],
+  "films": [],
+  "stills": [],
+  "anglesNoun": "parts",
+  "angles": [],
+  "cameraPlan": {
+    "placeholder": true,
+    "title": "Main stage",
+    "intro": "",
+    "areas": [
+      {
+        "label": "Stage",
+        "x": 300,
+        "y": 28,
+        "w": 400,
+        "h": 84,
+        "style": "box"
+      },
+      {
+        "label": "DJ booth",
+        "x": 400,
+        "y": 140,
+        "w": 200,
+        "h": 44,
+        "style": "solid"
+      },
+      {
+        "label": "VIP",
+        "x": 50,
+        "y": 150,
+        "w": 105,
+        "h": 250,
+        "style": "box"
+      },
+      {
+        "label": "VIP",
+        "x": 845,
+        "y": 150,
+        "w": 105,
+        "h": 250,
+        "style": "box"
+      },
+      {
+        "label": "FOH",
+        "x": 430,
+        "y": 470,
+        "w": 180,
+        "h": 44,
+        "style": "box"
+      }
+    ],
+    "lines": [
+      {
+        "label": "Barrier",
+        "d": "M300 252 H740"
+      }
+    ],
+    "marks": [
+      {
+        "label": "Dancefloor",
+        "x": 700,
+        "y": 420
+      },
+      {
+        "label": "Barrier",
+        "x": 262,
+        "y": 256
+      }
+    ],
+    "roaming": "M330 345 C 395 345, 415 400, 380 432 S 285 450, 270 405 S 290 345, 330 345",
+    "cameras": [
+      {
+        "id": "C1",
+        "position": "DJ booth — on the mixer table",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "10mm",
+        "shot": "DJ close from the deck",
+        "mode": "fixed",
+        "color": "#ff4d6d",
+        "pins": [
+          {
+            "x": 580,
+            "y": 162,
+            "dir": -160,
+            "fov": 60,
+            "range": 48
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "position": "FOH — close",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "70–200mm",
+        "shot": "Tight on the artist",
+        "mode": "fixed",
+        "color": "#ff9f43",
+        "pins": [
+          {
+            "x": 465,
+            "y": 458,
+            "dir": -83,
+            "fov": 10,
+            "range": 262
+          }
+        ]
+      },
+      {
+        "id": "C3",
+        "position": "FOH — medium",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "24–70mm",
+        "shot": "Artist + booth",
+        "mode": "fixed",
+        "color": "#ffd23f",
+        "pins": [
+          {
+            "x": 520,
+            "y": 458,
+            "dir": -91,
+            "fov": 26,
+            "range": 262
+          }
+        ]
+      },
+      {
+        "id": "C4",
+        "position": "FOH — wide",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "16–35mm",
+        "shot": "Full stage + crowd",
+        "mode": "fixed",
+        "color": "#b8f34a",
+        "pins": [
+          {
+            "x": 575,
+            "y": 458,
+            "dir": -99,
+            "fov": 52,
+            "range": 262
+          }
+        ]
+      },
+      {
+        "id": "C5",
+        "position": "Behind the DJ",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "10mm",
+        "shot": "DJ's back, crowd in front",
+        "mode": "fixed",
+        "color": "#ff5fd2",
+        "pins": [
+          {
+            "x": 500,
+            "y": 100,
+            "dir": 90,
+            "fov": 80,
+            "range": 100
+          }
+        ]
+      },
+      {
+        "id": "C6",
+        "position": "VIP side — left",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "24–70mm",
+        "shot": "Crowd energy from the left",
+        "mode": "operator",
+        "color": "#4dd6ff",
+        "pins": [
+          {
+            "x": 148,
+            "y": 392,
+            "dir": -40,
+            "fov": 55,
+            "range": 120
+          }
+        ]
+      },
+      {
+        "id": "C7",
+        "position": "VIP side — right",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "24–70mm",
+        "shot": "Crowd energy from the right",
+        "mode": "operator",
+        "color": "#5b8cff",
+        "pins": [
+          {
+            "x": 852,
+            "y": 392,
+            "dir": -140,
+            "fov": 55,
+            "range": 120
+          }
+        ]
+      },
+      {
+        "id": "C8",
+        "position": "Dancefloor — roaming",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "",
+        "shot": "Inside the crowd",
+        "mode": "roaming",
+        "color": "#3ee08f",
+        "pins": [
+          {
+            "x": 330,
+            "y": 345,
+            "dir": -70,
+            "fov": 55,
+            "range": 70
+          }
+        ]
+      },
+      {
+        "id": "C9",
+        "position": "Barrier — front row",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "",
+        "shot": "Crowd from the front, facing out",
+        "mode": "operator",
+        "color": "#ff7a59",
+        "pins": [
+          {
+            "x": 712,
+            "y": 226,
+            "dir": 100,
+            "fov": 60,
+            "range": 95
+          }
+        ]
+      },
+      {
+        "id": "D1",
+        "position": "Over the venue",
+        "camera": "DJI Inspire 3",
+        "lens": "Aerial",
+        "shot": "Pyramids, venue, crowd",
+        "mode": "drone",
+        "color": "#a78bfa",
+        "pins": [
+          {
+            "x": 330,
+            "y": 548
+          }
+        ]
+      },
+      {
+        "id": "F1",
+        "position": "Fly-through",
+        "camera": "FPV — Blackmagic (Spider)",
+        "lens": "FPV",
+        "shot": "Fly-through crowd + stage",
+        "mode": "fpv",
+        "color": "#e879f9",
+        "pins": [
+          {
+            "x": 680,
+            "y": 548
+          }
+        ]
+      }
+    ]
+  },
+  "bts": [],
+  "clientInfo": "",
+  "links": []
+}
