@@ -13,7 +13,7 @@
   "location": "Ain El Sokhna, Egypt",
   "year": "2026",
   "date": "21 Mar 2026",
-  "summary": "Multicam, drone show and photography for Who Made Who's The Moment in Ain El Sokhna.",
+  "summary": "Multicam and photography for Who Made Who's The Moment in Ain El Sokhna.",
   "overview": "",
   "cover": {
     "src": "/media/projects/who-made-who-the-moment/cover.webp",
@@ -305,16 +305,7 @@
       "alt": "Who Made Who — The Moment, photo 68"
     }
   ],
-  "filmsTitle": "Drone show",
-  "films": [
-    {
-      "title": "Drone show",
-      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/who-made-who-the-moment/drone-show.mp4",
-      "poster": "/media/projects/who-made-who-the-moment/drone-poster.webp",
-      "ratio": "9/16",
-      "alt": "Drone show at The Moment"
-    }
-  ],
+  "films": [],
   "stills": [],
   "anglesNoun": "parts",
   "angles": [
@@ -591,7 +582,6 @@
     "brief",
     "angles",
     "plan",
-    "film",
     "gallery",
     "scope",
     "bts",
