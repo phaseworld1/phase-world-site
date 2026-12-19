@@ -116,6 +116,7 @@ const meta = [
           <section class="wrap blk">
             <div class="gal__head">
               <h2 class="sec-t" data-reveal>{galleryLarge ? 'Photography' : 'Photos'}</h2>
+              {galleryLarge && <p class="micro muted" data-reveal>{d.gallery.length} photos</p>}
               {!galleryLarge && (
                 <div class="gal__ctrl micro muted" data-reveal>
                   <span><span data-gal-count>1–{Math.min(5, d.gallery.length)}</span> / {d.gallery.length}</span>
@@ -372,8 +373,8 @@ const meta = [
   .mc__angle[aria-selected="true"] .media { outline-color: var(--fg); }
 
   .gal { display: grid; gap: var(--gap); }
-  .gal--lg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gal--lg .gal__item:nth-child(3n + 1) { grid-column: 1 / -1; }
+  /* photography projects: portrait-friendly grid, 3 across (2 on phones) */
+  .gal--lg { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
   .yt { position: relative; aspect-ratio: 16/9; background: #000; overflow: hidden; }
   .yt img, .yt :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
   /* the iframe is created by script, so it needs :global to get these styles */
@@ -406,7 +407,7 @@ const meta = [
   .gal--sm .gal__item :global(.media) { height: auto; }
   .gal__item { padding: 0; border: 0; background: none; cursor: zoom-in; display: block; }
   .gal__item :global(.media) { height: 100%; }
-  .gal--lg .gal__item :global(.media) { aspect-ratio: 3/2; }
+  .gal--lg .gal__item :global(.media) { aspect-ratio: 3/4; }
   .gal--sm .gal__item :global(.media) { aspect-ratio: 4/5; }
 
   .prod__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
@@ -460,7 +461,8 @@ const meta = [
     .proj__heroCopy { padding-bottom: 18px; }
     .back { margin-bottom: 18px; }
     .proj__heroCopy .kicker { margin-bottom: 10px; }
-    .gal--lg, .bts { grid-template-columns: 1fr; }
+    .gal--lg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .bts { grid-template-columns: 1fr; }
     .rel { grid-template-columns: 1fr 1fr; }
     .rel > :global(:nth-child(3)) { display: block; }
     .prod__grid { grid-template-columns: 1fr; }

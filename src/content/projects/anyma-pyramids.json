@@ -1,0 +1,139 @@
+{
+  "title": "Anyma — Pyramids",
+  "name": "Anyma",
+  "place": "Pyramids — Egypt",
+  "placeholder": false,
+  "status": "published",
+  "featured": true,
+  "order": 1,
+  "type": "photography",
+  "category": "nightlife-festivals",
+  "client": "PLUS",
+  "artist": "Anyma",
+  "location": "Pyramids of Giza, Egypt",
+  "year": "2025",
+  "date": "19 Dec 2025",
+  "summary": "Photography for Anyma at the Pyramids of Giza.",
+  "overview": "",
+  "cover": {
+    "src": "/media/projects/anyma-pyramids/cover.webp",
+    "alt": "Anyma on stage at the Pyramids of Giza",
+    "focus": "50% 40%"
+  },
+  "hero": {
+    "src": "/media/projects/anyma-pyramids/cover.webp",
+    "alt": "Anyma on stage at the Pyramids of Giza",
+    "focus": "50% 38%"
+  },
+  "production": {
+    "type": "Photography",
+    "scope": [],
+    "equipment": [
+      "Canon R5 / Canon R6",
+      "RF 70–200mm",
+      "RF 16–35mm",
+      "RF 28–70mm f/2"
+    ],
+    "details": [],
+    "crew": []
+  },
+  "gallery": [
+    {
+      "src": "/media/projects/anyma-pyramids/photo-01.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 1"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-02.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 2"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-03.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 3"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-04.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 4"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-05.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 5"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-06.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 6"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-07.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 7"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-08.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 8"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-09.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 9"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-10.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 10"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-11.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 11"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-12.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 12"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-13.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 13"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-14.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 14"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-15.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 15"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-16.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 16"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-17.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 17"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-18.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 18"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-19.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 19"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-20.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 20"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-21.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 21"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-22.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 22"
+    },
+    {
+      "src": "/media/projects/anyma-pyramids/photo-23.webp",
+      "alt": "Anyma at the Pyramids of Giza — photo 23"
+    }
+  ],
+  "films": [],
+  "angles": [],
+  "bts": [],
+  "clientInfo": "",
+  "links": []
+}
