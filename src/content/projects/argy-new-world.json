@@ -1,0 +1,244 @@
+{
+  "title": "Argy — New World",
+  "name": "Argy",
+  "place": "Pyramids — Egypt",
+  "placeholder": false,
+  "status": "published",
+  "featured": true,
+  "order": 4,
+  "type": "multicam",
+  "category": "nightlife-festivals",
+  "client": "PLUS",
+  "artist": "Argy",
+  "location": "Pyramids, Egypt",
+  "year": "2026",
+  "date": "6 Nov 2026",
+  "summary": "Multicam and aftermovie for Argy's New World at the Pyramids.",
+  "overview": "",
+  "cover": {
+    "src": "/media/projects/argy-new-world/cover.webp",
+    "alt": "Argy — New World at the Pyramids"
+  },
+  "hero": {
+    "src": "/media/projects/argy-new-world/cover.webp",
+    "alt": "Argy — New World at the Pyramids",
+    "focus": "50% 55%"
+  },
+  "production": {
+    "type": "Multicam + Aftermovie",
+    "scope": [],
+    "equipment": [],
+    "details": [],
+    "crew": []
+  },
+  "gallery": [],
+  "films": [
+    {
+      "title": "Neworld — Argy",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/argy-new-world/aftermovie.mp4",
+      "poster": "/media/projects/argy-new-world/film-poster.webp",
+      "alt": "Neworld — Argy (aftermovie)"
+    }
+  ],
+  "stills": [
+    {
+      "src": "/media/projects/argy-new-world/stills/still-01.webp",
+      "alt": "Still from Neworld — Argy (1)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-02.webp",
+      "alt": "Still from Neworld — Argy (2)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-03.webp",
+      "alt": "Still from Neworld — Argy (3)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-04.webp",
+      "alt": "Still from Neworld — Argy (4)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-05.webp",
+      "alt": "Still from Neworld — Argy (5)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-06.webp",
+      "alt": "Still from Neworld — Argy (6)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-07.webp",
+      "alt": "Still from Neworld — Argy (7)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-08.webp",
+      "alt": "Still from Neworld — Argy (8)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-09.webp",
+      "alt": "Still from Neworld — Argy (9)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-10.webp",
+      "alt": "Still from Neworld — Argy (10)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-11.webp",
+      "alt": "Still from Neworld — Argy (11)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-12.webp",
+      "alt": "Still from Neworld — Argy (12)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-13.webp",
+      "alt": "Still from Neworld — Argy (13)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-14.webp",
+      "alt": "Still from Neworld — Argy (14)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-15.webp",
+      "alt": "Still from Neworld — Argy (15)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-16.webp",
+      "alt": "Still from Neworld — Argy (16)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-17.webp",
+      "alt": "Still from Neworld — Argy (17)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/argy-new-world/stills/still-18.webp",
+      "alt": "Still from Neworld — Argy (18)",
+      "ratio": "16/9"
+    }
+  ],
+  "anglesNoun": "parts",
+  "angles": [
+    {
+      "label": "01 — Intro",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/argy-new-world/multicam/part-01.mp4",
+      "poster": "/media/projects/argy-new-world/multicam/part-01.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 1"
+    },
+    {
+      "label": "02 — Laser show",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/argy-new-world/multicam/part-02.mp4",
+      "poster": "/media/projects/argy-new-world/multicam/part-02.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 2"
+    },
+    {
+      "label": "03 — Byro 1",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/argy-new-world/multicam/part-03.mp4",
+      "poster": "/media/projects/argy-new-world/multicam/part-03.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 3"
+    },
+    {
+      "label": "04 — Byro 2",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/argy-new-world/multicam/part-04.mp4",
+      "poster": "/media/projects/argy-new-world/multicam/part-04.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 4"
+    },
+    {
+      "label": "05 — Byro 3",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/argy-new-world/multicam/part-05.mp4",
+      "poster": "/media/projects/argy-new-world/multicam/part-05.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 5"
+    },
+    {
+      "label": "06 — Racer",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/argy-new-world/multicam/part-06.mp4",
+      "poster": "/media/projects/argy-new-world/multicam/part-06.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 6"
+    },
+    {
+      "label": "07 — Wind",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/argy-new-world/multicam/part-07.mp4",
+      "poster": "/media/projects/argy-new-world/multicam/part-07.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 7"
+    },
+    {
+      "label": "08",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/argy-new-world/multicam/part-08.mp4",
+      "poster": "/media/projects/argy-new-world/multicam/part-08.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 8"
+    },
+    {
+      "label": "09",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/argy-new-world/multicam/part-09.mp4",
+      "poster": "/media/projects/argy-new-world/multicam/part-09.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 9"
+    },
+    {
+      "label": "10",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/argy-new-world/multicam/part-10.mp4",
+      "poster": "/media/projects/argy-new-world/multicam/part-10.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 10"
+    },
+    {
+      "label": "11",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/argy-new-world/multicam/part-11.mp4",
+      "poster": "/media/projects/argy-new-world/multicam/part-11.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 11"
+    },
+    {
+      "label": "12",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/argy-new-world/multicam/part-12.mp4",
+      "poster": "/media/projects/argy-new-world/multicam/part-12.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 12"
+    },
+    {
+      "label": "13",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/argy-new-world/multicam/part-13.mp4",
+      "poster": "/media/projects/argy-new-world/multicam/part-13.webp",
+      "ratio": "3/4",
+      "alt": "Multicam part 13"
+    }
+  ],
+  "sections": [
+    "brief",
+    "angles",
+    "film",
+    "stills",
+    "plan",
+    "gallery",
+    "scope",
+    "bts",
+    "release",
+    "info"
+  ],
+  "bts": [],
+  "clientInfo": "",
+  "links": []
+}

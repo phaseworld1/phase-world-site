@@ -77,7 +77,7 @@ const meta = [
 
         {s === 'film' && (
           <section class="wrap blk">
-            <h2 class="sec-t" data-reveal>{d.type === 'commercial' ? 'Campaign film' : d.type === 'aftermovie' ? 'Aftermovie' : 'Film'}</h2>
+            <h2 class="sec-t" data-reveal>{d.type === 'commercial' ? 'Campaign film' : (d.type === 'aftermovie' || /aftermovie/i.test(d.production.type)) ? 'Aftermovie' : 'Film'}</h2>
             {d.films.map((f) => (
               <figure class="film">
                 <Media item={f} ratio="16/9" controls placeholder={d.placeholder} />
