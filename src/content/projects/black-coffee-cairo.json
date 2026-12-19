@@ -343,7 +343,7 @@
         ]
       },
       {
-        "id": "C4",
+        "id": "C3",
         "position": "FOH — wide",
         "camera": "Sony FX3 / A7S III",
         "lens": "16–35mm",
@@ -361,7 +361,7 @@
         ]
       },
       {
-        "id": "C5",
+        "id": "C4",
         "position": "Behind the DJ",
         "camera": "Sony FX3 / A7S III",
         "lens": "10mm",
@@ -379,7 +379,7 @@
         ]
       },
       {
-        "id": "C8",
+        "id": "C5",
         "position": "Dancefloor — roaming",
         "camera": "Sony FX3 / A7S III",
         "lens": "",
@@ -414,7 +414,7 @@
       {
         "id": "F1",
         "position": "Fly-through",
-        "camera": "FPV — Blackmagic (Spider)",
+        "camera": "FPV — DJI Avata",
         "lens": "FPV",
         "shot": "Fly-through crowd + stage",
         "mode": "fpv",
