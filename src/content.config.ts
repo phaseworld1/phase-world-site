@@ -30,6 +30,7 @@ const projects = defineCollection({
     location: z.string().default(''),
     name: z.string().default(''),  // short name on cards, e.g. "Tiësto" (falls back to title)
     place: z.string().default(''),
+    cardCover: mediaItem.optional(), // a separate crop for cards (e.g. subject centred), project page keeps cover
     cardZoom: z.number().optional(), // zoom the cover on cards only (e.g. 1.15), not on the project page // short place on cards, e.g. "Pyramids — Egypt" (falls back to location)
     year: z.string().default(''),
     date: z.string().default(''),

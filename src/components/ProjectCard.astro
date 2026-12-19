@@ -7,7 +7,7 @@ const d = project.data;
 ---
 <article class:list={['pcard', size]} data-category={d.category.id}>
   <a href={href(`/work/${project.id}`)} class="pcard__link" style={d.cardZoom ? `--cz:${d.cardZoom}` : undefined}>
-    <Media item={d.cover} ratio={ratio} placeholder={d.placeholder} delay={delay} />
+    <Media item={d.cardCover ?? d.cover} ratio={ratio} placeholder={d.placeholder} delay={delay} />
     <div class="pcard__meta">
       <h3 class="pcard__title">{d.name || d.title}</h3>
       {(d.place || d.location) && <p class="pcard__place">{d.place || d.location}</p>}

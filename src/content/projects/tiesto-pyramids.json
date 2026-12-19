@@ -436,5 +436,9 @@
     "start": 0
   },
   "name": "Tiësto",
-  "place": "Pyramids — Egypt"
+  "place": "Pyramids — Egypt",
+  "cardCover": {
+    "src": "/media/projects/tiesto-pyramids/card.webp",
+    "alt": "Tiësto at the Pyramids of Giza"
+  }
 }
