@@ -22,14 +22,19 @@ const hero = d.hero?.src ? d.hero : d.cover;
 const ORDER = {
   photography: ['brief', 'gallery', 'scope', 'fullset', 'bts', 'release', 'info'],
   multicam: ['brief', 'angles', 'fullset', 'film', 'gallery', 'plan', 'scope', 'bts', 'release', 'info'],
-  aftermovie: ['film', 'fullset', 'brief', 'gallery', 'plan', 'scope', 'bts', 'release', 'info'],
-  commercial: ['brief', 'film', 'fullset', 'gallery', 'plan', 'scope', 'bts', 'release', 'info'],
+  aftermovie: ['film', 'stills', 'fullset', 'brief', 'gallery', 'plan', 'scope', 'bts', 'release', 'info'],
+  commercial: ['brief', 'film', 'stills', 'fullset', 'gallery', 'plan', 'scope', 'bts', 'release', 'info'],
 };
 const sections = ORDER[d.type].filter((s) => ({
-  brief: true, scope: true, release: true, fullset: !!d.fullSet, gallery: d.gallery.length > 0, film: d.films.length > 0, angles: d.angles.length > 0,
+  brief: true, scope: true, release: true, stills: d.stills.length > 0, fullset: !!d.fullSet, gallery: d.gallery.length > 0, film: d.films.length > 0, angles: d.angles.length > 0,
   plan: !!d.cameraPlan?.cameras?.length, bts: d.bts.length > 0, info: !!d.clientInfo,
 }[s]));
 const galleryLarge = d.type === 'photography';
+// photo rows: the project's photos, and stills taken from its film
+const GAL = {
+  gallery: { items: d.gallery, title: galleryLarge ? 'Photography' : 'Photos', large: galleryLarge, wide: false },
+  stills: { items: d.stills, title: 'Stills', large: false, wide: true },
+};
 // multicam: "angles" = synced cameras (muted loops); anything else (e.g. "parts") = chapters with sound
 const isParts = d.anglesNoun !== 'angles';
 const mcRatio = d.angles[0]?.ratio ?? '16/9';
@@ -112,34 +117,45 @@ const meta = [
           </section>
         )}
 
-        {s === 'gallery' && (
-          <section class="wrap blk">
+        {(s === 'gallery' || s === 'stills') && [GAL[s]].map((g) => (
+          <section class="wrap blk" data-galroot>
             <div class="gal__head">
-              <h2 class="sec-t" data-reveal>{galleryLarge ? 'Photography' : 'Photos'}</h2>
-              {galleryLarge && <p class="micro muted" data-reveal>{d.gallery.length} photos</p>}
-              {!galleryLarge && (
+              <h2 class="sec-t" data-reveal>{g.title}</h2>
+              {g.large && <p class="micro muted" data-reveal>{g.items.length} photos</p>}
+              {!g.large && (
                 <div class="gal__ctrl micro muted" data-reveal>
-                  <span><span data-gal-count>1–{Math.min(3, d.gallery.length)}</span> / {d.gallery.length}</span>
+                  <span><span data-gal-count>1–{Math.min(g.wide ? 2 : 3, g.items.length)}</span> / {g.items.length}</span>
                 </div>
               )}
             </div>
             <div class="gal__wrap">
-            {!galleryLarge && (
+            {!g.large && (
               <>
                 <button type="button" class="gal__arrow gal__arrow--prev" data-gal-prev aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
                 <button type="button" class="gal__arrow gal__arrow--next" data-gal-next aria-label="Next photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
               </>
             )}
-            <div class:list={['gal', galleryLarge ? 'gal--lg' : 'gal--sm']} data-gallery data-reveal={galleryLarge ? undefined : ''}>
-              {d.gallery.map((g, i) => (
-                <button type="button" class="gal__item" data-full={g.src} aria-label={`Open image ${i + 1}`}>
-                  <Media item={g} placeholder={d.placeholder && i === 0} delay={galleryLarge ? (i % 3) * 0.06 : 0} reveal={galleryLarge} />
+            <div class:list={['gal', g.large ? 'gal--lg' : 'gal--sm', g.wide && 'gal--wide']} data-gallery data-reveal={g.large ? undefined : ''}>
+              {g.items.map((it, i) => (
+                <button type="button" class="gal__item" data-full={it.src} aria-label={`Open image ${i + 1}`}>
+                  <Media item={it} placeholder={d.placeholder && i === 0} delay={g.large ? (i % 3) * 0.06 : 0} reveal={g.large} />
                 </button>
               ))}
             </div>
             </div>
+            <dialog class="lb" data-lightbox aria-label="Image viewer">
+              <div class="lb__track" data-lb-track>
+                {g.items.map((it) => (
+                  <figure class="lb__slide"><img src={it.src} alt={it.alt ?? ''} loading="lazy" decoding="async" draggable="false" /></figure>
+                ))}
+              </div>
+              <span class="lb__count micro" data-lb-count></span>
+              <button type="button" class="lb__close micro" data-lb-close>Close</button>
+              <button type="button" class="lb__nav lb__prev" data-lb-prev aria-label="Previous photo"><span class="lb__cue" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></span></button>
+              <button type="button" class="lb__nav lb__next" data-lb-next aria-label="Next photo"><span class="lb__cue" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></span></button>
+            </dialog>
           </section>
-        )}
+        ))}
 
         {s === 'fullset' && d.fullSet && (
           <section class="wrap blk fullset">
@@ -210,17 +226,6 @@ const meta = [
     </a>
   </article>
 
-  <dialog class="lb" data-lightbox aria-label="Image viewer">
-    <div class="lb__track" data-lb-track>
-      {d.gallery.map((g, i) => (
-        <figure class="lb__slide"><img src={g.src} alt={g.alt ?? ''} loading="lazy" decoding="async" draggable="false" /></figure>
-      ))}
-    </div>
-    <span class="lb__count micro" data-lb-count></span>
-    <button type="button" class="lb__close micro" data-lb-close>Close</button>
-    <button type="button" class="lb__nav lb__prev" data-lb-prev aria-label="Previous photo"><span class="lb__cue" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></span></button>
-    <button type="button" class="lb__nav lb__next" data-lb-next aria-label="Next photo"><span class="lb__cue" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></span></button>
-  </dialog>
 </Base>
 
 <script>
@@ -269,25 +274,26 @@ const meta = [
       });
     });
     // Gallery: one-row carousel (swipe / trackpad / drag / arrows) + lightbox with swipe
-    const gal = document.querySelector('[data-gallery]');
-    const lb = document.querySelector('[data-lightbox]');
-    if (gal && lb) {
+    document.querySelectorAll('[data-galroot]').forEach((root) => {
+      const gal = root.querySelector('[data-gallery]');
+      const lb = root.querySelector('[data-lightbox]');
+      if (!gal || !lb) return;
       const items = [...gal.querySelectorAll('[data-full]')];
       const row = gal.classList.contains('gal--sm');
       const step = () => (items[1] ? items[1].offsetLeft - items[0].offsetLeft : gal.clientWidth);
-      const count = document.querySelector('[data-gal-count]');
+      const count = root.querySelector('[data-gal-count]');
       if (row) {
         const update = () => {
           const first = Math.round(gal.scrollLeft / step());
           const vis = Math.max(1, Math.round(gal.clientWidth / step()));
           if (count) count.textContent = `${first + 1}–${Math.min(items.length, first + vis)}`;
-          document.querySelector('[data-gal-prev]')?.toggleAttribute('disabled', gal.scrollLeft < 4);
-          document.querySelector('[data-gal-next]')?.toggleAttribute('disabled', gal.scrollLeft + gal.clientWidth > gal.scrollWidth - 4);
+          root.querySelector('[data-gal-prev]')?.toggleAttribute('disabled', gal.scrollLeft < 4);
+          root.querySelector('[data-gal-next]')?.toggleAttribute('disabled', gal.scrollLeft + gal.clientWidth > gal.scrollWidth - 4);
         };
         gal.addEventListener('scroll', update, { passive: true }); update();
         const page = (dir) => gal.scrollBy({ left: dir * Math.max(step(), Math.floor(gal.clientWidth / step()) * step()), behavior: 'smooth' });
-        document.querySelector('[data-gal-prev]')?.addEventListener('click', () => page(-1));
-        document.querySelector('[data-gal-next]')?.addEventListener('click', () => page(1));
+        root.querySelector('[data-gal-prev]')?.addEventListener('click', () => page(-1));
+        root.querySelector('[data-gal-next]')?.addEventListener('click', () => page(1));
         // drag with the mouse on desktop
         let down = false, sx = 0, sl = 0, moved = false;
         gal.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = gal.scrollLeft; });
@@ -341,7 +347,7 @@ const meta = [
       }, { passive: true });
       // keep the row in step with the photo you closed on
       lb.addEventListener('close', () => { if (row) gal.scrollTo({ left: Math.max(0, idx - 1) * step(), behavior: 'smooth' }); });
-    }
+    });
   });
 </script>
 
@@ -425,6 +431,7 @@ const meta = [
   .gal--sm.is-drag .gal__item { pointer-events: none; }
   .gal--sm .gal__item { flex: 0 0 calc((100% - 12px * 3) / 3.4); scroll-snap-align: start; align-self: flex-start; }
   .gal--sm .gal__item :global(.media) { height: auto; }
+  .gal--wide .gal__item { flex-basis: calc((100% - 12px * 2) / 2.3); }
   .gal__item { padding: 0; border: 0; background: none; cursor: zoom-in; display: block; }
   .gal__item :global(.media) { height: 100%; }
   .gal--lg .gal__item :global(.media) { aspect-ratio: 3/4; }
@@ -487,6 +494,7 @@ const meta = [
     .prod__grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
     .gal--sm { gap: 8px; }
     .gal--sm .gal__item { flex-basis: calc((100% - 8px) / 2); }
+    .gal--wide .gal__item { flex-basis: calc((100% - 8px) / 1.12); }
     .gal__arrow { width: 40px; height: 40px; margin-top: -20px; }
     .gal__arrow--prev { left: 8px; }
     .gal__arrow--next { right: 8px; }

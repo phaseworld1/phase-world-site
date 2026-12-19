@@ -46,6 +46,7 @@ const projects = defineCollection({
       crew: z.array(z.object({ role: z.string(), name: z.string() })).default([]),
     }).default({}),
     gallery: z.array(mediaItem).default([]),
+    stills: z.array(mediaItem).default([]), // frames from the film, shown as a row under it
     films: z.array(mediaItem.extend({ title: z.string().default('') })).default([]),
     angles: z.array(mediaItem.extend({ label: z.string() })).default([]),
     anglesNoun: z.string().default('angles'), // e.g. "parts" for a set cut into chapters

@@ -255,5 +255,102 @@
   "angles": [],
   "bts": [],
   "clientInfo": "",
-  "links": []
+  "links": [],
+  "stills": [
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-01.webp",
+      "alt": "Still from Starlight — Love Wins, Always (1)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-02.webp",
+      "alt": "Still from Starlight — Love Wins, Always (2)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-03.webp",
+      "alt": "Still from Starlight — Love Wins, Always (3)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-04.webp",
+      "alt": "Still from Starlight — Love Wins, Always (4)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-05.webp",
+      "alt": "Still from Starlight — Love Wins, Always (5)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-06.webp",
+      "alt": "Still from Starlight — Love Wins, Always (6)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-07.webp",
+      "alt": "Still from Starlight — Love Wins, Always (7)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-08.webp",
+      "alt": "Still from Starlight — Love Wins, Always (8)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-09.webp",
+      "alt": "Still from Starlight — Love Wins, Always (9)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-10.webp",
+      "alt": "Still from Starlight — Love Wins, Always (10)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-11.webp",
+      "alt": "Still from Starlight — Love Wins, Always (11)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-12.webp",
+      "alt": "Still from Starlight — Love Wins, Always (12)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-13.webp",
+      "alt": "Still from Starlight — Love Wins, Always (13)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-14.webp",
+      "alt": "Still from Starlight — Love Wins, Always (14)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-15.webp",
+      "alt": "Still from Starlight — Love Wins, Always (15)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-16.webp",
+      "alt": "Still from Starlight — Love Wins, Always (16)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-17.webp",
+      "alt": "Still from Starlight — Love Wins, Always (17)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-18.webp",
+      "alt": "Still from Starlight — Love Wins, Always (18)",
+      "ratio": "16/9"
+    },
+    {
+      "src": "/media/projects/exit-festival-pyramids/stills/still-19.webp",
+      "alt": "Still from Starlight — Love Wins, Always (19)",
+      "ratio": "16/9"
+    }
+  ]
 }
