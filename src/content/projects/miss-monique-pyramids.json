@@ -1,0 +1,517 @@
+{
+  "title": "Miss Monique — Pyramids",
+  "name": "Miss Monique",
+  "place": "Pyramids — Egypt",
+  "placeholder": false,
+  "status": "published",
+  "featured": false,
+  "order": 7,
+  "type": "multicam",
+  "category": "nightlife-festivals",
+  "client": "Miss Monique",
+  "artist": "Miss Monique",
+  "location": "Pyramids of Giza, Egypt",
+  "year": "2026",
+  "date": "6 Feb 2026",
+  "summary": "Multicam and photography for Miss Monique at the Pyramids of Giza.",
+  "overview": "",
+  "cover": {
+    "src": "/media/projects/miss-monique-pyramids/cover.webp",
+    "alt": "Miss Monique at the Pyramids"
+  },
+  "hero": {
+    "src": "/media/projects/miss-monique-pyramids/cover.webp",
+    "alt": "Miss Monique at the Pyramids",
+    "focus": "50% 40%"
+  },
+  "production": {
+    "type": "Multicam + Photography",
+    "scope": [],
+    "equipment": [],
+    "details": [],
+    "crew": []
+  },
+  "gallery": [
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-01.webp",
+      "alt": "Miss Monique at the Pyramids — photo 1"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-02.webp",
+      "alt": "Miss Monique at the Pyramids — photo 2"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-03.webp",
+      "alt": "Miss Monique at the Pyramids — photo 3"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-04.webp",
+      "alt": "Miss Monique at the Pyramids — photo 4"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-05.webp",
+      "alt": "Miss Monique at the Pyramids — photo 5"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-06.webp",
+      "alt": "Miss Monique at the Pyramids — photo 6"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-07.webp",
+      "alt": "Miss Monique at the Pyramids — photo 7"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-08.webp",
+      "alt": "Miss Monique at the Pyramids — photo 8"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-09.webp",
+      "alt": "Miss Monique at the Pyramids — photo 9"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-10.webp",
+      "alt": "Miss Monique at the Pyramids — photo 10"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-11.webp",
+      "alt": "Miss Monique at the Pyramids — photo 11"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-12.webp",
+      "alt": "Miss Monique at the Pyramids — photo 12"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-13.webp",
+      "alt": "Miss Monique at the Pyramids — photo 13"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-14.webp",
+      "alt": "Miss Monique at the Pyramids — photo 14"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-15.webp",
+      "alt": "Miss Monique at the Pyramids — photo 15"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-16.webp",
+      "alt": "Miss Monique at the Pyramids — photo 16"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-17.webp",
+      "alt": "Miss Monique at the Pyramids — photo 17"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-18.webp",
+      "alt": "Miss Monique at the Pyramids — photo 18"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-19.webp",
+      "alt": "Miss Monique at the Pyramids — photo 19"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-20.webp",
+      "alt": "Miss Monique at the Pyramids — photo 20"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-21.webp",
+      "alt": "Miss Monique at the Pyramids — photo 21"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-22.webp",
+      "alt": "Miss Monique at the Pyramids — photo 22"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-23.webp",
+      "alt": "Miss Monique at the Pyramids — photo 23"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-24.webp",
+      "alt": "Miss Monique at the Pyramids — photo 24"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-25.webp",
+      "alt": "Miss Monique at the Pyramids — photo 25"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-26.webp",
+      "alt": "Miss Monique at the Pyramids — photo 26"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-27.webp",
+      "alt": "Miss Monique at the Pyramids — photo 27"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-28.webp",
+      "alt": "Miss Monique at the Pyramids — photo 28"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-29.webp",
+      "alt": "Miss Monique at the Pyramids — photo 29"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-30.webp",
+      "alt": "Miss Monique at the Pyramids — photo 30"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-31.webp",
+      "alt": "Miss Monique at the Pyramids — photo 31"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-32.webp",
+      "alt": "Miss Monique at the Pyramids — photo 32"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-33.webp",
+      "alt": "Miss Monique at the Pyramids — photo 33"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-34.webp",
+      "alt": "Miss Monique at the Pyramids — photo 34"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-35.webp",
+      "alt": "Miss Monique at the Pyramids — photo 35"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-36.webp",
+      "alt": "Miss Monique at the Pyramids — photo 36"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-37.webp",
+      "alt": "Miss Monique at the Pyramids — photo 37"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-38.webp",
+      "alt": "Miss Monique at the Pyramids — photo 38"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-39.webp",
+      "alt": "Miss Monique at the Pyramids — photo 39"
+    },
+    {
+      "src": "/media/projects/miss-monique-pyramids/photo-40.webp",
+      "alt": "Miss Monique at the Pyramids — photo 40"
+    }
+  ],
+  "films": [],
+  "stills": [],
+  "anglesNoun": "parts",
+  "angles": [
+    {
+      "label": "01",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-01.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-01.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 1"
+    },
+    {
+      "label": "02",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-02.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-02.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 2"
+    },
+    {
+      "label": "03",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-03.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-03.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 3"
+    },
+    {
+      "label": "04",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-04.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-04.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 4"
+    },
+    {
+      "label": "05",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-05.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-05.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 5"
+    },
+    {
+      "label": "06",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-06.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-06.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 6"
+    },
+    {
+      "label": "07",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-07.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-07.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 7"
+    },
+    {
+      "label": "08",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-08.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-08.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 8"
+    },
+    {
+      "label": "09",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-09.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-09.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 9"
+    },
+    {
+      "label": "10",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-10.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-10.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 10"
+    },
+    {
+      "label": "11",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-11.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-11.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 11"
+    },
+    {
+      "label": "12",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-12.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-12.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 12"
+    },
+    {
+      "label": "13",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-13.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-13.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 13"
+    },
+    {
+      "label": "14",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-14.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-14.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 14"
+    },
+    {
+      "label": "15",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-15.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-15.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 15"
+    },
+    {
+      "label": "16 — Outro",
+      "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/miss-monique-pyramids/multicam/part-16.mp4",
+      "poster": "/media/projects/miss-monique-pyramids/multicam/part-16.webp",
+      "ratio": "4/5",
+      "alt": "Multicam part 16"
+    }
+  ],
+  "cameraPlan": {
+    "placeholder": false,
+    "title": "Main stage",
+    "intro": "",
+    "areas": [
+      {
+        "label": "Stage",
+        "x": 300,
+        "y": 28,
+        "w": 400,
+        "h": 84,
+        "style": "box"
+      },
+      {
+        "label": "DJ booth",
+        "x": 400,
+        "y": 140,
+        "w": 200,
+        "h": 44,
+        "style": "solid"
+      },
+      {
+        "label": "FOH",
+        "x": 430,
+        "y": 470,
+        "w": 180,
+        "h": 44,
+        "style": "box"
+      }
+    ],
+    "lines": [
+      {
+        "label": "Barrier",
+        "d": "M300 252 H740"
+      }
+    ],
+    "marks": [
+      {
+        "label": "Dancefloor",
+        "x": 690,
+        "y": 400
+      },
+      {
+        "label": "Barrier",
+        "x": 262,
+        "y": 256
+      }
+    ],
+    "roaming": "M260 300 C 420 278, 640 282, 780 310 S 830 430, 700 450 S 470 455, 330 442 S 205 365, 260 300",
+    "cameras": [
+      {
+        "id": "C1",
+        "position": "DJ booth — on the mixer table",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "10mm",
+        "shot": "DJ close from the deck",
+        "mode": "fixed",
+        "color": "#ff4d6d",
+        "pins": [
+          {
+            "x": 392,
+            "y": 162,
+            "dir": -12,
+            "fov": 60,
+            "range": 52
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "position": "FOH — close",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "70–200mm",
+        "shot": "Tight on the artist",
+        "mode": "fixed",
+        "color": "#ff9f43",
+        "pins": [
+          {
+            "x": 525,
+            "y": 458,
+            "dir": -95,
+            "fov": 10,
+            "range": 262
+          }
+        ]
+      },
+      {
+        "id": "C3",
+        "position": "FOH — wide",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "16–35mm",
+        "shot": "Full stage + crowd",
+        "mode": "fixed",
+        "color": "#b8f34a",
+        "pins": [
+          {
+            "x": 575,
+            "y": 458,
+            "dir": -99,
+            "fov": 52,
+            "range": 262
+          }
+        ]
+      },
+      {
+        "id": "C4",
+        "position": "Behind the DJ",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "10mm",
+        "shot": "DJ's back, crowd in front",
+        "mode": "fixed",
+        "color": "#ff5fd2",
+        "pins": [
+          {
+            "x": 500,
+            "y": 100,
+            "dir": 90,
+            "fov": 80,
+            "range": 100
+          }
+        ]
+      },
+      {
+        "id": "C5",
+        "position": "Dancefloor — roaming",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "",
+        "shot": "Moving across the whole dancefloor",
+        "mode": "roaming",
+        "color": "#3ee08f",
+        "pins": [
+          {
+            "x": 260,
+            "y": 300,
+            "dir": -30,
+            "fov": 55,
+            "range": 70
+          }
+        ]
+      },
+      {
+        "id": "C6",
+        "position": "Barrier — moving along the front",
+        "camera": "Sony FX3 / A7S III",
+        "lens": "70–200mm",
+        "shot": "Close on the artist",
+        "mode": "operator",
+        "color": "#4dd6ff",
+        "pins": [
+          {
+            "x": 610,
+            "y": 224,
+            "dir": -150,
+            "fov": 12,
+            "range": 130
+          }
+        ],
+        "route": "M330 224 H710"
+      },
+      {
+        "id": "D1",
+        "position": "Over the venue",
+        "camera": "DJI Inspire 3",
+        "lens": "Aerial",
+        "shot": "Venue, stage, crowd",
+        "mode": "drone",
+        "color": "#a78bfa",
+        "pins": [
+          {
+            "x": 330,
+            "y": 548
+          }
+        ]
+      },
+      {
+        "id": "F1",
+        "position": "Fly-through",
+        "camera": "FPV — DJI Avata",
+        "lens": "FPV",
+        "shot": "Fly-through crowd + stage",
+        "mode": "fpv",
+        "color": "#e879f9",
+        "pins": [
+          {
+            "x": 680,
+            "y": 548
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    "brief",
+    "angles",
+    "plan",
+    "gallery",
+    "scope",
+    "bts",
+    "release",
+    "info"
+  ],
+  "bts": [],
+  "clientInfo": "",
+  "links": []
+}
