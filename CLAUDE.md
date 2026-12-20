@@ -43,7 +43,7 @@
 ## Before launch — Kiro's priorities (2026-12-20)
 - Must work for real at the end: owner dashboard + admin account, Client Portal, Join the Team — all on the database (Supabase).
 - Project texts (Overview, Scope, Official release) are written all at once after all projects are added.
-- Stats strip: waiting for Kiro's numbers. No quote/testimonial section (Kiro said no).
+- Stats strip (home, site.json → home.stats): 250+ events, 150+ DJs & artists, 40+ crew, 6+ years. No quote/testimonial section (Kiro said no).
 
 ## Backlog — waiting for Kiro's confirmation
 - **Client Portal** (proposed 2026-12-11, on hold until Kiro confirms): private per-client page

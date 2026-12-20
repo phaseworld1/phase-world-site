@@ -5,7 +5,7 @@ const stats = site.home.stats ?? [];
 const fmt = (n) => n.toLocaleString('en-US');
 ---
 {stats.length > 0 && (
-  <section class="wrap stats" aria-label="PHASE.WORLD in numbers" data-stats>
+  <section class="wrap stats" aria-label="PHASE.WORLD in numbers" data-stats style={`--n:${stats.length}`}>
     {stats.map((s, i) => (
       <div class="stat" data-reveal style={`--d:${i * 0.08}s`}>
         <p class="stat__n"><span data-count={s.value}>{fmt(s.value)}</span>{s.suffix && <span class="stat__sfx">{s.suffix}</span>}</p>
@@ -38,7 +38,7 @@ const fmt = (n) => n.toLocaleString('en-US');
 </script>
 
 <style>
-  .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-block: clamp(64px, 9vw, 140px); }
+  .stats { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-block: clamp(64px, 9vw, 140px); }
   .stat { padding: clamp(28px, 3.4vw, 52px) clamp(12px, 1.6vw, 28px); border-left: 1px solid var(--line); }
   .stat:first-child { border-left: 0; padding-left: 0; }
   .stat__n { font-weight: 700; font-size: clamp(38px, 4.3vw, 78px); line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
