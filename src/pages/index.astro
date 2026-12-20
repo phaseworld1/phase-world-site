@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Stats from '../components/Stats.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Approach from '../components/Approach.astro';
 import Collaborators from '../components/Collaborators.astro';
@@ -60,6 +61,9 @@ const layout = [
       </ul>
     </div>
   </section>
+
+  <!-- 03b · Numbers -->
+  <Stats />
 
   <!-- 04 · Selected projects -->
   <section class="section wrap">

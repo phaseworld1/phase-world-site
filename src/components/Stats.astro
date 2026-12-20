@@ -1,0 +1,55 @@
+---
+// Numbers strip (home). Values come from site.json → home.stats; they count up once when the strip scrolls in.
+import site from '../data/site.json';
+const stats = site.home.stats ?? [];
+const fmt = (n) => n.toLocaleString('en-US');
+---
+{stats.length > 0 && (
+  <section class="wrap stats" aria-label="PHASE.WORLD in numbers" data-stats>
+    {stats.map((s, i) => (
+      <div class="stat" data-reveal style={`--d:${i * 0.08}s`}>
+        <p class="stat__n"><span data-count={s.value}>{fmt(s.value)}</span>{s.suffix && <span class="stat__sfx">{s.suffix}</span>}</p>
+        <p class="stat__l micro">{s.label}</p>
+        {s.note && <p class="stat__note micro">{s.note}</p>}
+      </div>
+    ))}
+  </section>
+)}
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const box = document.querySelector('[data-stats]');
+    if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const nums = [...box.querySelectorAll('[data-count]')];
+    nums.forEach((el) => (el.textContent = '0'));
+    const io = new IntersectionObserver((ents) => {
+      if (!ents.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      const t0 = performance.now(), dur = 1600;
+      const tick = (t) => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+        nums.forEach((el) => (el.textContent = Math.round(+el.dataset.count * e).toLocaleString('en-US')));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.35 });
+    io.observe(box);
+  });
+</script>
+
+<style>
+  .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-block: clamp(64px, 9vw, 140px); }
+  .stat { padding: clamp(28px, 3.4vw, 52px) clamp(12px, 1.6vw, 28px); border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat__n { font-weight: 700; font-size: clamp(38px, 4.3vw, 78px); line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .stat__sfx { color: var(--muted); margin-left: 0.04em; }
+  .stat__l { margin-top: 18px; color: var(--muted); }
+  .stat__note { margin-top: 6px; color: var(--dim); }
+  @media (max-width: 900px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+    .stat:nth-child(-n+2) { border-top: 0; }
+    .stat:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
+    .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+</style>
