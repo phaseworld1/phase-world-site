@@ -440,5 +440,6 @@
   "cardCover": {
     "src": "/media/projects/tiesto-pyramids/card.webp",
     "alt": "Tiësto at the Pyramids of Giza"
-  }
+  },
+  "ogFocus": "50% 50%"
 }

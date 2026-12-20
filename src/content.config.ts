@@ -78,6 +78,8 @@ const projects = defineCollection({
         route: z.string().optional(), // SVG path this camera moved along, drawn in its colour
       })).default([]),
     }).optional(),
+    ogFocus: z.string().optional(), // crop point for the share image, e.g. "50% 60%"
+    ogImage: z.string().optional(), // share image source when the cover is a video or crops badly (scripts/make-og.py)
     sections: z.array(z.string()).optional(), // override the page order of this project's type
     clientInfo: z.string().default(''),
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),

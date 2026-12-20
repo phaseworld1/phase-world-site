@@ -44,7 +44,7 @@ const meta = [
   ['Production', d.production.type],
 ].filter(([, v]) => v);
 ---
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={d.summary} image={d.placeholder ? undefined : `/media/projects/${project.id}/og.jpg`}>
   <article class="proj" data-type={d.type}>
     <header class="proj__hero">
       <Media item={hero} placeholder={d.placeholder} eager class="proj__heroMedia" reveal={false} />

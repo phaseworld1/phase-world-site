@@ -136,5 +136,6 @@
   "bts": [],
   "clientInfo": "",
   "links": [],
-  "cardZoom": 1.18
+  "cardZoom": 1.18,
+  "ogFocus": "50% 60%"
 }
