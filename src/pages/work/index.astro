@@ -22,7 +22,8 @@ const countType = (t) => projects.filter((p) => services(p.data).includes(t)).le
         <button class="chip micro" type="button" data-filter={c.id} aria-pressed="false">{c.data.label} <sup>{count(c.id)}</sup></button>
       ))}
       </div>
-      <div class="filters__row filters__row--types">
+      <div class="filters__row filters__row--types" role="group" aria-label="Filter by type of work">
+      <span class="filters__label micro">Filter by</span>
       {Object.entries(SERVICE_LABELS).map(([t, label]) => (
         <button class="chip chip--type micro" type="button" data-type={t} aria-pressed="false">{label} <sup>{countType(t)}</sup></button>
       ))}
@@ -84,7 +85,15 @@ const countType = (t) => projects.filter((p) => services(p.data).includes(t)).le
   .chip { background: none; border: 1px solid var(--line); padding: 12px 16px; cursor: pointer; color: var(--muted); transition: color 0.4s, border-color 0.4s, background 0.4s; }
   .chip sup { font-size: 8px; margin-left: 4px; }
   .filters__row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip--type { padding: 9px 14px; }
+  /* type filters: toggles, not tabs — round, outlined, with a check dot (red when on) and a × to clear */
+  .filters__row--types { align-items: center; margin-top: 10px; }
+  .filters__label { color: var(--dim); margin-right: 8px; }
+  .chip--type { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 12px; border-radius: 999px; border-style: dashed; }
+  .chip--type::before { content: ''; width: 7px; height: 7px; border-radius: 50%; border: 1px solid currentColor; transition: background 0.3s, border-color 0.3s; }
+  .chip--type::after { content: '×'; font-size: 12px; line-height: 1; margin-left: -2px; width: 0; overflow: hidden; opacity: 0; transition: opacity 0.3s, width 0.3s; }
+  .chip.chip--type[aria-pressed="true"] { color: var(--fg); background: none; border-style: solid; border-color: var(--fg); }
+  .chip--type[aria-pressed="true"]::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 8px rgba(160, 17, 26, 0.9); }
+  .chip--type[aria-pressed="true"]::after { width: 8px; opacity: 0.8; }
   .chip:hover { color: var(--fg); border-color: var(--dim); }
   .chip[aria-pressed="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
   .grid { display: grid; grid-auto-flow: row dense; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) var(--gap); transition: opacity 0.38s ease, transform 0.6s var(--ease); }
@@ -97,6 +106,7 @@ const countType = (t) => projects.filter((p) => services(p.data).includes(t)).le
   @media (max-width: 560px) {
     .grid { grid-template-columns: 1fr 1fr; gap: 28px 10px; }
     .grid :global(.wide) { grid-column: 1 / -1; }
+    .filters__label { flex: none; }
     .filters__row { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--pad-x) * -1); padding-inline: var(--pad-x); scrollbar-width: none; }
     .chip { flex: none; }
   }
