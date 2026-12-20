@@ -35,7 +35,7 @@
 ## Rules
 - New multicam project: copy Black Coffee's `cameraPlan` (src/content/projects/black-coffee-cairo.json) as is; Kiro edits the differences after. Page order: Overview, Multicam, Camera plan, then the rest.
 - Camera plan (every project): FOH box centred under the DJ booth; FOH cameras (position starting "FOH") side by side in the FOH centre, aimed at the booth centre. Enforced in CameraPlan.astro.
-- Palette: #050505, white, muted grey, deep red only as a signal (active nav dot, live indicator, errors, approach arrows).
+- Palette: #050505, white, muted grey, deep red only as a signal (active nav dot, live indicator, errors, approach arrows). Exceptions Kiro asked for: camera-plan camera colours, and one colour per number in the home stats strip (same palette).
 - Never invent client, artist or partner names. Empty lists render labelled placeholder slots.
 - Contact form posts to `site.json → contact.formEndpoint` (FormSubmit, needs one-time activation from the inbox).
 - Test desktop and 390px: no horizontal overflow; respect prefers-reduced-motion.

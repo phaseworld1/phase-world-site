@@ -63,22 +63,26 @@
       {
         "value": 250,
         "suffix": "+",
-        "label": "Events produced"
+        "label": "Events produced",
+        "color": "#ff4d6d"
       },
       {
         "value": 150,
         "suffix": "+",
-        "label": "DJs & artists filmed"
+        "label": "DJs & artists filmed",
+        "color": "#ffd23f"
       },
       {
         "value": 40,
         "suffix": "+",
-        "label": "Crew"
+        "label": "Crew",
+        "color": "#4dd6ff"
       },
       {
         "value": 6,
         "suffix": "+",
-        "label": "Years behind the lens"
+        "label": "Years behind the lens",
+        "color": "#3ee08f"
       }
     ]
   },
