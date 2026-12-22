@@ -1,0 +1,195 @@
+{
+ "placeholder": false,
+ "status": "published",
+ "featured": false,
+ "overview": "",
+ "clientInfo": "",
+ "links": [],
+ "stills": [],
+ "angles": [],
+ "films": [],
+ "production": {
+  "type": "Photography",
+  "scope": [],
+  "equipment": [],
+  "details": [],
+  "crew": []
+ },
+ "title": "Hyatt Regency — New Giza",
+ "name": "Hyatt Regency",
+ "place": "New Giza — Egypt",
+ "order": 18,
+ "type": "photography",
+ "category": "lifestyle-hospitality",
+ "client": "GoodsStuff",
+ "artist": "",
+ "location": "New Giza, Egypt",
+ "year": "2025",
+ "date": "27 Feb 2025",
+ "summary": "Lifestyle photography for Hyatt Regency New Giza.",
+ "cover": {
+  "src": "/media/projects/hyatt-regency-new-giza/cover.webp",
+  "alt": "Hyatt Regency New Giza"
+ },
+ "hero": {
+  "src": "/media/projects/hyatt-regency-new-giza/cover.webp",
+  "alt": "Hyatt Regency New Giza"
+ },
+ "gallery": [
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-01.webp",
+   "alt": "Hyatt Regency New Giza — photo 1"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-02.webp",
+   "alt": "Hyatt Regency New Giza — photo 2"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-03.webp",
+   "alt": "Hyatt Regency New Giza — photo 3"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-04.webp",
+   "alt": "Hyatt Regency New Giza — photo 4"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-05.webp",
+   "alt": "Hyatt Regency New Giza — photo 5"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-06.webp",
+   "alt": "Hyatt Regency New Giza — photo 6"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-07.webp",
+   "alt": "Hyatt Regency New Giza — photo 7"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-08.webp",
+   "alt": "Hyatt Regency New Giza — photo 8"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-09.webp",
+   "alt": "Hyatt Regency New Giza — photo 9"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-10.webp",
+   "alt": "Hyatt Regency New Giza — photo 10"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-11.webp",
+   "alt": "Hyatt Regency New Giza — photo 11"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-12.webp",
+   "alt": "Hyatt Regency New Giza — photo 12"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-13.webp",
+   "alt": "Hyatt Regency New Giza — photo 13"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-14.webp",
+   "alt": "Hyatt Regency New Giza — photo 14"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-15.webp",
+   "alt": "Hyatt Regency New Giza — photo 15"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-16.webp",
+   "alt": "Hyatt Regency New Giza — photo 16"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-17.webp",
+   "alt": "Hyatt Regency New Giza — photo 17"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-18.webp",
+   "alt": "Hyatt Regency New Giza — photo 18"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-19.webp",
+   "alt": "Hyatt Regency New Giza — photo 19"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-20.webp",
+   "alt": "Hyatt Regency New Giza — photo 20"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-21.webp",
+   "alt": "Hyatt Regency New Giza — photo 21"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-22.webp",
+   "alt": "Hyatt Regency New Giza — photo 22"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-23.webp",
+   "alt": "Hyatt Regency New Giza — photo 23"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-24.webp",
+   "alt": "Hyatt Regency New Giza — photo 24"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-25.webp",
+   "alt": "Hyatt Regency New Giza — photo 25"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-26.webp",
+   "alt": "Hyatt Regency New Giza — photo 26"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-27.webp",
+   "alt": "Hyatt Regency New Giza — photo 27"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-28.webp",
+   "alt": "Hyatt Regency New Giza — photo 28"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-29.webp",
+   "alt": "Hyatt Regency New Giza — photo 29"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-30.webp",
+   "alt": "Hyatt Regency New Giza — photo 30"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-31.webp",
+   "alt": "Hyatt Regency New Giza — photo 31"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-32.webp",
+   "alt": "Hyatt Regency New Giza — photo 32"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-33.webp",
+   "alt": "Hyatt Regency New Giza — photo 33"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-34.webp",
+   "alt": "Hyatt Regency New Giza — photo 34"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-35.webp",
+   "alt": "Hyatt Regency New Giza — photo 35"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-36.webp",
+   "alt": "Hyatt Regency New Giza — photo 36"
+  },
+  {
+   "src": "/media/projects/hyatt-regency-new-giza/photo-37.webp",
+   "alt": "Hyatt Regency New Giza — photo 37"
+  }
+ ],
+ "sections": [
+  "brief",
+  "gallery",
+  "scope",
+  "release",
+  "info"
+ ]
+}
