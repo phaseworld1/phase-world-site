@@ -9,16 +9,13 @@ import site from '../data/site.json';
 import { href } from '../lib/url.js';
 
 const projects = (await getCollection('projects', (p) => p.data.status === 'published')).sort((a, b) => a.data.order - b.data.order);
-const featured = projects.filter((p) => p.data.featured).sort((a, b) => (a.data.homeOrder ?? a.data.order) - (b.data.homeOrder ?? b.data.order)).slice(0, 4);
+// home cards: site.json → home.featured (desktop order; wide spans 2 of 3 columns; m = order on phones, none = hidden on phones)
+const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
+const featured = (site.home.featured ?? []).filter((f) => byId[f.id]).map((f) => ({ ...f, p: byId[f.id] }));
 const cats = Object.fromEntries((await getCollection('categories')).map((c) => [c.id, c.data.label]));
 const caps = (await getCollection('capabilities')).sort((a, b) => a.data.order - b.data.order);
 const artists = await getCollection('artists');
 const clients = await getCollection('clients');
-const layout = [
-  // two vertical cards first, the horizontal slot is #3
-  { size: 'f-a', ratio: '4/5' }, { size: 'f-b', ratio: '4/5' },
-  { size: 'f-c', ratio: '16/10' }, { size: 'f-d', ratio: '4/5' },
-];
 ---
 <Base>
   <!-- 01 · Hero: the Coming Soon sculpture -->
@@ -75,8 +72,10 @@ const layout = [
       <a class="btn" href={href('/work')} data-reveal>All projects <span class="arrow">→</span></a>
     </div>
     <div class="featured">
-      {featured.map((p, i) => (
-        <ProjectCard project={p} categoryLabel={cats[p.data.category.id]} ratio={layout[i % 4].ratio} size={layout[i % 4].size} />
+      {featured.map((f) => (
+        <div class:list={['fi', f.wide && 'fi--wide', !f.m && 'fi--nomob']} style={f.m ? `--m:${f.m}` : ''}>
+          <ProjectCard project={f.p} categoryLabel={cats[f.p.data.category.id]} ratio={f.wide ? '5/3' : '4/5'} />
+        </div>
       ))}
     </div>
   </section>
@@ -173,11 +172,8 @@ const layout = [
   .shead { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(40px, 6vw, 80px); }
   .shead .kicker { margin-bottom: 18px; }
 
-  .featured { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px) var(--gap); }
-  .featured :global(.f-a) { grid-column: 2 / span 4; }
-  .featured :global(.f-b) { grid-column: 8 / span 4; }
-  .featured :global(.f-c) { grid-column: 1 / span 8; }
-  .featured :global(.f-d) { grid-column: 10 / span 3; margin-top: clamp(40px, 8vw, 140px); }
+  .featured { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px) var(--gap); align-items: start; }
+  .fi--wide { grid-column: span 2; }
 
   .caps { position: relative; }
   .caps__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -194,14 +190,14 @@ const layout = [
   @media (max-width: 900px) {
     .intro__grid { grid-template-columns: 1fr; }
     .featured { grid-template-columns: 1fr 1fr; }
-    .featured :global(.f-c) { grid-column: 1 / -1; margin-top: 0; }
-    .featured :global(.f-a), .featured :global(.f-b), .featured :global(.f-d) { grid-column: auto; margin-top: 0; }
+    .fi { order: var(--m, 99); }
+    .fi--wide { grid-column: 1 / -1; }
+    .fi--nomob { display: none; }
     .caps__row { grid-template-columns: 32px minmax(0, 1fr) 20px; }
     .caps__short { display: none; }
   }
   @media (max-width: 560px) {
     .featured { grid-template-columns: 1fr 1fr; gap: 28px 10px; }
-    .featured :global(.f-c) { grid-column: 1 / -1; }
     .hero__meta { grid-template-columns: 1fr 1fr; }
     .hero__scroll { display: none; }
     .intro__points { columns: 1; }

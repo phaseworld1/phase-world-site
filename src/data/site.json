@@ -63,26 +63,53 @@
       {
         "value": 250,
         "suffix": "+",
-        "label": "Events produced",
-        "color": "#ff4d6d"
+        "label": "Events produced"
       },
       {
         "value": 150,
         "suffix": "+",
-        "label": "DJs & artists filmed",
-        "color": "#ffd23f"
+        "label": "DJs & artists filmed"
       },
       {
         "value": 40,
         "suffix": "+",
-        "label": "Crew",
-        "color": "#4dd6ff"
+        "label": "Crew"
       },
       {
         "value": 6,
         "suffix": "+",
-        "label": "Years behind the lens",
-        "color": "#3ee08f"
+        "label": "Years behind the lens"
+      }
+    ],
+    "featured": [
+      {
+        "id": "tiesto-pyramids",
+        "m": 1
+      },
+      {
+        "id": "anyma-pyramids",
+        "m": 2
+      },
+      {
+        "id": "black-coffee-cairo",
+        "m": 4
+      },
+      {
+        "id": "exit-festival-pyramids",
+        "wide": true,
+        "m": 3
+      },
+      {
+        "id": "argy-new-world"
+      },
+      {
+        "id": "pubg-pyramids",
+        "wide": true,
+        "m": 6
+      },
+      {
+        "id": "who-made-who-the-moment",
+        "m": 5
       }
     ]
   },

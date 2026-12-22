@@ -38,7 +38,7 @@
 ## Rules
 - New multicam project: copy Black Coffee's `cameraPlan` (src/content/projects/black-coffee-cairo.json) as is; Kiro edits the differences after. Page order: Overview, Multicam, Camera plan, then the rest.
 - Camera plan (every project): FOH box centred under the DJ booth; FOH cameras (position starting "FOH") side by side in the FOH centre, aimed at the booth centre. Enforced in CameraPlan.astro.
-- Palette: #050505, white, muted grey, deep red only as a signal (active nav dot, live indicator, errors, approach arrows). Exceptions Kiro asked for: camera-plan camera colours, and one colour per number in the home stats strip (same palette).
+- Palette: #050505, white, muted grey, deep red only as a signal (active nav dot, live indicator, errors, approach arrows). Exception Kiro asked for: camera-plan camera colours.
 - Never invent client, artist or partner names. Empty lists render labelled placeholder slots.
 - Contact form posts to `site.json → contact.formEndpoint` (FormSubmit, needs one-time activation from the inbox).
 - Test desktop and 390px: no horizontal overflow; respect prefers-reduced-motion.
@@ -46,7 +46,8 @@
 ## Before launch — Kiro's priorities (2026-12-20)
 - Must work for real at the end: owner dashboard + admin account, Client Portal, Join the Team — all on the database (Supabase).
 - Project texts (Overview, Scope, Official release) are written all at once after all projects are added.
-- Stats strip (home, site.json → home.stats): 250+ events, 150+ DJs & artists, 40+ crew, 6+ years. No quote/testimonial section (Kiro said no).
+- Stats strip (home, site.json → home.stats): 250+ events, 150+ DJs & artists, 40+ crew, 6+ years, numbers in white (Kiro, 22 Dec).
+- Home projects: site.json → home.featured (desktop 3 columns in list order, `wide` spans 2; `m` = order on phones, no `m` = hidden on phones). No quote/testimonial section (Kiro said no).
 
 ## Backlog — waiting for Kiro's confirmation
 - **Client Portal** (proposed 2026-12-11, on hold until Kiro confirms): private per-client page
