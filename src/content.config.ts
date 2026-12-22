@@ -52,6 +52,8 @@ const projects = defineCollection({
     films: z.array(mediaItem.extend({ title: z.string().default(''), heading: z.string().optional(), note: z.string().optional() })).default([]),
     // extra photo carousels (e.g. "Event photos" / "Setup photos"); placed with sections "gallery:<id>"
     galleries: z.array(z.object({ id: z.string(), title: z.string(), items: z.array(mediaItem).default([]) })).default([]),
+    // grids of videos with play controls (e.g. interviews); sections "reel:<id>"
+    reels: z.array(z.object({ id: z.string(), title: z.string(), note: z.string().optional(), items: z.array(mediaItem.extend({ label: z.string().default('') })).default([]) })).default([]),
     facts: z.array(z.object({ value: z.string(), label: z.string() })).default([]), // number strip under the meta row
     toc: z.boolean().default(false), // quick links to the page's sections
     alsoIn: z.array(reference('categories')).default([]), // extra categories the project shows under on Work

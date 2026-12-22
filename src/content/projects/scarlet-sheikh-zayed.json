@@ -1,0 +1,171 @@
+{
+ "placeholder": false,
+ "status": "published",
+ "featured": false,
+ "overview": "",
+ "clientInfo": "",
+ "links": [],
+ "stills": [],
+ "angles": [],
+ "production": {
+  "type": "Aftermovie + Photography",
+  "scope": [],
+  "equipment": [],
+  "details": [],
+  "crew": []
+ },
+ "title": "Scarlet — Sheikh Zayed",
+ "name": "Scarlet",
+ "place": "Sheikh Zayed — Egypt",
+ "order": 15,
+ "type": "aftermovie",
+ "category": "commercial-corporate",
+ "client": "Scarlet",
+ "artist": "",
+ "location": "El Sheikh Zayed, Egypt",
+ "year": "2025",
+ "date": "31 Dec 2025",
+ "summary": "Aftermovie and photography for Scarlet.",
+ "cover": {
+  "src": "/media/projects/scarlet-sheikh-zayed/cover-loop.mp4",
+  "poster": "/media/projects/scarlet-sheikh-zayed/cover.webp",
+  "alt": "Scarlet in Sheikh Zayed"
+ },
+ "hero": {
+  "src": "/media/projects/scarlet-sheikh-zayed/cover-loop.mp4",
+  "poster": "/media/projects/scarlet-sheikh-zayed/cover.webp",
+  "alt": "Scarlet in Sheikh Zayed"
+ },
+ "ogImage": "/media/projects/scarlet-sheikh-zayed/cover.webp",
+ "gallery": [
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-01.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 1"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-02.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 2"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-03.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 3"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-04.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 4"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-05.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 5"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-06.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 6"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-07.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 7"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-08.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 8"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-09.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 9"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-10.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 10"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-11.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 11"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-12.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 12"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-13.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 13"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-14.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 14"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-15.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 15"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-16.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 16"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-17.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 17"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-18.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 18"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-19.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 19"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-20.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 20"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-21.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 21"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-22.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 22"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-23.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 23"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-24.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 24"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-25.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 25"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-26.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 26"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-27.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 27"
+  },
+  {
+   "src": "/media/projects/scarlet-sheikh-zayed/photo-28.webp",
+   "alt": "Scarlet in Sheikh Zayed — photo 28"
+  }
+ ],
+ "films": [
+  {
+   "heading": "Aftermovie",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/scarlet-sheikh-zayed/aftermovie.mp4",
+   "poster": "/media/projects/scarlet-sheikh-zayed/film-aftermovie.webp",
+   "ratio": "9/16",
+   "alt": "Scarlet aftermovie"
+  }
+ ],
+ "sections": [
+  "brief",
+  "film:0",
+  "gallery",
+  "scope",
+  "release",
+  "info"
+ ]
+}

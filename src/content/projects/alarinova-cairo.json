@@ -1,0 +1,274 @@
+{
+ "placeholder": false,
+ "status": "published",
+ "featured": false,
+ "overview": "",
+ "clientInfo": "",
+ "links": [],
+ "stills": [],
+ "angles": [],
+ "production": {
+  "type": "Aftermovie + Photography + Interviews",
+  "scope": [],
+  "equipment": [],
+  "details": [],
+  "crew": []
+ },
+ "title": "Alarinova — Cairo",
+ "name": "Alarinova",
+ "place": "Cairo — Egypt",
+ "order": 16,
+ "type": "aftermovie",
+ "category": "commercial-corporate",
+ "client": "Scarlet",
+ "artist": "",
+ "location": "Cairo, Egypt",
+ "year": "2025",
+ "date": "8 Nov 2025",
+ "summary": "Aftermovie, interviews and photography for Alarinova.",
+ "cover": {
+  "src": "/media/projects/alarinova-cairo/cover-loop.mp4",
+  "poster": "/media/projects/alarinova-cairo/cover.webp",
+  "alt": "Alarinova in Cairo"
+ },
+ "hero": {
+  "src": "/media/projects/alarinova-cairo/cover-loop.mp4",
+  "poster": "/media/projects/alarinova-cairo/cover.webp",
+  "alt": "Alarinova in Cairo"
+ },
+ "ogImage": "/media/projects/alarinova-cairo/cover.webp",
+ "gallery": [
+  {
+   "src": "/media/projects/alarinova-cairo/photo-01.webp",
+   "alt": "Alarinova in Cairo — photo 1"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-02.webp",
+   "alt": "Alarinova in Cairo — photo 2"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-03.webp",
+   "alt": "Alarinova in Cairo — photo 3"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-04.webp",
+   "alt": "Alarinova in Cairo — photo 4"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-05.webp",
+   "alt": "Alarinova in Cairo — photo 5"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-06.webp",
+   "alt": "Alarinova in Cairo — photo 6"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-07.webp",
+   "alt": "Alarinova in Cairo — photo 7"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-08.webp",
+   "alt": "Alarinova in Cairo — photo 8"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-09.webp",
+   "alt": "Alarinova in Cairo — photo 9"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-10.webp",
+   "alt": "Alarinova in Cairo — photo 10"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-11.webp",
+   "alt": "Alarinova in Cairo — photo 11"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-12.webp",
+   "alt": "Alarinova in Cairo — photo 12"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-13.webp",
+   "alt": "Alarinova in Cairo — photo 13"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-14.webp",
+   "alt": "Alarinova in Cairo — photo 14"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-15.webp",
+   "alt": "Alarinova in Cairo — photo 15"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-16.webp",
+   "alt": "Alarinova in Cairo — photo 16"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-17.webp",
+   "alt": "Alarinova in Cairo — photo 17"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-18.webp",
+   "alt": "Alarinova in Cairo — photo 18"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-19.webp",
+   "alt": "Alarinova in Cairo — photo 19"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-20.webp",
+   "alt": "Alarinova in Cairo — photo 20"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-21.webp",
+   "alt": "Alarinova in Cairo — photo 21"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-22.webp",
+   "alt": "Alarinova in Cairo — photo 22"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-23.webp",
+   "alt": "Alarinova in Cairo — photo 23"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-24.webp",
+   "alt": "Alarinova in Cairo — photo 24"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-25.webp",
+   "alt": "Alarinova in Cairo — photo 25"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-26.webp",
+   "alt": "Alarinova in Cairo — photo 26"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-27.webp",
+   "alt": "Alarinova in Cairo — photo 27"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-28.webp",
+   "alt": "Alarinova in Cairo — photo 28"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-29.webp",
+   "alt": "Alarinova in Cairo — photo 29"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-30.webp",
+   "alt": "Alarinova in Cairo — photo 30"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-31.webp",
+   "alt": "Alarinova in Cairo — photo 31"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-32.webp",
+   "alt": "Alarinova in Cairo — photo 32"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-33.webp",
+   "alt": "Alarinova in Cairo — photo 33"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-34.webp",
+   "alt": "Alarinova in Cairo — photo 34"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-35.webp",
+   "alt": "Alarinova in Cairo — photo 35"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-36.webp",
+   "alt": "Alarinova in Cairo — photo 36"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-37.webp",
+   "alt": "Alarinova in Cairo — photo 37"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-38.webp",
+   "alt": "Alarinova in Cairo — photo 38"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-39.webp",
+   "alt": "Alarinova in Cairo — photo 39"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-40.webp",
+   "alt": "Alarinova in Cairo — photo 40"
+  },
+  {
+   "src": "/media/projects/alarinova-cairo/photo-41.webp",
+   "alt": "Alarinova in Cairo — photo 41"
+  }
+ ],
+ "films": [
+  {
+   "heading": "Aftermovie",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/alarinova-cairo/aftermovie.mp4",
+   "poster": "/media/projects/alarinova-cairo/film-aftermovie.webp",
+   "ratio": "9/16",
+   "alt": "Alarinova aftermovie"
+  }
+ ],
+ "sections": [
+  "brief",
+  "film:0",
+  "reel:interviews",
+  "gallery",
+  "scope",
+  "release",
+  "info"
+ ],
+ "reels": [
+  {
+   "id": "interviews",
+   "title": "Interviews",
+   "items": [
+    {
+     "label": "Interview 01",
+     "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/alarinova-cairo/interviews/int-01.mp4",
+     "poster": "/media/projects/alarinova-cairo/interviews/int-01.webp",
+     "ratio": "9/16",
+     "alt": "Interview 1"
+    },
+    {
+     "label": "Interview 02",
+     "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/alarinova-cairo/interviews/int-02.mp4",
+     "poster": "/media/projects/alarinova-cairo/interviews/int-02.webp",
+     "ratio": "9/16",
+     "alt": "Interview 2"
+    },
+    {
+     "label": "Interview 03",
+     "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/alarinova-cairo/interviews/int-03.mp4",
+     "poster": "/media/projects/alarinova-cairo/interviews/int-03.webp",
+     "ratio": "9/16",
+     "alt": "Interview 3"
+    },
+    {
+     "label": "Interview 04",
+     "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/alarinova-cairo/interviews/int-04.mp4",
+     "poster": "/media/projects/alarinova-cairo/interviews/int-04.webp",
+     "ratio": "9/16",
+     "alt": "Interview 4"
+    },
+    {
+     "label": "Interview 05",
+     "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/alarinova-cairo/interviews/int-05.mp4",
+     "poster": "/media/projects/alarinova-cairo/interviews/int-05.webp",
+     "ratio": "9/16",
+     "alt": "Interview 5"
+    },
+    {
+     "label": "Interview 06",
+     "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/alarinova-cairo/interviews/int-06.mp4",
+     "poster": "/media/projects/alarinova-cairo/interviews/int-06.webp",
+     "ratio": "9/16",
+     "alt": "Interview 6"
+    }
+   ]
+  }
+ ]
+}

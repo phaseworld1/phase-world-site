@@ -27,7 +27,7 @@
   at most 512 files, so new projects' gallery photos go to the asset store too (also og.jpg, non-latin fonts are left out of the preview). Preview copies: 540×720, CRF 28, maxrate 700k, AAC 80k.
 - `coming-soon/index.html` — copy of the live Coming Soon page.
 - Share images: `python3 scripts/make-og.py` writes `public/media/projects/<slug>/og.jpg` (1200×630, from hero/cover, or `ogImage`; crop `ogFocus`) and `public/og.jpg` (default). Run it after adding a project.
-- Project page extras (src/content.config.ts): `galleries` (extra carousels, sections `gallery:<id>`), single films with their own heading/note (sections `film:<n>`), `facts` (number strip), `toc` (quick index), `alsoIn` (extra Work categories), `homeOrder` (place on the home page). PUBG uses all of them.
+- Project page extras (src/content.config.ts): `galleries` (extra carousels, sections `gallery:<id>`), single films with their own heading/note (sections `film:<n>`), `facts` (number strip), `toc` (quick index), `reels` (video grids, e.g. interviews, sections `reel:<id>`), `alsoIn` (extra Work categories), `homeOrder` (place on the home page). PUBG uses all of them.
 - Work page filters: category row + type row (Multicam / Aftermovie / Photography, read from content in src/lib/services.js).
 
 ## Recruitment (Join the Team)

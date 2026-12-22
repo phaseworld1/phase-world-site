@@ -27,8 +27,9 @@ const ORDER = {
 };
 // "film:N" = one film with its own heading; "gallery:<id>" = one of d.galleries
 const xGal = (s) => s.startsWith('gallery:') ? d.galleries.find((g) => g.id === s.slice(8)) : null;
+const xReel = (s) => s.startsWith('reel:') ? d.reels.find((r) => r.id === s.slice(5)) : null;
 const xFilm = (s) => s.startsWith('film:') ? d.films[Number(s.slice(5))] : null;
-const sections = (d.sections ?? ORDER[d.type]).filter((s) => xGal(s) ? xGal(s).items.length > 0 : xFilm(s) ? true : ({
+const sections = (d.sections ?? ORDER[d.type]).filter((s) => xReel(s) ? xReel(s).items.length > 0 : xGal(s) ? xGal(s).items.length > 0 : xFilm(s) ? true : ({
   brief: true, scope: true, release: true, stills: d.stills.length > 0, fullset: !!d.fullSet, gallery: d.gallery.length > 0, film: d.films.length > 0, angles: d.angles.length > 0,
   plan: !!d.cameraPlan?.cameras?.length, bts: d.bts.length > 0, info: !!d.clientInfo,
 }[s]));
@@ -43,7 +44,7 @@ const filmHeading = (f) => f.heading || f.title;
 // quick index: section id + label, in page order
 const sid = (s) => s.replace(':', '-');
 const LABEL = { brief: 'Overview', angles: 'Multicam', plan: 'Camera plan', gallery: GAL.gallery.title, stills: 'Stills', fullset: 'Full set', bts: 'Behind the scenes', film: 'Film', scope: 'Scope', release: 'Release' };
-const toc = d.toc ? sections.filter((s) => !['scope', 'release', 'info', 'brief'].includes(s)).map((s) => [sid(s), xFilm(s) ? filmHeading(xFilm(s)) : xGal(s) ? xGal(s).title : LABEL[s]]) : [];
+const toc = d.toc ? sections.filter((s) => !['scope', 'release', 'info', 'brief'].includes(s)).map((s) => [sid(s), xReel(s) ? xReel(s).title : xFilm(s) ? filmHeading(xFilm(s)) : xGal(s) ? xGal(s).title : LABEL[s]]) : [];
 // multicam: "angles" = synced cameras (muted loops); anything else (e.g. "parts") = chapters with sound
 const isParts = d.anglesNoun !== 'angles';
 const mcRatio = d.angles[0]?.ratio ?? '16/9';
@@ -115,6 +116,21 @@ const meta = [
               <Media item={f} ratio={f.ratio || '16/9'} controls placeholder={d.placeholder} />
               {(f.note || (f.heading && f.title)) && <figcaption class="micro muted">{f.note || f.title}</figcaption>}
             </figure>
+          </section>
+        ))}
+
+        {xReel(s) && [xReel(s)].map((r) => (
+          <section class="wrap blk" id={sid(s)}>
+            <h2 class="sec-t" data-reveal>{r.title}</h2>
+            {r.note && <p class="micro muted reel__note" data-reveal>{r.note}</p>}
+            <div class="reel">
+              {r.items.map((it, i) => (
+                <figure class="reel__i" data-reveal style={`--d:${(i % 3) * 0.06}s`}>
+                  <Media item={it} ratio={it.ratio || '9/16'} controls placeholder={d.placeholder} />
+                  {it.label && <figcaption class="micro muted">{it.label}</figcaption>}
+                </figure>
+              ))}
+            </div>
           </section>
         ))}
 
@@ -384,6 +400,10 @@ const meta = [
 
 <style>
   .proj [id] { scroll-margin-top: 96px; }
+  .reel { display: grid; grid-template-columns: repeat(var(--reel-n, 3), minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); margin-top: 18px; }
+  .reel__i { margin: 0; display: grid; gap: 10px; }
+  .reel__note { margin: -6px 0 0; }
+  @media (max-width: 760px) { .reel { grid-template-columns: 1fr 1fr; gap: 12px; } }
   .facts { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 24px; padding-block: 36px; border-bottom: 1px solid var(--line); }
   .facts__i { display: grid; gap: 10px; align-content: start; }
   .facts__v { font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1; letter-spacing: -0.03em; }
