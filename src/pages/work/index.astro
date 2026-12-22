@@ -32,7 +32,7 @@ const countType = (t) => projects.filter((p) => services(p.data).includes(t)).le
 
     <div class="grid" data-grid>
       {projects.map((p, i) => (
-        <ProjectCard project={p} categoryLabel={cats[p.data.category.id]} ratio={i % 7 === 2 ? '16/10' : '4/5'} size={i % 7 === 2 ? 'wide' : ''} delay={(i % 3) * 0.08} />
+        <ProjectCard project={p} categoryLabel={cats[p.data.category.id]} ratio={(p.data.cardWide ?? i % 7 === 2) ? '16/10' : '4/5'} size={(p.data.cardWide ?? i % 7 === 2) ? 'wide' : ''} delay={(i % 3) * 0.08} />
       ))}
     </div>
     <p class="empty micro muted" data-empty hidden>No projects match this filter yet.</p>

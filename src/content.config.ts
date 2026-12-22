@@ -22,6 +22,7 @@ const projects = defineCollection({
     status: z.enum(['published', 'draft']).default('published'),
     featured: z.boolean().default(false),
     order: z.number().default(100),
+    cardWide: z.boolean().optional(), // force the Work card wide (true) or vertical (false)
     homeOrder: z.number().optional(), // place among the home page's featured cards (falls back to order)
     // photography | multicam | aftermovie | commercial — decides the page layout
     type: z.enum(['photography', 'multicam', 'aftermovie', 'commercial']),
