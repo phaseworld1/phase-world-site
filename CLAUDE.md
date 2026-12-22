@@ -18,6 +18,7 @@
 - **Project videos live on Cloudflare R2** (bucket `phaseworld-media`), not in the repo. Base URL in `site.json → mediaBase`
   (currently the r2.dev dev URL; before launch move to a custom domain such as media.phaseworld.co — needs DNS on Cloudflare, ask Kiro first).
   Keys mirror the old paths: `projects/<slug>/multicam/part-NN.mp4`. Posters/photos stay in `public/media/projects/`.
+  Upload: Claude uploads to R2 itself from the device shell with boto3 (script copy at `Phaseworld.co/.r2-upload.py`; keys in `Phaseworld.co/r2-credentials.txt`, bucket-scoped Object Read & Write — never print or commit them). Usage: `python3 r2.py put "<PROJECT>/R2 upload/projects" projects` (skips same-size files), then verify sizes. Never delete on R2 without asking Kiro.
   Encode: libx264 veryfast CRF 22, maxrate 6M, AAC 160k, +faststart, keep source resolution.
   The preview artifact can't load remote media: `media()` in src/lib/url.js maps mediaBase → /media in PREVIEW builds and
   scripts/preview-media.sh copies local copies from `.media-cache/` (git-ignored). Artifact cap 256 MiB total, so preview videos
