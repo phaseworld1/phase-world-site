@@ -8,7 +8,7 @@ import { services, SERVICE_LABELS } from '../../lib/services.js';
 const projects = (await getCollection('projects', (p) => p.data.status === 'published')).sort((a, b) => a.data.order - b.data.order);
 const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
 const cats = Object.fromEntries(categories.map((c) => [c.id, c.data.label]));
-const count = (id) => projects.filter((p) => p.data.category.id === id).length;
+const count = (id) => projects.filter((p) => p.data.category.id === id || p.data.alsoIn.some((c) => c.id === id)).length;
 const countType = (t) => projects.filter((p) => services(p.data).includes(t)).length;
 ---
 <Base title="Work" description="Selected productions by PHASE.WORLD — multicam, films, photography and commercial work.">
@@ -56,7 +56,7 @@ const countType = (t) => projects.filter((p) => services(p.data).includes(t)).le
       setTimeout(() => {
         let shown = 0;
         cards.forEach((c) => {
-          const on = (cat === 'all' || c.dataset.category === cat) && (!type || (c.dataset.services || '').split(' ').includes(type));
+          const on = (cat === 'all' || c.dataset.category.split(' ').includes(cat)) && (!type || (c.dataset.services || '').split(' ').includes(type));
           c.hidden = !on; if (on) shown++;
         });
         empty.hidden = shown > 0;

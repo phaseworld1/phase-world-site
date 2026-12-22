@@ -22,6 +22,7 @@ const projects = defineCollection({
     status: z.enum(['published', 'draft']).default('published'),
     featured: z.boolean().default(false),
     order: z.number().default(100),
+    homeOrder: z.number().optional(), // place among the home page's featured cards (falls back to order)
     // photography | multicam | aftermovie | commercial — decides the page layout
     type: z.enum(['photography', 'multicam', 'aftermovie', 'commercial']),
     category: reference('categories'),
@@ -48,7 +49,12 @@ const projects = defineCollection({
     gallery: z.array(mediaItem).default([]),
     stills: z.array(mediaItem).default([]), // frames from the film, shown as a row under it
     filmsTitle: z.string().optional(), // heading of the films section, e.g. "Drone show"
-    films: z.array(mediaItem.extend({ title: z.string().default('') })).default([]),
+    films: z.array(mediaItem.extend({ title: z.string().default(''), heading: z.string().optional(), note: z.string().optional() })).default([]),
+    // extra photo carousels (e.g. "Event photos" / "Setup photos"); placed with sections "gallery:<id>"
+    galleries: z.array(z.object({ id: z.string(), title: z.string(), items: z.array(mediaItem).default([]) })).default([]),
+    facts: z.array(z.object({ value: z.string(), label: z.string() })).default([]), // number strip under the meta row
+    toc: z.boolean().default(false), // quick links to the page's sections
+    alsoIn: z.array(reference('categories')).default([]), // extra categories the project shows under on Work
     angles: z.array(mediaItem.extend({ label: z.string() })).default([]),
     anglesNoun: z.string().default('angles'), // e.g. "parts" for a set cut into chapters
     bts: z.array(mediaItem).default([]),

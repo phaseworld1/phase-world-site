@@ -1,0 +1,838 @@
+{
+ "title": "PUBG Mobile 8th Anniversary — Pyramids",
+ "name": "PUBG Mobile — 8th Anniversary",
+ "place": "Pyramids — Egypt",
+ "placeholder": false,
+ "status": "published",
+ "featured": true,
+ "order": 9,
+ "homeOrder": 1.5,
+ "type": "aftermovie",
+ "category": "nightlife-festivals",
+ "alsoIn": [
+  "commercial-corporate"
+ ],
+ "client": "PUBG Mobile — Venture Life Style",
+ "artist": "Wegz, Mahmut Orhan",
+ "location": "Pyramids of Giza, Egypt",
+ "year": "2026",
+ "date": "27 Mar 2026",
+ "summary": "Aftermovies, construction timelapse, multicam and photography for the PUBG Mobile 8th anniversary at the Pyramids.",
+ "overview": "",
+ "cover": {
+  "src": "/media/projects/pubg-pyramids/cover-loop.mp4",
+  "poster": "/media/projects/pubg-pyramids/cover.webp",
+  "alt": "PUBG Mobile 8th Anniversary at the Pyramids"
+ },
+ "hero": {
+  "src": "/media/projects/pubg-pyramids/hero.webp",
+  "alt": "PUBG Mobile 8th Anniversary at the Pyramids"
+ },
+ "ogImage": "/media/projects/pubg-pyramids/hero.webp",
+ "production": {
+  "type": "Aftermovie + Timelapse + Multicam + Photography",
+  "scope": [],
+  "equipment": [],
+  "details": [],
+  "crew": []
+ },
+ "facts": [
+  {
+   "value": "10 days",
+   "label": "Build filmed non-stop"
+  },
+  {
+   "value": "3",
+   "label": "GoPro cameras on the timelapse"
+  },
+  {
+   "value": "9",
+   "label": "Multicam parts"
+  },
+  {
+   "value": "3",
+   "label": "Films delivered"
+  }
+ ],
+ "toc": true,
+ "films": [
+  {
+   "heading": "Aftermovie",
+   "title": "PUBG Mobile × VLS — Recap",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/pubg-pyramids/aftermovie.mp4",
+   "poster": "/media/projects/pubg-pyramids/film-aftermovie.webp",
+   "alt": "PUBG Mobile × VLS recap (aftermovie)"
+  },
+  {
+   "heading": "Construction timelapse",
+   "note": "Filmed over 10 days with 3 GoPro cameras, non-stop.",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/pubg-pyramids/timelapse.mp4",
+   "poster": "/media/projects/pubg-pyramids/film-timelapse.webp",
+   "alt": "Construction timelapse of the venue build"
+  },
+  {
+   "heading": "E-sports aftermovie",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/pubg-pyramids/esports.mp4",
+   "poster": "/media/projects/pubg-pyramids/film-esports.webp",
+   "alt": "E-sports aftermovie"
+  }
+ ],
+ "sections": [
+  "brief",
+  "scope",
+  "film:0",
+  "gallery:event",
+  "gallery:setup",
+  "film:1",
+  "angles",
+  "plan",
+  "film:2",
+  "stills",
+  "release",
+  "info"
+ ],
+ "galleries": [
+  {
+   "id": "event",
+   "title": "Event photos",
+   "items": [
+    {
+     "src": "/media/projects/pubg-pyramids/event-01.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 1",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-02.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 2",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-03.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 3",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-04.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 4",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-05.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 5",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-06.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 6",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-07.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 7",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-08.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 8",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-09.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 9",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-10.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 10",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-11.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 11",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-12.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 12",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-13.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 13",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-14.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 14",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-15.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 15",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-16.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 16",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-17.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 17",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-18.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 18",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-19.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 19",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-20.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 20",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-21.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 21",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-22.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 22",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-23.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 23",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-24.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 24",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-25.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 25",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-26.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 26",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-27.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 27",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-28.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 28",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-29.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 29",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-30.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 30",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-31.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 31",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-32.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 32",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-33.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 33",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-34.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 34",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-35.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 35",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-36.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 36",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-37.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 37",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-38.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 38",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-39.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 39",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-40.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 40",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-41.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 41",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-42.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 42",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-43.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 43",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-44.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 44",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-45.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 45",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/event-46.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — event photo 46",
+     "ratio": "4/5"
+    }
+   ]
+  },
+  {
+   "id": "setup",
+   "title": "Setup photos",
+   "items": [
+    {
+     "src": "/media/projects/pubg-pyramids/setup-01.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 1",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-02.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 2",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-03.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 3",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-04.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 4",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-05.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 5",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-06.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 6",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-07.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 7",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-08.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 8",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-09.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 9",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-10.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 10",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-11.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 11",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-12.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 12",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-13.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 13",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-14.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 14",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-15.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 15",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-16.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 16",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-17.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 17",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-18.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 18",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-19.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 19",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-20.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 20",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-21.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 21",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-22.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 22",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-23.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 23",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-24.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 24",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-25.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 25",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-26.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 26",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-27.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 27",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-28.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 28",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-29.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 29",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-30.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 30",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-31.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 31",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-32.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 32",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-33.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 33",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-34.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 34",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-35.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 35",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-36.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 36",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-37.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 37",
+     "ratio": "4/5"
+    },
+    {
+     "src": "/media/projects/pubg-pyramids/setup-38.webp",
+     "alt": "PUBG Mobile 8th Anniversary at the Pyramids — setup photo 38",
+     "ratio": "4/5"
+    }
+   ]
+  }
+ ],
+ "gallery": [],
+ "stills": [
+  {
+   "src": "/media/projects/pubg-pyramids/still-01.webp",
+   "alt": "Still from the PUBG Mobile × VLS aftermovie 1"
+  },
+  {
+   "src": "/media/projects/pubg-pyramids/still-02.webp",
+   "alt": "Still from the PUBG Mobile × VLS aftermovie 2"
+  },
+  {
+   "src": "/media/projects/pubg-pyramids/still-03.webp",
+   "alt": "Still from the PUBG Mobile × VLS aftermovie 3"
+  },
+  {
+   "src": "/media/projects/pubg-pyramids/still-04.webp",
+   "alt": "Still from the PUBG Mobile × VLS aftermovie 4"
+  },
+  {
+   "src": "/media/projects/pubg-pyramids/still-05.webp",
+   "alt": "Still from the PUBG Mobile × VLS aftermovie 5"
+  },
+  {
+   "src": "/media/projects/pubg-pyramids/still-06.webp",
+   "alt": "Still from the PUBG Mobile × VLS aftermovie 6"
+  },
+  {
+   "src": "/media/projects/pubg-pyramids/still-07.webp",
+   "alt": "Still from the PUBG Mobile × VLS aftermovie 7"
+  },
+  {
+   "src": "/media/projects/pubg-pyramids/still-08.webp",
+   "alt": "Still from the PUBG Mobile × VLS aftermovie 8"
+  },
+  {
+   "src": "/media/projects/pubg-pyramids/still-09.webp",
+   "alt": "Still from the PUBG Mobile × VLS aftermovie 9"
+  },
+  {
+   "src": "/media/projects/pubg-pyramids/still-10.webp",
+   "alt": "Still from the PUBG Mobile × VLS aftermovie 10"
+  },
+  {
+   "src": "/media/projects/pubg-pyramids/still-11.webp",
+   "alt": "Still from the PUBG Mobile × VLS aftermovie 11"
+  },
+  {
+   "src": "/media/projects/pubg-pyramids/still-12.webp",
+   "alt": "Still from the PUBG Mobile × VLS aftermovie 12"
+  }
+ ],
+ "anglesNoun": "parts",
+ "angles": [
+  {
+   "label": "Mahmut Orhan — 01",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/pubg-pyramids/multicam/part-01.mp4",
+   "poster": "/media/projects/pubg-pyramids/multicam/part-01.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 1"
+  },
+  {
+   "label": "Mahmut Orhan — 02",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/pubg-pyramids/multicam/part-02.mp4",
+   "poster": "/media/projects/pubg-pyramids/multicam/part-02.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 2"
+  },
+  {
+   "label": "Mahmut Orhan — 03",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/pubg-pyramids/multicam/part-03.mp4",
+   "poster": "/media/projects/pubg-pyramids/multicam/part-03.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 3"
+  },
+  {
+   "label": "Mahmut Orhan — 04",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/pubg-pyramids/multicam/part-04.mp4",
+   "poster": "/media/projects/pubg-pyramids/multicam/part-04.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 4"
+  },
+  {
+   "label": "Mahmut Orhan — 05",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/pubg-pyramids/multicam/part-05.mp4",
+   "poster": "/media/projects/pubg-pyramids/multicam/part-05.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 5"
+  },
+  {
+   "label": "Mahmut Orhan — 06",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/pubg-pyramids/multicam/part-06.mp4",
+   "poster": "/media/projects/pubg-pyramids/multicam/part-06.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 6"
+  },
+  {
+   "label": "Wegz — 01",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/pubg-pyramids/multicam/part-07.mp4",
+   "poster": "/media/projects/pubg-pyramids/multicam/part-07.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 7"
+  },
+  {
+   "label": "Wegz — 02",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/pubg-pyramids/multicam/part-08.mp4",
+   "poster": "/media/projects/pubg-pyramids/multicam/part-08.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 8"
+  },
+  {
+   "label": "Wegz — Drone",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/pubg-pyramids/multicam/part-09.mp4",
+   "poster": "/media/projects/pubg-pyramids/multicam/part-09.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 9"
+  }
+ ],
+ "cameraPlan": {
+  "placeholder": false,
+  "title": "Main stage",
+  "intro": "",
+  "areas": [
+   {
+    "label": "Stage",
+    "x": 300,
+    "y": 28,
+    "w": 400,
+    "h": 84,
+    "style": "box"
+   },
+   {
+    "label": "DJ booth",
+    "x": 400,
+    "y": 140,
+    "w": 200,
+    "h": 44,
+    "style": "solid"
+   },
+   {
+    "label": "FOH",
+    "x": 430,
+    "y": 470,
+    "w": 180,
+    "h": 44,
+    "style": "box"
+   }
+  ],
+  "lines": [
+   {
+    "label": "Barrier",
+    "d": "M300 252 H740"
+   }
+  ],
+  "marks": [
+   {
+    "label": "Dancefloor",
+    "x": 690,
+    "y": 400
+   },
+   {
+    "label": "Barrier",
+    "x": 262,
+    "y": 256
+   }
+  ],
+  "roaming": "M260 300 C 420 278, 640 282, 780 310 S 830 430, 700 450 S 470 455, 330 442 S 205 365, 260 300",
+  "cameras": [
+   {
+    "id": "C1",
+    "position": "DJ booth — on the mixer table",
+    "camera": "Sony FX3 / A7S III",
+    "lens": "10mm",
+    "shot": "DJ close from the deck",
+    "mode": "fixed",
+    "color": "#ff4d6d",
+    "pins": [
+     {
+      "x": 392,
+      "y": 162,
+      "dir": -12,
+      "fov": 60,
+      "range": 52
+     }
+    ]
+   },
+   {
+    "id": "C2",
+    "position": "FOH — close",
+    "camera": "Sony FX3 / A7S III",
+    "lens": "70–200mm",
+    "shot": "Tight on the artist",
+    "mode": "fixed",
+    "color": "#ff9f43",
+    "pins": [
+     {
+      "x": 525,
+      "y": 458,
+      "dir": -95,
+      "fov": 10,
+      "range": 262
+     }
+    ]
+   },
+   {
+    "id": "C3",
+    "position": "FOH — wide",
+    "camera": "Sony FX3 / A7S III",
+    "lens": "16–35mm",
+    "shot": "Full stage + crowd",
+    "mode": "fixed",
+    "color": "#b8f34a",
+    "pins": [
+     {
+      "x": 575,
+      "y": 458,
+      "dir": -99,
+      "fov": 52,
+      "range": 262
+     }
+    ]
+   },
+   {
+    "id": "C4",
+    "position": "Behind the DJ",
+    "camera": "Sony FX3 / A7S III",
+    "lens": "10mm",
+    "shot": "DJ's back, crowd in front",
+    "mode": "fixed",
+    "color": "#ff5fd2",
+    "pins": [
+     {
+      "x": 500,
+      "y": 100,
+      "dir": 90,
+      "fov": 80,
+      "range": 100
+     }
+    ]
+   },
+   {
+    "id": "C5",
+    "position": "Dancefloor — roaming",
+    "camera": "Sony FX3 / A7S III",
+    "lens": "",
+    "shot": "Moving across the whole dancefloor",
+    "mode": "roaming",
+    "color": "#3ee08f",
+    "pins": [
+     {
+      "x": 260,
+      "y": 300,
+      "dir": -30,
+      "fov": 55,
+      "range": 70
+     }
+    ]
+   },
+   {
+    "id": "C6",
+    "position": "Barrier — moving along the front",
+    "camera": "Sony FX3 / A7S III",
+    "lens": "70–200mm",
+    "shot": "Close on the artist",
+    "mode": "operator",
+    "color": "#4dd6ff",
+    "pins": [
+     {
+      "x": 610,
+      "y": 224,
+      "dir": -150,
+      "fov": 12,
+      "range": 130
+     }
+    ],
+    "route": "M330 224 H710"
+   },
+   {
+    "id": "D1",
+    "position": "Over the venue",
+    "camera": "DJI Inspire 3",
+    "lens": "Aerial",
+    "shot": "Venue, stage, crowd",
+    "mode": "drone",
+    "color": "#a78bfa",
+    "pins": [
+     {
+      "x": 330,
+      "y": 548
+     }
+    ]
+   },
+   {
+    "id": "F1",
+    "position": "Fly-through",
+    "camera": "FPV — DJI Avata",
+    "lens": "FPV",
+    "shot": "Fly-through crowd + stage",
+    "mode": "fpv",
+    "color": "#e879f9",
+    "pins": [
+     {
+      "x": 680,
+      "y": 548
+     }
+    ]
+   }
+  ]
+ },
+ "clientInfo": "",
+ "links": []
+}

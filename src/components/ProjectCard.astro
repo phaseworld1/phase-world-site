@@ -6,7 +6,7 @@ const { project, categoryLabel, ratio = '4/5', size = '', delay = 0 } = Astro.pr
 const d = project.data;
 import { services } from '../lib/services.js';
 ---
-<article class:list={['pcard', size]} data-category={d.category.id} data-services={services(d).join(' ')}>
+<article class:list={['pcard', size]} data-category={[d.category.id, ...(d.alsoIn ?? []).map((c) => c.id)].join(' ')} data-services={services(d).join(' ')}>
   <a href={href(`/work/${project.id}`)} class="pcard__link" style={d.cardZoom ? `--cz:${d.cardZoom}` : undefined}>
     <Media item={d.cardCover ?? d.cover} ratio={ratio} placeholder={d.placeholder} delay={delay} />
     <div class="pcard__meta">

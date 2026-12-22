@@ -9,7 +9,7 @@ import site from '../data/site.json';
 import { href } from '../lib/url.js';
 
 const projects = (await getCollection('projects', (p) => p.data.status === 'published')).sort((a, b) => a.data.order - b.data.order);
-const featured = projects.filter((p) => p.data.featured).slice(0, 4);
+const featured = projects.filter((p) => p.data.featured).sort((a, b) => (a.data.homeOrder ?? a.data.order) - (b.data.homeOrder ?? b.data.order)).slice(0, 4);
 const cats = Object.fromEntries((await getCollection('categories')).map((c) => [c.id, c.data.label]));
 const caps = (await getCollection('capabilities')).sort((a, b) => a.data.order - b.data.order);
 const artists = await getCollection('artists');

@@ -4,6 +4,6 @@ export function services(d) {
   const out = [];
   if (d.angles?.length) out.push('multicam');
   if (d.films?.length && (d.type === 'aftermovie' || /aftermovie/i.test(d.production?.type || ''))) out.push('aftermovie');
-  if (d.gallery?.length) out.push('photography');
+  if (d.gallery?.length || d.galleries?.some((g) => g.items?.length)) out.push('photography');
   return out;
 }

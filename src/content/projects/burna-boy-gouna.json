@@ -1,0 +1,363 @@
+{
+ "title": "Burna Boy — Gouna",
+ "name": "Burna Boy",
+ "place": "Gouna — Egypt",
+ "placeholder": false,
+ "status": "published",
+ "featured": false,
+ "order": 11,
+ "type": "multicam",
+ "category": "nightlife-festivals",
+ "client": "PLUS",
+ "artist": "Burna Boy",
+ "location": "El Gouna, Egypt",
+ "year": "2026",
+ "date": "11 Apr 2026",
+ "summary": "Multicam and photography for Burna Boy in Gouna.",
+ "overview": "",
+ "cover": {
+  "src": "/media/projects/burna-boy-gouna/cover.webp",
+  "alt": "Burna Boy in Gouna"
+ },
+ "hero": {
+  "src": "/media/projects/burna-boy-gouna/cover.webp",
+  "alt": "Burna Boy in Gouna"
+ },
+ "production": {
+  "type": "Multicam + Photography",
+  "scope": [],
+  "equipment": [],
+  "details": [],
+  "crew": []
+ },
+ "gallery": [
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-01.webp",
+   "alt": "Burna Boy in Gouna — photo 1"
+  },
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-02.webp",
+   "alt": "Burna Boy in Gouna — photo 2"
+  },
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-03.webp",
+   "alt": "Burna Boy in Gouna — photo 3"
+  },
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-04.webp",
+   "alt": "Burna Boy in Gouna — photo 4"
+  },
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-05.webp",
+   "alt": "Burna Boy in Gouna — photo 5"
+  },
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-06.webp",
+   "alt": "Burna Boy in Gouna — photo 6"
+  },
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-07.webp",
+   "alt": "Burna Boy in Gouna — photo 7"
+  },
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-08.webp",
+   "alt": "Burna Boy in Gouna — photo 8"
+  },
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-09.webp",
+   "alt": "Burna Boy in Gouna — photo 9"
+  },
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-10.webp",
+   "alt": "Burna Boy in Gouna — photo 10"
+  },
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-11.webp",
+   "alt": "Burna Boy in Gouna — photo 11"
+  },
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-12.webp",
+   "alt": "Burna Boy in Gouna — photo 12"
+  },
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-13.webp",
+   "alt": "Burna Boy in Gouna — photo 13"
+  },
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-14.webp",
+   "alt": "Burna Boy in Gouna — photo 14"
+  },
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-15.webp",
+   "alt": "Burna Boy in Gouna — photo 15"
+  },
+  {
+   "src": "/media/projects/burna-boy-gouna/photo-16.webp",
+   "alt": "Burna Boy in Gouna — photo 16"
+  }
+ ],
+ "films": [],
+ "stills": [],
+ "anglesNoun": "parts",
+ "angles": [
+  {
+   "label": "01",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/burna-boy-gouna/multicam/part-01.mp4",
+   "poster": "/media/projects/burna-boy-gouna/multicam/part-01.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 1"
+  },
+  {
+   "label": "02",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/burna-boy-gouna/multicam/part-02.mp4",
+   "poster": "/media/projects/burna-boy-gouna/multicam/part-02.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 2"
+  },
+  {
+   "label": "03",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/burna-boy-gouna/multicam/part-03.mp4",
+   "poster": "/media/projects/burna-boy-gouna/multicam/part-03.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 3"
+  },
+  {
+   "label": "04",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/burna-boy-gouna/multicam/part-04.mp4",
+   "poster": "/media/projects/burna-boy-gouna/multicam/part-04.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 4"
+  },
+  {
+   "label": "05",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/burna-boy-gouna/multicam/part-05.mp4",
+   "poster": "/media/projects/burna-boy-gouna/multicam/part-05.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 5"
+  },
+  {
+   "label": "06",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/burna-boy-gouna/multicam/part-06.mp4",
+   "poster": "/media/projects/burna-boy-gouna/multicam/part-06.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 6"
+  },
+  {
+   "label": "07",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/burna-boy-gouna/multicam/part-07.mp4",
+   "poster": "/media/projects/burna-boy-gouna/multicam/part-07.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 7"
+  },
+  {
+   "label": "08",
+   "src": "https://pub-078578bb020d425ebd0f13b81d3c9889.r2.dev/projects/burna-boy-gouna/multicam/part-08.mp4",
+   "poster": "/media/projects/burna-boy-gouna/multicam/part-08.webp",
+   "ratio": "3/4",
+   "alt": "Multicam part 8"
+  }
+ ],
+ "cameraPlan": {
+  "placeholder": false,
+  "title": "Main stage",
+  "intro": "",
+  "areas": [
+   {
+    "label": "Stage",
+    "x": 300,
+    "y": 28,
+    "w": 400,
+    "h": 84,
+    "style": "box"
+   },
+   {
+    "label": "DJ booth",
+    "x": 400,
+    "y": 140,
+    "w": 200,
+    "h": 44,
+    "style": "solid"
+   },
+   {
+    "label": "FOH",
+    "x": 430,
+    "y": 470,
+    "w": 180,
+    "h": 44,
+    "style": "box"
+   }
+  ],
+  "lines": [
+   {
+    "label": "Barrier",
+    "d": "M300 252 H740"
+   }
+  ],
+  "marks": [
+   {
+    "label": "Dancefloor",
+    "x": 690,
+    "y": 400
+   },
+   {
+    "label": "Barrier",
+    "x": 262,
+    "y": 256
+   }
+  ],
+  "roaming": "M260 300 C 420 278, 640 282, 780 310 S 830 430, 700 450 S 470 455, 330 442 S 205 365, 260 300",
+  "cameras": [
+   {
+    "id": "C1",
+    "position": "DJ booth — on the mixer table",
+    "camera": "Sony FX3 / A7S III",
+    "lens": "10mm",
+    "shot": "DJ close from the deck",
+    "mode": "fixed",
+    "color": "#ff4d6d",
+    "pins": [
+     {
+      "x": 392,
+      "y": 162,
+      "dir": -12,
+      "fov": 60,
+      "range": 52
+     }
+    ]
+   },
+   {
+    "id": "C2",
+    "position": "FOH — close",
+    "camera": "Sony FX3 / A7S III",
+    "lens": "70–200mm",
+    "shot": "Tight on the artist",
+    "mode": "fixed",
+    "color": "#ff9f43",
+    "pins": [
+     {
+      "x": 525,
+      "y": 458,
+      "dir": -95,
+      "fov": 10,
+      "range": 262
+     }
+    ]
+   },
+   {
+    "id": "C3",
+    "position": "FOH — wide",
+    "camera": "Sony FX3 / A7S III",
+    "lens": "16–35mm",
+    "shot": "Full stage + crowd",
+    "mode": "fixed",
+    "color": "#b8f34a",
+    "pins": [
+     {
+      "x": 575,
+      "y": 458,
+      "dir": -99,
+      "fov": 52,
+      "range": 262
+     }
+    ]
+   },
+   {
+    "id": "C4",
+    "position": "Behind the DJ",
+    "camera": "Sony FX3 / A7S III",
+    "lens": "10mm",
+    "shot": "DJ's back, crowd in front",
+    "mode": "fixed",
+    "color": "#ff5fd2",
+    "pins": [
+     {
+      "x": 500,
+      "y": 100,
+      "dir": 90,
+      "fov": 80,
+      "range": 100
+     }
+    ]
+   },
+   {
+    "id": "C5",
+    "position": "Dancefloor — roaming",
+    "camera": "Sony FX3 / A7S III",
+    "lens": "",
+    "shot": "Moving across the whole dancefloor",
+    "mode": "roaming",
+    "color": "#3ee08f",
+    "pins": [
+     {
+      "x": 260,
+      "y": 300,
+      "dir": -30,
+      "fov": 55,
+      "range": 70
+     }
+    ]
+   },
+   {
+    "id": "C6",
+    "position": "Barrier — moving along the front",
+    "camera": "Sony FX3 / A7S III",
+    "lens": "70–200mm",
+    "shot": "Close on the artist",
+    "mode": "operator",
+    "color": "#4dd6ff",
+    "pins": [
+     {
+      "x": 610,
+      "y": 224,
+      "dir": -150,
+      "fov": 12,
+      "range": 130
+     }
+    ],
+    "route": "M330 224 H710"
+   },
+   {
+    "id": "D1",
+    "position": "Over the venue",
+    "camera": "DJI Inspire 3",
+    "lens": "Aerial",
+    "shot": "Venue, stage, crowd",
+    "mode": "drone",
+    "color": "#a78bfa",
+    "pins": [
+     {
+      "x": 330,
+      "y": 548
+     }
+    ]
+   },
+   {
+    "id": "F1",
+    "position": "Fly-through",
+    "camera": "FPV — DJI Avata",
+    "lens": "FPV",
+    "shot": "Fly-through crowd + stage",
+    "mode": "fpv",
+    "color": "#e879f9",
+    "pins": [
+     {
+      "x": 680,
+      "y": 548
+     }
+    ]
+   }
+  ]
+ },
+ "sections": [
+  "brief",
+  "angles",
+  "plan",
+  "gallery",
+  "scope",
+  "bts",
+  "release",
+  "info"
+ ],
+ "clientInfo": "",
+ "links": []
+}

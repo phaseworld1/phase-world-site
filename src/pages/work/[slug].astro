@@ -25,7 +25,10 @@ const ORDER = {
   aftermovie: ['film', 'stills', 'fullset', 'brief', 'gallery', 'plan', 'scope', 'bts', 'release', 'info'],
   commercial: ['brief', 'film', 'stills', 'fullset', 'gallery', 'plan', 'scope', 'bts', 'release', 'info'],
 };
-const sections = (d.sections ?? ORDER[d.type]).filter((s) => ({
+// "film:N" = one film with its own heading; "gallery:<id>" = one of d.galleries
+const xGal = (s) => s.startsWith('gallery:') ? d.galleries.find((g) => g.id === s.slice(8)) : null;
+const xFilm = (s) => s.startsWith('film:') ? d.films[Number(s.slice(5))] : null;
+const sections = (d.sections ?? ORDER[d.type]).filter((s) => xGal(s) ? xGal(s).items.length > 0 : xFilm(s) ? true : ({
   brief: true, scope: true, release: true, stills: d.stills.length > 0, fullset: !!d.fullSet, gallery: d.gallery.length > 0, film: d.films.length > 0, angles: d.angles.length > 0,
   plan: !!d.cameraPlan?.cameras?.length, bts: d.bts.length > 0, info: !!d.clientInfo,
 }[s]));
@@ -35,6 +38,12 @@ const GAL = {
   gallery: { items: d.gallery, title: galleryLarge ? 'Photography' : 'Photos', large: galleryLarge, wide: false },
   stills: { items: d.stills, title: 'Stills', large: false, wide: true },
 };
+for (const g of d.galleries) GAL['gallery:' + g.id] = { items: g.items, title: g.title, large: false, wide: false };
+const filmHeading = (f) => f.heading || f.title;
+// quick index: section id + label, in page order
+const sid = (s) => s.replace(':', '-');
+const LABEL = { brief: 'Overview', angles: 'Multicam', plan: 'Camera plan', gallery: GAL.gallery.title, stills: 'Stills', fullset: 'Full set', bts: 'Behind the scenes', film: 'Film', scope: 'Scope', release: 'Release' };
+const toc = d.toc ? sections.filter((s) => !['scope', 'release', 'info', 'brief'].includes(s)).map((s) => [sid(s), xFilm(s) ? filmHeading(xFilm(s)) : xGal(s) ? xGal(s).title : LABEL[s]]) : [];
 // multicam: "angles" = synced cameras (muted loops); anything else (e.g. "parts") = chapters with sound
 const isParts = d.anglesNoun !== 'angles';
 const mcRatio = d.angles[0]?.ratio ?? '16/9';
@@ -62,6 +71,18 @@ const meta = [
       </dl>
     </section>
 
+    {d.facts.length > 0 && (
+      <section class="wrap facts" style={`--n:${d.facts.length}`}>
+        {d.facts.map((f, i) => (<div class="facts__i" data-reveal style={`--d:${i * 0.06}s`}><span class="display facts__v">{f.value}</span><span class="micro muted">{f.label}</span></div>))}
+      </section>
+    )}
+    {toc.length > 0 && (
+      <nav class="wrap toc" aria-label="On this page">
+        <span class="micro muted toc__k">On this page</span>
+        <ul>{toc.map(([id, label], i) => <li><a class="micro ulink" href={`#${id}`}><span class="muted">{String(i + 1).padStart(2, '0')}</span> {label}</a></li>)}</ul>
+      </nav>
+    )}
+
     {sections.map((s) => (
       <>
         {s === 'brief' && (
@@ -76,7 +97,7 @@ const meta = [
         )}
 
         {s === 'film' && (
-          <section class="wrap blk">
+          <section class="wrap blk" id="film">
             <h2 class="sec-t" data-reveal>{d.filmsTitle || (d.type === 'commercial' ? 'Campaign film' : (d.type === 'aftermovie' || /aftermovie/i.test(d.production.type)) ? 'Aftermovie' : 'Film')}</h2>
             {d.films.map((f) => (
               <figure class:list={['film', f.ratio && /^9\/16$/.test(f.ratio) && 'film--tall']}>
@@ -87,8 +108,18 @@ const meta = [
           </section>
         )}
 
+        {xFilm(s) && [xFilm(s)].map((f) => (
+          <section class="wrap blk" id={sid(s)}>
+            <h2 class="sec-t" data-reveal>{filmHeading(f)}</h2>
+            <figure class:list={['film', f.ratio && /^9\/16$/.test(f.ratio) && 'film--tall']}>
+              <Media item={f} ratio={f.ratio || '16/9'} controls placeholder={d.placeholder} />
+              {(f.note || (f.heading && f.title)) && <figcaption class="micro muted">{f.note || f.title}</figcaption>}
+            </figure>
+          </section>
+        ))}
+
         {s === 'angles' && (
-          <section class:list={['wrap blk mc', isParts && 'mc--parts', portrait && 'mc--portrait']} data-multicam data-mode={isParts ? 'parts' : 'angles'}>
+          <section id="angles" class:list={['wrap blk mc', isParts && 'mc--parts', portrait && 'mc--portrait']} data-multicam data-mode={isParts ? 'parts' : 'angles'}>
             <div class="mc__head">
               <h2 class="sec-t" data-reveal>Multicam</h2>
               <p class="micro muted" data-reveal>{d.angles.length} {d.anglesNoun} · {isParts ? 'plays in order' : 'select an angle'}</p>
@@ -117,8 +148,8 @@ const meta = [
           </section>
         )}
 
-        {(s === 'gallery' || s === 'stills') && [GAL[s]].map((g) => (
-          <section class="wrap blk" data-galroot>
+        {GAL[s] && [GAL[s]].map((g) => (
+          <section class="wrap blk" data-galroot id={sid(s)}>
             <div class="gal__head">
               <h2 class="sec-t" data-reveal>{g.title}</h2>
               {g.large && <p class="micro muted" data-reveal>{g.items.length} photos</p>}
@@ -175,7 +206,7 @@ const meta = [
           </section>
         )}
 
-        {s === 'plan' && <CameraPlan plan={d.cameraPlan} />}
+        {s === 'plan' && <div id="plan"><CameraPlan plan={d.cameraPlan} /></div>}
 
         {s === 'scope' && (
           <section class="wrap blk"><div class="scopeblk" data-reveal>
@@ -352,6 +383,21 @@ const meta = [
 </script>
 
 <style>
+  .proj [id] { scroll-margin-top: 96px; }
+  .facts { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 24px; padding-block: 36px; border-bottom: 1px solid var(--line); }
+  .facts__i { display: grid; gap: 10px; align-content: start; }
+  .facts__v { font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1; letter-spacing: -0.03em; }
+  .toc { display: flex; align-items: baseline; gap: 24px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+  .toc__k { flex: none; }
+  .toc ul { min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
+  .toc a .muted { margin-right: 4px; }
+  @media (max-width: 760px) {
+    .facts { grid-template-columns: 1fr 1fr; gap: 26px 16px; padding-block: 26px; }
+    .toc { flex-direction: column; align-items: stretch; gap: 12px; }
+    .toc ul { max-width: calc(100% + var(--pad-x) * 2); }
+    .toc ul { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--pad-x) * -1); padding-inline: var(--pad-x); scrollbar-width: none; gap: 22px; }
+    .toc li { flex: none; }
+  }
   .proj__hero { position: relative; height: 92svh; min-height: 520px; overflow: hidden; }
   .proj__hero :global(.proj__heroMedia) { position: absolute; inset: 0; height: 100%; animation: heroZoom 2.4s var(--ease) both; }
   @keyframes heroZoom { from { transform: scale(1.08); opacity: 0; } to { transform: none; opacity: 1; } }
